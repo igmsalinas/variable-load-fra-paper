@@ -1,6 +1,6 @@
 # MLWA Submission Reproducibility Review
 
-This review documents the verification status of the *Machine Learning with Applications* (`elsarticle`) manuscript on branch `mlwa-submission` (paired with [fault-converters-code `mlwa-v1.0` (`fa6d2f9`)](https://github.com/igmsalinas/fault-converters-code/tree/mlwa-v1.0) and [fault-converters-data `mlwa-v1.0` (`f0d43ba`)](https://github.com/igmsalinas/fault-converters-data/tree/mlwa-v1.0)), expanding the earlier IEEE audit (`0b461cb`) with the bounded SSA physical-manifold residual comparator, frozen-vs.-recalibrated FRA noise evaluation, matched healthy--fault PSIM ratio audit, independent guard-band cohort, and strict unseen-load holdout retraining.
+This review documents the verification status of the *Machine Learning with Applications* (`elsarticle`) manuscript on branch `mlwa-submission` (paired with [fault-converters-code `mlwa-v1.0` (`fa6d2f9`)](https://github.com/igmsalinas/fault-converters-code/tree/mlwa-v1.0) and [fault-converters-data `mlwa-v1.0` (`5daf3ab`)](https://github.com/igmsalinas/fault-converters-data/releases/tag/mlwa-v1.0)), expanding the earlier IEEE audit (`0b461cb`) with the bounded SSA physical-manifold residual comparator, frozen-vs.-recalibrated FRA noise evaluation, matched healthy--fault PSIM ratio audit, independent guard-band cohort, and strict unseen-load holdout retraining.
 
 ## Verified Evidence Summary
 
