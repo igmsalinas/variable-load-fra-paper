@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{Paired ten-seed ablation of the Transformer backbone on \texttt{dataset\_02} with matched weight initializations (\texttt{seeds 200042--200051}). $\Delta\Fmain$ denotes the mean paired improvement obtained by SSA-ratio negatives with exact two-sided sign-flip $p$-values (unadjusted, conditional on the test split).}
+\label{tab:10seed_ablation}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Training objective and scorer & $\Fmain$ & $\AP$ & ROC AUC & $\mathrm{ESR}_C$ (\%) & $\mathrm{ESR}_L$ (\%) & $R_{\mathrm{ds},1}$ (\%) & $\Delta\Fmain$ vs. SSA \\
+\midrule
+Reconstruction error (MSE) & $0.7540 \pm 0.0111$ & $0.6640 \pm 0.0153$ & $0.9033 \pm 0.0129$ & $13.2 \pm 2.9$ & $9.5 \pm 6.3$ & $3.2 \pm 2.7$ & $+0.1876$ ($p=0.00195$) \\
+Reconstruction latent 5-NN & $0.7090 \pm 0.0067$ & $0.6129 \pm 0.0053$ & $0.8190 \pm 0.0114$ & $3.6 \pm 0.0$ & $4.8 \pm 0.0$ & $1.1 \pm 2.2$ & $+0.2327$ ($p=0.00195$) \\
+Contrastive, heuristic negatives & $0.6868 \pm 0.0281$ & $0.5272 \pm 0.0529$ & $0.8344 \pm 0.0224$ & $17.1 \pm 4.4$ & $5.2 \pm 3.5$ & $6.8 \pm 3.6$ & $+0.2548$ ($p=0.00195$) \\
+\textbf{Contrastive, SSA-ratio negatives} & $0.9417 \pm 0.0128$ & $0.9126 \pm 0.0308$ & $0.9740 \pm 0.0064$ & $89.6 \pm 7.2$ & $92.4 \pm 4.0$ & $36.3 \pm 10.4$ & --- \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

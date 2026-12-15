@@ -1,42 +1,30 @@
-\begin{table*}[!ht]
+\begin{table}[!t]
 \centering
-\caption{Detection performance on the variable-load benchmark.}
+\caption{Clean variable-load detection benchmark on \texttt{dataset\_02} ($n=100$ healthy and $n=210$ faulty test sweeps, comprising $113$ isolated single faults and $97$ compound faults). All one-class detectors use strict zero-anomaly-label calibration at the healthy validation 97.5th percentile (\texttt{p97.5}); SSA residuals fit the bounded healthy plant family (Eq.~\eqref{eq:gvd_exact}) with unknown load $R \in [2, 8]\,\Omega$. Per-mode columns report isolated single-fault recall (\%) with exact test group sizes.}
 \label{tab:variable_load_benchmark}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.17}
-\textit{(a) Aggregate detection metrics}\par\smallskip
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccccccccc@{}}
 \toprule
-Detector & Use of fault labels & $\Fmain$ & $\Falt$ & $\AP$ & ROC AUC \\
+ & Fault & & & ROC & FP & $C_{\mathrm{out}}$ & $\mathrm{ESR}_C$ & $L_{\mathrm{out}}$ & $\mathrm{ESR}_L$ & $R_{\mathrm{ds},1}$ & Comp. & Time \\
+Detector & labels & $\Fmain$ & $\AP$ & AUC & ($n{=}100$) & ($n{=}23$) & ($n{=}28$) & ($n{=}22$) & ($n{=}21$) & ($n{=}19$) & ($n{=}97$) & [ms] \\
 \midrule
-One-class SVM & None & $0.6892$ & $0.6951$ & $0.5434$ & $0.7730$ \\
-Raw $k$-NN ($k=5$) & None & $0.7112$ & $0.7087$ & $0.6268$ & $0.8716$ \\
-Mahalanobis (ridge) & None & $0.7638$ & $0.8274$ & $0.7086$ & $0.9246$ \\
-Isolation forest & None & $0.8347$ & $0.8962$ & $0.7289$ & $0.9293$ \\
-Mahalanobis (Ledoit--Wolf) & None & $0.8992$ & $0.9196$ & $0.7874$ & $0.9582$ \\
-PCA (99\% variance, rank 4) & None & $0.7493$ & $0.7608$ & $0.6602$ & $0.8993$ \\
-PCA (retrospective rank 10) & Rank selection & $0.9347$ & $0.9453$ & $0.8538$ & $0.9703$ \\
-Transformer, SSA negatives & None & $0.9417 \pm 0.0128$ & $0.9433 \pm 0.0095$ & $0.9126 \pm 0.0308$ & $0.9740 \pm 0.0064$ \\
-Supervised gradient boosting & Training (90 faults) & $0.9340$ & --- & $0.9322$ & $0.9797$ \\
-\bottomrule
-\end{tabular*}
-\par\smallskip
-\textit{(b) Recall by fault type at the 97.5th percentile (\%)}\par\smallskip
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
-\toprule
-Detector & $C_{\mathrm{out}}$ & $\mathrm{ESR}_C$ & $L_{\mathrm{out}}$ & $\mathrm{ESR}_L$ & $R_{\mathrm{ds},1}$ & Compound \\
+One-class SVM & None & 0.6892 & 0.5434 & 0.7730 & 3/100 & 91.3 & 3.6 & 90.9 & 4.8 & 0.0 & 71.1 & 0.003 \\
+Raw $k$-NN ($k=5$) & None & 0.7112 & 0.6268 & 0.8716 & 2/100 & 91.3 & 3.6 & 90.9 & 4.8 & 0.0 & 76.3 & 0.010 \\
+Mahalanobis (ridge) & None & 0.7638 & 0.7086 & 0.9246 & 2/100 & 91.3 & 21.4 & 90.9 & 4.8 & 5.3 & 84.5 & 0.012 \\
+Isolation forest & None & 0.8347 & 0.7289 & 0.9293 & 5/100 & 100.0 & 60.7 & 95.5 & 19.0 & 10.5 & 89.7 & 0.056 \\
+PCA (99\% var., $d=4$) & None & 0.7493 & 0.6602 & 0.8993 & 2/100 & 95.7 & 14.3 & 90.9 & 9.5 & 0.0 & 81.4 & 0.001 \\
+Mahalanobis (Ledoit--Wolf) & None & 0.8992 & 0.7874 & 0.9582 & 3/100 & 100.0 & 71.4 & 95.5 & 66.7 & 15.8 & 95.9 & 0.014 \\
+SSA residual (healthy RMS) & None & 0.8587 & 0.7771 & 0.8758 & 4/100 & 87.0 & 100.0 & 100.0 & 4.8 & 0.0 & 92.8 & 12.31 \\
+SSA residual (uniform $L_2$) & None & 0.9640 & 0.9596 & 0.9814 & 6/100 & 91.3 & 100.0 & 95.5 & 100.0 & 73.7 & 99.0 & 14.16 \\
+PCA (retrospective $d=8$) & Rank & 0.9584 & 0.9079 & 0.9776 & 3/100 & 100.0 & 100.0 & 95.5 & 95.2 & 42.1 & 99.0 & 0.001 \\
+PCA (retrospective $d=10$) & Rank & 0.9347 & 0.8538 & 0.9703 & 2/100 & 95.7 & 89.3 & 95.5 & 90.5 & 21.1 & 97.9 & 0.002 \\
+\textbf{SSA-ratio Transformer (10 seeds)} & None & $\mathbf{0.9417 \pm 0.0128}$ & $\mathbf{0.9126 \pm 0.0308}$ & $0.9740 \pm 0.0064$ & 2.7 (0--6) & 100.0 & 89.6 & 91.8 & 92.4 & 36.3 & 97.4 & 0.37 / 9.1$^\dagger$ \\
 \midrule
-One-class SVM & $91.3$ & $3.6$ & $90.9$ & $4.8$ & $0.0$ & $71.1$ \\
-Raw $k$-NN ($k=5$) & $91.3$ & $3.6$ & $90.9$ & $4.8$ & $0.0$ & $76.3$ \\
-Mahalanobis (ridge) & $91.3$ & $21.4$ & $90.9$ & $4.8$ & $5.3$ & $84.5$ \\
-Isolation forest & $100.0$ & $60.7$ & $95.5$ & $19.0$ & $10.5$ & $89.7$ \\
-Mahalanobis (Ledoit--Wolf) & $100.0$ & $71.4$ & $95.5$ & $66.7$ & $15.8$ & $95.9$ \\
-PCA (99\% variance, rank 4) & $95.7$ & $14.3$ & $90.9$ & $9.5$ & $0.0$ & $81.4$ \\
-PCA (retrospective rank 10) & $95.7$ & $89.3$ & $95.5$ & $90.5$ & $21.1$ & $97.9$ \\
-Transformer, SSA negatives & $100.0$ & $89.6$ & $91.8$ & $92.4$ & $36.3$ & $97.4$ \\
-Supervised gradient boosting & $87.0$ & $100.0$ & $90.9$ & $81.0$ & $15.8$ & $99.0$ \\
+Supervised gradient boosting & Train (90) & 0.9340 & 0.9322 & 0.9797 & 0/100 & 87.0 & 100.0 & 90.9 & 81.0 & 15.8 & 99.0 & 0.018 \\
 \bottomrule
-\end{tabular*}
-\par\smallskip\parbox{\textwidth}{Transformer values are means over ten runs. Panel (a) reports mean $\pm$ SD. The supervised F1 and recalls use its own decision rule.}
-\end{table*}
+\end{tabular}
+}
+\par\smallskip\parbox{\textwidth}{\scriptsize Transformer metrics are mean $\pm$ SD across ten random seeds on the held-out split; FP reports mean (min--max) across seeds. $^\dagger$Batched compiled-graph inference time per sweep (GPU / CPU; streaming batch-1 is $13.5\,\mathrm{ms}$ GPU / $24.1\,\mathrm{ms}$ CPU). Supervised gradient boosting uses its $0.5$ probability threshold.}
+\end{table}

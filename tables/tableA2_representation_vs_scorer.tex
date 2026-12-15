@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{Representation-versus-scorer decoupling across ten seeds on \texttt{dataset\_02}. Values report $\Fmain$ across four post-hoc zero-label scorers and $\AP$ under 5-NN scoring.}
+\label{tab:representation_vs_scorer}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Representation & 5-NN $\Fmain$ & Ledoit--Wolf $\Fmain$ & PCA ($d{=}5$) $\Fmain$ & PCA ($d{=}10$) $\Fmain$ & 5-NN $\AP$ \\
+\midrule
+Reconstruction ($\mathbf{h}$) & $0.7090 \pm 0.0067$ & $0.7671 \pm 0.0289$ & $0.8293 \pm 0.0597$ & $0.9373 \pm 0.0208$ & $0.6129 \pm 0.0053$ \\
+Heuristic negatives ($\mathbf{z}$) & $0.6868 \pm 0.0281$ & $0.8042 \pm 0.0247$ & $0.6674 \pm 0.0606$ & $0.7343 \pm 0.0425$ & $0.5271 \pm 0.0530$ \\
+SSA negatives ($\mathbf{h}$) & $0.9296 \pm 0.0203$ & $0.9421 \pm 0.0037$ & $0.9502 \pm 0.0036$ & $0.9204 \pm 0.0188$ & $0.8898 \pm 0.0182$ \\
+\textbf{SSA negatives ($\mathbf{z}$)} & $0.9415 \pm 0.0125$ & $0.9504 \pm 0.0109$ & $0.9351 \pm 0.0129$ & $0.9474 \pm 0.0121$ & $0.9126 \pm 0.0304$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

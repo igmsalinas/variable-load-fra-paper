@@ -1,263 +1,451 @@
-\documentclass[journal]{IEEEtran}
+\documentclass[preprint,11pt]{elsarticle}
+
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{cite}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\geometry{margin=0.80in}
+\emergencystretch=2.2em
+
 \graphicspath{{figures/}}
-\emergencystretch=1.5em
-% Reserve space for the discussion under each full-width figure.
-\renewcommand{\dbltopfraction}{0.65}
-\setcounter{dbltopnumber}{1}
-\setlength{\dblfloatsep}{8pt plus 1pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
 
 \newcommand{\AP}{\mathrm{AP}_{0.05}}
 \newcommand{\Fmain}{\mathrm{F1}_{0.975}}
 
-\title{Detecting Component Degradation Under Variable Load From Buck Converter Frequency Responses}
-\author{Ignacio~Martin-Salinas$^*$, Jose~A.~Belloch, Adri\'an~Amor-Mart\'in, Pablo~Zumel, and~Cristina~Fernandez\thanks{The authors are with the Department of Electronic Technology, Universidad Carlos III de Madrid, Av. de la Universidad 30, 28911 Legan\'es, Madrid, Spain.}\thanks{$^*$Corresponding author.}}
+\journal{Machine Learning with Applications}
 
 \begin{document}
-\maketitle
+
+\begin{frontmatter}
+
+\title{Physics-Informed Negative Sampling for Anomaly Detection in Buck-Converter Frequency Responses under Variable Load}
+
+\author[uc3m]{Ignacio Martin-Salinas\corref{cor1}}
+\ead{igmartin@ing.uc3m.es}
+\author[uc3m]{Jose A. Belloch}
+\author[uc3m]{Adri\'an Amor-Mart\'in}
+\author[uc3m]{Pablo Zumel}
+\author[uc3m]{Cristina Fernandez}
+
+\cortext[cor1]{Corresponding author.}
+\affiliation[uc3m]{organization={Department of Electronic Technology, Universidad Carlos III de Madrid},
+            addressline={Av. de la Universidad 30},
+            city={Legan\'es},
+            postcode={28911},
+            state={Madrid},
+            country={Spain}}
 
 \begin{abstract}
-Load variation changes the small-signal frequency response of a buck converter and can mask the effects of component degradation. In a switched-simulation benchmark with load resistances from $2$ to $8\,\Omega$, the central 95\% of healthy peak magnitudes spans $8.5\,\mathrm{dB}$. We train a contrastive autoencoder on healthy spectra and synthetic fault views obtained by applying transfer-function ratios from a state-space-averaged model at nominal load. Training and validation anchors are healthy sweeps, and the detector takes a frequency response as its only input. Across ten training seeds evaluated on one held-out split, the mean F1 score is $0.9417\pm0.0128$ and average precision adjusted to an assumed fault prevalence of $5\%$ is $0.9126\pm0.0308$ (mean $\pm$ standard deviation). Mean recall is $89.6\%$ for isolated increases in capacitor equivalent series resistance (ESR) and $92.4\%$ for isolated increases in inductor ESR, compared with $3.6\%$ and $4.8\%$ for five-nearest-neighbor scoring on the input spectra. Mean F1 is $0.9160$ with simulated magnitude and phase jitter of standard deviations $0.15\,\mathrm{dB}$ and $0.75^\circ$, respectively. Mean recall for isolated increases in high-side switch on-resistance is $36.3\%$. These results characterize detection on a simulated benchmark and motivate validation with measured responses.
+Broadband small-signal frequency-response analysis (FRA) provides a non-invasive diagnostic signature for component degradation in DC--DC power converters, yet variations in operating load resistance alter output-filter damping and obscure subtle parasitic drifts. In a switched Altair PSIM 2026 synchronous buck benchmark spanning a $4\times$ resistive load range ($R_{\mathrm{out}} \in [2, 8]\,\Omega$), benign load changes induce an $8.5\,\mathrm{dB}$ peak-magnitude corridor that causes distance-based detectors, reconstruction autoencoders, and generic time-series contrastive augmentations to miss most isolated equivalent series resistance (ESR) faults. We investigate physics-informed negative sampling within a contrastive self-attention autoencoder (\texttt{CARLA-Transformer}) trained strictly on healthy variable-load sweeps and calibrated at the 97.5th percentile of healthy validation scores. Counterfactual fault views are synthesized in the complex plane by multiplying each healthy anchor spectrum by analytical transfer-function ratios derived from a parasitic-drop state-space-averaged (SSA) buck model evaluated at the fixed nominal $4\,\Omega$ load. While prior circuit knowledge of the nominal parameters and five degradation families informs negative synthesis, the deployed detector receives only the complex frequency response and requires neither labeled fault data nor online load sensing. Across ten paired random seeds on the variable-load test split ($100$ healthy, $210$ faulty sweeps), replacing heuristic contrastive negatives with nominal-load SSA transfer ratios raises mean $\Fmain$ from $0.6868$ to $0.9417 \pm 0.0128$ (exact paired sign-flip $p = 0.00195$) and prevalence-adjusted average precision at $5\%$ fault prevalence ($\AP$) to $0.9126 \pm 0.0308$, improving isolated capacitor and inductor ESR recalls to $89.6\%$ and $92.4\%$ versus $71.4\%$ and $66.7\%$ for Ledoit--Wolf Mahalanobis scoring ($\Fmain = 0.8992$). To establish when representation learning outperforms direct physical modeling, we also introduce a bounded nonlinear least-squares SSA healthy-manifold residual comparator with unknown load. Although the uniform-$L_2$ physical residual reaches $\Fmain = 0.9640$ on noiseless simulated sweeps, realistic polar FRA jitter ($0.05\text{--}0.15\,\mathrm{dB}$, $0.25^\circ\text{--}0.75^\circ$) triggers a $100/100$ false-alarm collapse under frozen thresholds (shared by retrospective rank-8 PCA and Ledoit--Wolf) and drops its $\AP$ from $0.9596$ to $0.6995$ at $0.15\,\mathrm{dB}$, whereas the frozen SSA-ratio Transformer retains $\Fmain = 0.9364$, $6.1/100$ false alarms, and $\AP = 0.9009$. Additional leave-one-fault-out (LOFO) trials, matched healthy--fault PSIM ratio audits ($147$ sweeps), an independent PSIM cohort ($280$ sweeps) covering near-tolerance guard-band severities, and strict unseen-load holdout retraining (raising unseen-load noisy $\AP$ to $0.6333$ in extrapolation and $0.7513$ in interpolation versus $0.1431$ and $0.0835$ for heuristic negatives) characterize both the generalization gains and the physical observability bounds of the approach, notably the weak light-load observability of high-side switch resistance ($36.3\%$ overall recall).
 \end{abstract}
 
-\begin{IEEEkeywords}
-Buck converters, condition monitoring, contrastive learning, frequency response, self-supervised anomaly detection.
-\end{IEEEkeywords}
+\begin{keyword}
+Buck converter \sep Condition monitoring \sep Contrastive learning \sep Frequency-response analysis \sep Physics-informed negative sampling \sep Self-supervised anomaly detection
+\end{keyword}
 
+\end{frontmatter}
+
+% =============================================================================
 \section{Introduction}\label{sec:1}
+% =============================================================================
 
-The frequency response of a power converter can change as its components degrade. Examples include capacitance loss, an increase in capacitor equivalent series resistance (ESR), and an increase in the on-resistance of a metal--oxide--semiconductor field-effect transistor (MOSFET) \cite{wang2014capacitors,zhao2021capacitors,celaya2010mosfet,dusmez2016sfra}. Frequency-response analysis (FRA) estimates the small-signal response to an applied perturbation. Digitally generated perturbations, including pseudorandom binary sequences, can support plant identification through the converter's control and measurement channels \cite{shirazi2009autotuning,roinila2021frequency}.
+Switched-mode DC--DC power converters are ubiquitous across electrified transport, aerospace power distribution, telecom infrastructure, and renewable microgrids, where gradual parametric wear-out of passive and semiconductor components dominates long-term reliability \cite{wang2014capacitors,zhao2021capacitors,celaya2010mosfet}. Unlike catastrophic short- or open-circuit failures that immediately trip hardware protection, gradual electrolyte dry-out in output capacitors (capacitance loss $C_{\mathrm{out}}$ and equivalent series resistance $\mathrm{ESR}_C$ growth), magnetic core or winding degradation ($L_{\mathrm{out}}$ loss and $\mathrm{ESR}_L$ elevation), and MOSFET bond-wire or solder fatigue ($R_{\mathrm{ds(on)}}$ increase) shift converter dynamics incrementally over thousands of operating hours. Broadband small-signal frequency-response analysis (FRA) measures the control-to-output transfer function $G_{vd}(j\omega)$ by injecting a low-amplitude digital excitation---such as a pseudorandom binary sequence (PRBS) or multitone perturbation---through existing pulse-width modulation (PWM) and output-voltage feedback paths without adding invasive component-level sensors \cite{shirazi2009autotuning,dusmez2016sfra,roinila2021frequency}.
 
-In a buck converter, increasing the load resistance reduces damping of the output filter. Across the healthy sweeps in our benchmark, the 2.5th and 97.5th percentiles of the peak magnitude differ by about $8.5\,\mathrm{dB}$. Responses to isolated component faults can overlap the healthy envelope over part of the measured band. This overlap makes the size of a spectral change an unreliable indicator of degradation.
+Deploying unsupervised or self-supervised anomaly detectors directly on broadband FRA sweeps outside fixed-load laboratory benches encounters a severe physical confound: legitimate changes in operating load resistance $R_{\mathrm{out}}$ alter the parallel damping term $1/(R_{\mathrm{out}} C_{\mathrm{out}})$ of the buck output filter. In our switched synchronous buck benchmark spanning $R_{\mathrm{out}} \in [2.0, 8.0]\,\Omega$ ($2.5\text{--}10\,\mathrm{A}$ at $20\,\mathrm{V}$), the 2.5th and 97.5th percentiles of healthy resonant peak magnitudes span $8.5\,\mathrm{dB}$. By contrast, isolated increases in $\mathrm{ESR}_C$, $\mathrm{ESR}_L$, or high-side MOSFET on-resistance $R_{\mathrm{ds},1}$ alter the complex response by fractions of a decibel within localized frequency bands, falling largely inside the healthy variable-load envelope. As a result, three standard paradigms break down when calibrated strictly without fault labels:
+\begin{enumerate}
+    \item \textbf{Input-space distance and reconstruction models:} Euclidean $k$-nearest neighbors ($k$-NN), one-class support vector machines (OC-SVM), and mean-squared-error (MSE) autoencoders allocate capacity and anomaly sensitivity to the dominant resonant load corridor, yielding single-digit recall ($3.6\%\text{--}13.2\%$) on isolated ESR degradation.
+    \item \textbf{Domain-agnostic contrastive augmentations:} Generic time-series negative generators (random spikes, dropouts, frequency warps, or amplitude scaling, as used in CARLA \cite{darban2025carla}) violate the smooth rational pole--zero structure of linear small-signal transfer functions, pushing the encoder to separate rough artifacts from smooth curves rather than isolating parametric drifts inside the load manifold.
+    \item \textbf{High-precision linear subspaces and exact physical fitting under measurement jitter:} Both principal component analysis (PCA) residuals \cite{jackson1979control} in a narrow, unobservable retrospective rank window ($d \in \{8, 9\}$) and direct nonlinear least-squares fitting of the exact state-space-averaged (SSA) circuit equation achieve very high accuracy on noiseless simulated sweeps. However, because both rely on sub-percent residual floors around the high-amplitude resonance peak, modest polar FRA acquisition jitter ($0.05\text{--}0.15\,\mathrm{dB}$, $0.25^\circ\text{--}0.75^\circ$) immediately triggers catastrophic false-alarm inflation under frozen thresholds and sharply degrades precision--recall ranking even after recalibration.
+\end{enumerate}
 
-We use a physics-informed contrastive autoencoder to detect component degradation from the complex control-to-output response (Fig.~\ref{fig:fig01}). During training, fault-to-healthy transfer-function ratios derived by state-space averaging (SSA) at nominal load generate synthetic negatives from healthy spectra. We refer to this detector as the SSA-ratio Transformer. It scores each query by its distance to nearby healthy training embeddings and sets the decision threshold using healthy validation sweeps.
+To reconcile variable-load invariance, resistive fault sensitivity, and realistic measurement-noise resilience without requiring labeled faulty hardware or online load-current sensors, we study a \textbf{physics-informed contrastive self-attention autoencoder} (the \emph{SSA-ratio Transformer}, Fig.~\ref{fig:fig01}). During self-supervised training on healthy variable-load sweeps alone, counterfactual negative views are synthesized in the complex plane by multiplying each healthy empirical anchor $H_i(j\omega)$ by an analytical fault-to-healthy transfer-function ratio $\Gamma_{\boldsymbol{\alpha}}(j\omega)$ derived from an exact parasitic-drop SSA buck model evaluated at the fixed nominal $4\,\Omega$ load. Using a Multi-Head Self-Attention encoder trained jointly with healthy reconstruction and directed contrastive loss, the model learns to attend across all frequency decades while attenuating the load-confounded resonance band. At inference time, the detector requires only the measured complex spectrum, scores each sweep by its 5-NN distance to healthy training embeddings on the unit hypersphere, and sets its alarm threshold at the empirical 97.5th percentile of healthy validation scores.
 
-We first quantify the agreement between the averaged model and switched simulations at known operating points. We then test the contribution of the nominal-load fault ratios on a shared variable-load split using reconstruction-only and heuristic-augmentation controls. Finally, we assess how simulated measurement noise affects detection, including its effect on principal component analysis (PCA) baselines.
-
-\begin{figure*}[t]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig01_system_and_carla_framework.pdf}
-\caption{Frequency-response analysis (FRA) and detection under variable load. (a) Synchronous buck stage with duty-ratio perturbation $\delta d$ and output-voltage response $\delta v_{\mathrm{out}}$. (b) Training views are the healthy anchor, its jittered and scaled positive, and a synthetic fault view obtained from the nominal-load state-space-averaged (SSA) transfer ratio. (c) The score is the mean distance to the five nearest healthy training embeddings (5-NN). The threshold $\tau$ is the 97.5th percentile of healthy validation scores.}
+\caption{Overview of the physics-informed variable-load FRA anomaly detection pipeline. (a) Switched synchronous buck stage ($R_{\mathrm{out}} \in [2, 8]\,\Omega$ unmeasured online) excited with duty-ratio perturbation $\delta d$ to acquire output-voltage response $\delta v_{\mathrm{out}}$. (b) Training views generated from healthy anchors via standardized jitter/scaling (positive view) and complex-plane multiplication by nominal-load ($4\,\Omega$) SSA transfer ratios $\Gamma_{\boldsymbol{\alpha}}(j\omega)$ (synthetic negative view). (c) Inference-time 5-NN scoring on unit-normalized projection embeddings $\mathbf{z} \in \mathbb{S}^{127}$ calibrated strictly at the healthy validation 97.5th percentile ($\tau$).}
 \label{fig:fig01}
-\end{figure*}
+\end{figure}
 
+Building on our initial reproducible variable-load benchmark, this article makes five concrete contributions focused on applied machine learning for power-converter monitoring:
+\begin{enumerate}
+    \item \textbf{Controlled causal evaluation of physics-informed negative sampling:} Holding the Transformer backbone, weight initializations, and zero-label 5-NN scoring rule identical across ten paired seeds on switched Altair PSIM 2026 sweeps (\texttt{dataset\_02}), we isolate the effect of replacing heuristic negatives with nominal-load SSA transfer ratios ($\Fmain: 0.6868 \to 0.9417$, $p = 0.00195$) and benchmark against classical detectors including Ledoit--Wolf Mahalanobis and five encoder backbones.
+    \item \textbf{Direct comparison against bounded physical-manifold fitting:} We formulate and benchmark an explicit nonlinear least-squares SSA healthy-manifold residual comparator with unknown operating load ($R_{\mathrm{out}} \in [2, 8]\,\Omega$) under both uniform complex-$L_2$ and Gauss--Markov relative frequency weightings, establishing the exact trade-offs in noiseless accuracy, measurement-noise robustness, and computational latency versus contrastive representation learning.
+    \item \textbf{Matched healthy--fault PSIM audit of the nominal-load ratio approximation:} Using a dedicated switched-PSIM campaign of $147$ sweeps ($138$ exact matched healthy--fault pairs across $2$, $4$, and $8\,\Omega$), we measure the exact discrepancy of $H_{\mathrm{healthy}}(R)\,\Gamma(4\,\Omega)$ relative to true switched faulty spectra by mode, load, severity, and frequency band, showing that perturbation cosine alignment exceeds $0.90$ across all modes and loads even when reactive resonance-band amplitude errors reach $18\%\text{--}35\%$.
+    \item \textbf{Separation of frozen-threshold noise shift from matched recalibration:} Across seven polar FRA jitter levels ($0.00\text{--}0.60\,\mathrm{dB}$, $0.00^\circ\text{--}3.00^\circ$), we separate frozen reference/threshold deployment from recalibrated operation, revealing a $100/100$ frozen false-alarm collapse in clean-calibrated uniform-$L_2$ SSA residual, retrospective PCA, and Ledoit--Wolf detectors alongside a $+20.1$-point $\AP$ advantage for the SSA-ratio Transformer at $0.15\,\mathrm{dB}$.
+    \item \textbf{Zero-shot mode transfer, independent guard-band cohort, and unseen-load holdout:} We evaluate five-mode strict Leave-One-Fault-Out (LOFO) generalization, test frozen detectors on an independent $280$-sweep PSIM cohort containing near-tolerance guard-band drifts and $8\text{--}10\,\Omega$ extrapolation, and execute strict unseen-load holdout retraining (extrapolation and interpolation) on the exact same physical states.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:2} reviews related work in converter FRA diagnostics, contrastive anomaly detection, and physics-guided industrial monitoring. Section~\ref{sec:3} formulates the switched buck benchmark, exact parasitic-drop SSA equations, and semiconductor observability limits. Section~\ref{sec:4} details the spectral representation, nominal-load transfer-ratio operator, contrastive self-attention architecture, and bounded physical residual comparator. Section~\ref{sec:5} describes the datasets, methodological separation of prior knowledge and calibration, evaluation metrics, and noise and holdout protocols. Section~\ref{sec:6} presents all empirical results and mechanistic attributions, Section~\ref{sec:7} discusses when physics-informed representation learning pays off and outlines deployment boundaries, and Section~\ref{sec:8} concludes the paper.
+
+% =============================================================================
 \section{Related Work}\label{sec:2}
+% =============================================================================
 
-D\"u\c{s}mez \emph{et al.} used software FRA to track MOSFET degradation in a boost converter \cite{dusmez2016sfra}. For buck converters, Zhao \emph{et al.} estimated output capacitance and ESR from load transients, and Zhang \emph{et al.} selected an injection frequency for online capacitance monitoring \cite{zhao2021bucktransient,zhang2025injection}. Cen and Stewart used adaptive observers for fault isolation and parameter estimation \cite{cen2017condition}. A sensitivity study of a silicon-carbide buck converter linked output-voltage features to changes in switch and filter parameters \cite{toussi2020sensitivity}. Ou \emph{et al.} used a physics-informed neural network to study differences in parameter identifiability \cite{ou2025parameter}. Our task is to detect abnormal broadband responses under variable load at the converter level.
+\subsection{Frequency-Response and Parametric Diagnostics in Power Converters}\label{sec:2_1}
 
-One-class methods score departures from healthy data. Examples include nearest-neighbor and covariance-based distances, the one-class support vector machine (SVM), isolation forest, and PCA reconstruction residuals \cite{cover1967knn,scholkopf2001estimating,liu2008isolation,ledoit2004wellconditioned,jackson1979control}. Autoencoders model nonlinear structure in healthy data through reconstruction \cite{sakurada2014autoencoders}. Under variable load, training on reconstruction alone can preserve load-related spectral features that are irrelevant to fault detection.
+Condition monitoring in switched-mode power stages broadly divides into dedicated component-level sensors and converter-level terminal diagnostics \cite{wang2014capacitors,zhao2021capacitors,celaya2010mosfet}. Dedicated schemes track capacitor ripple or switching transients to estimate $C_{\mathrm{out}}$ and $\mathrm{ESR}_C$ \cite{zhao2021bucktransient,zhang2025injection}, or instrument switch on-state voltage $V_{\mathrm{ds(on)}}$ for MOSFET wear-out \cite{celaya2010mosfet}. Converter-level small-signal identification unifies passive and semiconductor health sensing through existing digital PWM and ADC loops. Early autotuning studies demonstrated online loop-gain and plant FRA via digital PRBS excitation \cite{shirazi2009autotuning,roinila2021frequency}, while D\"u\c{s}mez \emph{et al.} \cite{dusmez2016sfra} applied software FRA to monitor high-voltage MOSFET aging in a boost converter. Crucially, Mann \emph{et al.} \cite{mann2016aging} systematically investigated aging detection capability in switch-mode converters by estimating component and parasitic variations from small-signal frequency responses identified with multitone excitation, demonstrating both the diagnostic promise of frequency-domain observables and their sensitivity to parameter coupling. Related model-based efforts have employed adaptive observers \cite{cen2017condition}, sensitivity analyses of SiC buck output-voltage features \cite{toussi2020sensitivity}, and physics-informed neural networks (PINNs) for buck parameter identifiability \cite{ou2025parameter}.
 
-Contrastive learning shapes representations through the choice of positive and negative pairs \cite{oord2018representation,chen2020simclr}. Anomaly detectors have used transformations of normal data for a training classification task or contrasted normal views with deliberately shifted versions \cite{bergman2020goad,tack2020csi}. We adapt the synthetic-negative strategy of CARLA, a contrastive representation learning method for time-series anomaly detection \cite{darban2025carla}. Our heuristic control applies generic spectral corruptions in the same autoencoder used for the transfer-ratio augmentation.
+Most closely related in machine-learning methodology is Miao \emph{et al.} \cite{miao2024contrastive}, who introduced a hierarchical (temporal and instance-level) contrastive learning framework paired with a support vector machine to detect and diagnose soft parametric faults in a DC--DC buck converter. Comparing the two approaches clarifies the practical data and instrumentation trade-off rather than raw benchmark scores from different testbeds. Miao \emph{et al.} \cite{miao2024contrastive} acquire passive output-voltage ripple waveforms without signal injection, localize individual faulty components, and validate directly on hardware prototypes, but require labeled healthy and faulty operating trajectories during training. Conversely, our framework requires active small-signal FRA excitation (available in digitally controlled converters \cite{roinila2021frequency}) and relies on prior knowledge of the nominal buck circuit and five degradation families to synthesize negative views, yet trains strictly on healthy variable-load sweeps without any real faulty units and detects anomalies from the spectrum alone without measuring the operating load.
 
-\section{Converter Model and Load Dependence}\label{sec:3}
+\subsection{One-Class, Contrastive, and Physics-Guided Industrial Anomaly Detection}\label{sec:2_2}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig02_physics_ssa_fidelity_and_bode.pdf}
-\caption{Load dependence and averaged-model agreement. (a) Pointwise central 95\% envelope from the 300 healthy training sweeps, with two isolated faults from the switched simulation ($\mathrm{ESR}_L$ increased by $120\%$ and $R_{\mathrm{ds},1}$ by $362\%$). The shaded frequency band covers the filter resonance. (b) Transfer ratios for selected single-parameter perturbations at $4\,\Omega$. Training intervals are given in Table~\ref{tab:converter_parameters}. (c) Median relative complex response error against switched simulation. Black markers show the 95th percentile across sweeps.}
-\label{fig:fig02}
-\end{figure*}
+Classical one-class anomaly detection scores departures from healthy training data via nearest-neighbor distances \cite{cover1967knn}, support-vector boundaries \cite{scholkopf2001estimating}, isolation trees \cite{liu2008isolation}, shrinkage-regularized Mahalanobis distances \cite{ledoit2004wellconditioned}, or PCA reconstruction residuals ($Q$-statistics) \cite{jackson1979control}. Deep reconstruction autoencoders extend linear subspaces to nonlinear manifolds \cite{sakurada2014autoencoders}, yet under wide nuisance operating-point variations they routinely allocate reconstruction capacity to the dominant operating variable (here, load damping) while missing subtle incipient faults.
 
-\subsection{Operating Conditions}\label{sec:3_1}
+Self-supervised contrastive learning shapes embedding geometry explicitly through positive and negative pair design \cite{oord2018representation,chen2020simclr}. Distributionally shifted negative views have proven effective in novelty and time-series anomaly detection, including GOAD \cite{bergman2020goad}, CSI \cite{tack2020csi}, and CARLA \cite{darban2025carla}. In applied industrial monitoring---an active focus area in \emph{Machine Learning with Applications}, spanning unsupervised pump fault detection from operational time series \cite{shaikh2025pumps} to physics-guided aeroengine health monitoring \cite{alam2026aeroengine}---domain structure determines whether synthetic negatives align with realistic degradation trajectories. Rather than applying generic signal corruptions or enforcing soft differential-equation penalties at test time, we embed exact small-signal transfer-function ratios directly into the contrastive negative-sampling operator during training, and evaluate both zero-shot transfer to omitted fault families and robustness under uncalibrated instrument noise.
 
-The synchronous buck converter operates at a nominal duty ratio $D=0.40$, with input voltage $V_{\mathrm{in}}=50\,\mathrm{V}$ and switching frequency $f_s=100\,\mathrm{kHz}$. Table~\ref{tab:converter_parameters} lists the nominal parameter values and sampling intervals. The fixed-load benchmark uses $R_{\mathrm{out}}=4\,\Omega$. The variable-load benchmark samples a resistive load from $2$ to $8\,\Omega$, corresponding to an ideal steady-state output current of $2.5$ to $10\,\mathrm{A}$ at $20\,\mathrm{V}$.
+% =============================================================================
+\section{Buck Converter Model, Load Dependence, and Observability}\label{sec:3}
+% =============================================================================
+
+\subsection{Switched Synchronous Buck Stage and Operating Conditions}\label{sec:3_1}
+
+We study a synchronous step-down (buck) DC--DC power stage simulated in Altair PSIM 2026 using switched periodic steady-state and small-signal AC-sweep solvers (\texttt{SW\_Mosfet} elements driven at $f_s = 100\,\mathrm{kHz}$ with $100\,\mathrm{ns}$ dead time, input voltage $V_{\mathrm{in}} = 50.0\,\mathrm{V}$, and duty ratio $D = 0.40$, yielding $V_{\mathrm{out}} \approx 20\,\mathrm{V}$). Table~\ref{tab:converter_parameters} summarizes the nominal component values, healthy manufacturing/operating tolerance intervals, intermediate guard-band evaluation intervals (reserved strictly for independent out-of-cohort testing), and primary fault intervals. Across all variable-load benchmarks, the load resistance varies continuously over $R_{\mathrm{out}} \in [2.0, 8.0]\,\Omega$ ($2.5\text{--}10.0\,\mathrm{A}$ ideal load current), with an additional light-load extrapolation slice $R_{\mathrm{out}} \in [8.0, 10.0]\,\Omega$ in the independent validation cohort.
 
 \input{tables/table01_converter_parameters.tex}
 
-In the ideal buck model, the coefficient of $s$ in the monic denominator includes $1/(R_{\mathrm{out}} C_{\mathrm{out}})$, so the load resistance affects the damping of the output filter. The nominal undamped $LC$ frequency and the capacitor ESR zero are
+At nominal component values (denoted by superscript $(0)$), the undamped $LC$ resonant frequency and capacitor ESR zero lie at
 \begin{align}
-f_0 &= \frac{1}{2\pi\sqrt{L_{\mathrm{out}}^{(0)}C_{\mathrm{out}}^{(0)}}}
-       \approx 1.125\,\mathrm{kHz}, \label{eq:resonance}\\
-f_z &= \frac{1}{2\pi C_{\mathrm{out}}^{(0)}\mathrm{ESR}_C^{(0)}}
-       \approx 79.6\,\mathrm{kHz}.
+f_0 &= \frac{1}{2\pi\sqrt{L_{\mathrm{out}}^{(0)} C_{\mathrm{out}}^{(0)}}} \approx 1.125\,\mathrm{kHz}, \label{eq:resonance} \\
+f_z &= \frac{1}{2\pi C_{\mathrm{out}}^{(0)} \mathrm{ESR}_C^{(0)}} \approx 79.6\,\mathrm{kHz}. \label{eq:esr_zero}
 \end{align}
-Superscript $(0)$ denotes nominal values. Reducing the capacitance or inductance raises the undamped frequency, while increasing capacitor ESR moves its zero toward the measured band.
+Each FRA sweep records magnitude in decibels and phase in degrees on a shared grid of $N_f = 101$ logarithmically spaced frequencies spanning $100\,\mathrm{Hz}$ to $50\,\mathrm{kHz}$ (the Nyquist limit $f_s/2$). Even at the lightest simulated load and lowest degraded inductance ($L_{\mathrm{out}} = 80\,\mu\mathrm{H}$), the ideal peak-to-peak inductor current ripple is $\Delta i_L = V_{\mathrm{out}}(1 - D)/(L_{\mathrm{out}} f_s) = 1.50\,\mathrm{A}$, leaving a positive inductor valley current of $1.75\,\mathrm{A}$ at $R_{\mathrm{out}} = 8.0\,\Omega$ and $1.25\,\mathrm{A}$ at $R_{\mathrm{out}} = 10.0\,\Omega$, ensuring continuous conduction mode (CCM) across $100\%$ of simulated states. Healthy and faulty parameter boxes are sampled via Latin Hypercube Sampling (LHS) \cite{mckay1979comparison}.
 
-The switched model uses $100\,\mathrm{ns}$ of dead time and a nominal low-side on-resistance of $10\,\mathrm{m}\Omega$. Each sweep contains $N_f=101$ logarithmically spaced frequencies from $100\,\mathrm{Hz}$ to $50\,\mathrm{kHz}$, half the switching frequency. Latin hypercube sampling covers the healthy component and load intervals \cite{mckay1979comparison}. For each fault mode, the degraded component's sampling interval is disjoint from its healthy interval. At $8\,\Omega$ and the minimum simulated inductance of $80\,\mu\mathrm{H}$, the ideal inductor ripple is $1.50\,\mathrm{A}$ peak to peak and the estimated valley current is $1.75\,\mathrm{A}$. This positive valley current supports the continuous-conduction assumption over the simulated range.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig02_physics_ssa_fidelity_and_bode.pdf}
+\caption{Physical characterization of the variable-load confound and known-load SSA fidelity. (a) Pointwise central 95\% healthy Bode envelope across the 300 variable-load training sweeps ($R_{\mathrm{out}} \in [2, 8]\,\Omega$, spanning $8.5\,\mathrm{dB}$ at resonance) overlaid with two isolated switched-PSIM faults ($\mathrm{ESR}_L$ $+120\%$ and $R_{\mathrm{ds},1}$ $+362\%$). (b) Analytical nominal-load ($4\,\Omega$) transfer ratios $\Gamma_{\boldsymbol{\alpha}}(j\omega)$ for selected single-component degradations. (c) Known-load relative complex $L_2$ discrepancy against switched PSIM across \texttt{dataset\_02} ($800$ sweeps, median $0.0952\%$) and archived fixed-load \texttt{dataset\_01} ($4{,}723$ sweeps, $0.0917\%$); black markers denote the 95th percentile.}
+\label{fig:fig02}
+\end{figure}
 
-\subsection{Averaged Control-to-Output Response}\label{sec:3_2}
+\subsection{Exact Parasitic-Drop State-Space-Averaged Transfer Function}\label{sec:3_2}
 
-We derive the small-signal control-to-output transfer function $G_{vd}(s)$ from the continuous-conduction averaged model \cite{middlebrook1976general,erickson2001fundamentals}. Here, $s$ is the Laplace variable, $R=R_{\mathrm{out}}$, $L=L_{\mathrm{out}}$, $C=C_{\mathrm{out}}$, and $r_C=\mathrm{ESR}_C$. The averaged series resistance and steady-state inductor current are
-\begin{align}
-R_s &= \mathrm{ESR}_L + D R_{\mathrm{ds},1} + (1-D)R_{\mathrm{ds},2},\\
-I_L &= DV_{\mathrm{in}}/(R+R_s),
-\end{align}
-where $R_{\mathrm{ds},1}$ and $R_{\mathrm{ds},2}$ are the high- and low-side on-resistances. Linearizing the term $dV_{\mathrm{in}}-R_s(d)i_L$ about $(D,I_L)$ gives the duty-to-switch-node gain $V_{\mathrm{eff}}=V_{\mathrm{in}}-I_L(R_{\mathrm{ds},1}-R_{\mathrm{ds},2})$. The parallel combination of $R$ and the lossy capacitor has impedance $Z_p(s)=R(1+sCr_C)/(1+sC(R+r_C))$. Substituting it into the voltage divider $V_{\mathrm{eff}} Z_p(s)/(sL+R_s+Z_p(s))$ gives
+Standard lossless small-signal buck models \cite{middlebrook1976general,erickson2001fundamentals} approximate DC control-to-output gain as $G_{vd}(0) \approx V_{\mathrm{in}}$, which incurs $4.03\%$ median complex error when $R_{\mathrm{out}}$ drops to $2\,\Omega$. Incorporating inductor winding resistance $\mathrm{ESR}_L$, asymmetric switch on-resistances $R_{\mathrm{ds},1}, R_{\mathrm{ds},2}$, and capacitor ESR $r_C = \mathrm{ESR}_C$ into the CCM state-space-averaged equations with $L = L_{\mathrm{out}}$, $C = C_{\mathrm{out}}$, and $R = R_{\mathrm{out}}$ yields averaged series resistance $R_s = \mathrm{ESR}_L + D R_{\mathrm{ds},1} + (1 - D) R_{\mathrm{ds},2}$, steady-state inductor current $I_L = D V_{\mathrm{in}} / (R + R_s)$, and linearized switch-node gain $V_{\mathrm{eff}} = V_{\mathrm{in}} - I_L (R_{\mathrm{ds},1} - R_{\mathrm{ds},2})$. Evaluating the voltage divider across the parallel combination of $R$ and the lossy capacitor produces
 \begin{equation}
 \label{eq:gvd_exact}
-G_{vd}(s;\boldsymbol{\theta},R)
-=\frac{V_{\mathrm{eff}} R(1+sCr_C)}
-{a_0+a_1s+a_2s^2},
+G_{vd}(s; \boldsymbol{\theta}, R) = \frac{V_{\mathrm{eff}} R (1 + s C r_C)}{a_0 + a_1 s + a_2 s^2},
 \end{equation}
-with
-\begin{align*}
-a_0 &= R+R_s,\\
-a_1 &= L+C[R_s(R+r_C)+Rr_C],\\
-a_2 &= LC(R+r_C).
-\end{align*}
-The vector $\boldsymbol{\theta}$ collects the component parameters. Equation~\eqref{eq:gvd_exact} averages the two conducting intervals. The switched simulation also includes the dead-time interval.
-
-Fig.~\ref{fig:fig02}(a) shows the healthy response envelope and two isolated faults. Increases in $\mathrm{ESR}_L$ or $R_{\mathrm{ds},1}$ reduce low-frequency gain and change damping. Higher $\mathrm{ESR}_C$ shifts the zero and affects the upper part of the measured band. Fig.~\ref{fig:fig02}(b) shows how these changes appear in the nominal-load ratios used for augmentation.
-
-For a given sweep, we report the Euclidean norm of the difference between the complex averaged and switched responses, divided by the Euclidean norm of the switched response. The denominator and numerator use the same frequency grid. In the 800 variable-load sweeps, the median relative error was $14.874\%$ when the conduction-loss model used $4\,\Omega$ for every sweep. It was $4.033\%$ for the approximation with $G_{vd}(0)=V_{\mathrm{in}}$ at the simulated loads. With conduction losses and the actual simulated loads, the median was $0.0952\%$, the 95th percentile was $0.1360\%$, and the maximum was $0.2614\%$. The archived fixed-load assessment reports a median of $0.0917\%$ over 4,723 sweeps [Fig.~\ref{fig:fig02}(c)]. This aggregate can downweight relative discrepancies in low-gain parts of the band. Section~\ref{sec:4_2} treats the nominal-load approximation used for augmentation separately.
-
-\subsection{Sensitivity to Switch On-Resistance}\label{sec:3_3}
-
-Varying the low-side on-resistance produced nearly identical sweeps in the switched model. On that basis, we use an effective $R_{\mathrm{ds},2}=0$ in the averaged-model comparisons and in the augmentation model. The benchmark evaluates the other five fault modes. In hardware, current through the low-side channel and body diode depends on gate timing, device resistance, and inductor current.
-
-At $D=0.40$, a high-side fault increases $R_s$ by $8$ to $56\,\mathrm{m}\Omega$ relative to nominal. Healthy variation in inductor ESR changes $R_s$ by $-15$ to $+40\,\mathrm{m}\Omega$. High-side resistance also affects $V_{\mathrm{eff}}$. The overlap in series resistance suggests why isolated high-side faults can be difficult to distinguish from healthy variation, especially when the load also changes.
-
-\section{Physics-Informed Contrastive Autoencoder}\label{sec:4}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig03_carla_transformer_architecture.pdf}
-\caption{Contrastive autoencoder. (a) The shared encoder maps each sequence of 101 two-channel frequency tokens to a 128-dimensional vector. (b) The decoder reconstructs the healthy anchor and is trained using mean squared error (MSE). (c) The projection head produces unit-length embeddings for contrastive learning and anomaly scoring. ReLU denotes the rectified linear unit.}
-\label{fig:fig03}
-\end{figure*}
-
-\subsection{Complex Spectral Representation}\label{sec:4_1}
-
-Let $M_{ik}$ and $\phi_{ik}$ denote the magnitude in decibels and the phase in degrees for sweep $i$ at angular frequency $\omega_k=2\pi f_k$. We convert the polar measurements to complex form and then retain their Cartesian components
+with denominator coefficients
 \begin{align}
-H_i(j\omega_k) &= 10^{M_{ik}/20}\exp(j\pi\phi_{ik}/180), \label{eq:cartesian}\\
-\widetilde{\mathbf X}_{ik}
- &= \big[\operatorname{Re}H_i(j\omega_k),\,
-          \operatorname{Im}H_i(j\omega_k)\big].
+a_0 &= R + R_s, \nonumber \\
+a_1 &= L + C\big[R_s(R + r_C) + R r_C\big], \nonumber \\
+a_2 &= L C (R + r_C),
 \end{align}
-The Cartesian representation avoids discontinuities from wrapping the phase angle. We standardize the real and imaginary channels separately, using one mean and one standard deviation per channel computed over all frequencies and healthy training sweeps. We apply the same statistics to augmented, validation, and test inputs. The standardized input is denoted by $\mathbf X_i$.
+where $\boldsymbol{\theta} = (C, r_C, L, \mathrm{ESR}_L, R_{\mathrm{ds},1}, R_{\mathrm{ds},2})$.
 
-\subsection{Nominal-Load Transfer-Ratio Augmentation}\label{sec:4_2}
+Equation~\eqref{eq:gvd_exact} clarifies the variable-load confound visible in Fig.~\ref{fig:fig02}(a): sweeping $R \in [2, 8]\,\Omega$ changes the parallel damping term $L / (R + r_C)$ in $a_1 / a_2$ by nearly $4\times$, moving the healthy resonant peak across $8.5\,\mathrm{dB}$ (2.5th--97.5th percentile span) while leaving DC gain almost unchanged. By contrast, $\mathrm{ESR}_L$ and $R_{\mathrm{ds},1}$ reduce low-frequency gain through $R/(R+R_s)$ and $V_{\mathrm{eff}}$ while adding series damping, $\mathrm{ESR}_C$ lifts high-frequency magnitude and phase lead via $1 + s C r_C$, and $C_{\mathrm{out}}$ or $L_{\mathrm{out}}$ drops translate $f_0$ upward in frequency.
 
-For each anchor, we draw independent zero-mean Gaussian perturbations for the standardized entries. Their standard deviation is $0.01$ times the anchor's standard deviation across frequencies and channels. We then multiply the perturbed spectrum by one factor drawn uniformly from $[0.98,1.02]$. To generate a negative, we sample one of the five fault modes uniformly and draw a component multiplier uniformly from its fault interval in Table~\ref{tab:converter_parameters}, relative to that component's nominal value. The vector $\boldsymbol{\alpha}$ contains the selected multiplier and ones for all other components. With nominal load $R^{(0)}=4\,\Omega$ and elementwise multiplication $\odot$, we define
+Evaluating Eq.~\eqref{eq:gvd_exact} (with $R_{\mathrm{ds},2} = 0$, Section~\ref{sec:3_3}) against switched PSIM sweeps at known operating parameters confirms high plant-modeling accuracy [Fig.~\ref{fig:fig02}(c)]: on the $800$ variable-load sweeps of \texttt{dataset\_02}, median relative complex $L_2$ discrepancy $\|G_{vd} - H_{\mathrm{PSIM}}\|_2 / \|H_{\mathrm{PSIM}}\|_2$ drops from $14.874\%$ (evaluating Eq.~\eqref{eq:gvd_exact} at fixed $R = 4\,\Omega$) and $4.033\%$ (lossless-gain textbook model at true $R$) to \textbf{$0.0952\%$} (95th percentile $0.1360\%$, maximum $0.2614\%$). On the $100$ fresh healthy sweeps of our independent cohort (\texttt{dataset\_03\_\allowbreak{}independent}), median discrepancy is virtually identical at $0.0919\%$ (95th percentile $0.1113\%$), matching the archived fixed-load reference ($0.0917\%$ across $4{,}723$ sweeps). Crucially, this $0.0952\%$ figure validates Eq.~\eqref{eq:gvd_exact} when the true load $R$ is known; the approximation error of applying a nominal-load fault ratio at an unknown load is analyzed separately in Section~\ref{sec:6_1}.
+
+\subsection{Semiconductor Observability Limits and Load Dependence}\label{sec:3_3}
+
+Two physical constraints govern semiconductor fault observability from $G_{vd}(j\omega)$ alone:
+\begin{enumerate}
+    \item \textbf{Low-side switch clamping ($R_{\mathrm{ds},2}$):} In Altair PSIM's \texttt{SW\_Mosfet} model, third-quadrant conduction clamps freewheeling current across the parallel body diode, rendering variations in $R_{\mathrm{ds},2}$ nearly indistinguishable in small-signal AC sweeps. Setting $R_{\mathrm{ds},2} = 0$ in Eq.~\eqref{eq:gvd_exact} reproduces switched PSIM to $0.0952\%$ median error; accordingly, $R_{\mathrm{ds},2}$-only faults are excluded from active diagnostic claims.
+    \item \textbf{Load-dependent observability ceiling of $R_{\mathrm{ds},1}$:} High-side on-resistance enters $R_s$ weighted by $D = 0.40$ and modifies $V_{\mathrm{eff}}$ via $-I_L R_{\mathrm{ds},1} = -D V_{\mathrm{in}} R_{\mathrm{ds},1} / (R + R_s)$. Over the fault interval $R_{\mathrm{ds},1} \in [30, 150]\,\mathrm{m}\Omega$ (Table~\ref{tab:converter_parameters}), the series-resistance increment $D \Delta R_{\mathrm{ds},1} \in [8, 56]\,\mathrm{m}\Omega$ overlaps substantially with the $55\,\mathrm{m}\Omega$ healthy tolerance span of inductor winding resistance ($\mathrm{ESR}_L \in [85, 140]\,\mathrm{m}\Omega$). Moreover, because both the ohmic voltage divider $R/(R + R_s)$ and the inductor current $I_L \propto 1/R$ scale inversely with load resistance, $R_{\mathrm{ds},1}$ and $\mathrm{ESR}_L$ perturbations are approximately $4\times$ stronger at heavy load ($2\,\Omega$, $10\,\mathrm{A}$) than at light load ($8\,\Omega$, $2.5\,\mathrm{A}$). As verified in Section~\ref{sec:6_1}, this physical scaling makes isolated $R_{\mathrm{ds},1}$ faults moderately detectable at $2\text{--}4\,\Omega$ yet nearly unobservable at $8\,\Omega$.
+\end{enumerate}
+
+% =============================================================================
+\section{Methodology}\label{sec:4}
+% =============================================================================
+
+\subsection{Cartesian Spectral Preprocessing}\label{sec:4_1}
+
+Raw polar measurements $(M_{ik}, \phi_{ik})$ in decibels and degrees at frequencies $\omega_k = 2\pi f_k$ ($k = 1, \dots, 101$) are converted into complex transfer-function values and stacked as smooth two-channel Cartesian sequences to avoid $2\pi$ phase-wrapping discontinuities:
 \begin{align}
-\Gamma_{\boldsymbol{\alpha}}(j\omega_k) &=
-\frac{G_{vd}(j\omega_k;\boldsymbol{\alpha}\odot\boldsymbol{\theta}^{(0)},R^{(0)})}
-     {G_{vd}(j\omega_k;\boldsymbol{\theta}^{(0)},R^{(0)})},
-\label{eq:gamma_ratio}\\
-H_i^-(j\omega_k) &= H_i(j\omega_k)\Gamma_{\boldsymbol{\alpha}}(j\omega_k).
+H_i(j\omega_k) &= 10^{M_{ik}/20} \exp\!\left(j \pi \phi_{ik} / 180\right), \label{eq:cartesian} \\
+\widetilde{\mathbf{X}}_{ik} &= \big[\operatorname{Re} H_i(j\omega_k),\; \operatorname{Im} H_i(j\omega_k)\big] \in \mathbb{R}^2.
 \end{align}
-We multiply the anchor spectrum by the ratio in \eqref{eq:gamma_ratio} before standardizing the negative view. This retains the complex spectrum of the anchor as the starting point and applies a modeled change in magnitude and phase. For example, increasing $r_C$ moves the ESR zero while preserving the dc gain in this model, and changes in $L$ or $C$ shift the poles. The ratio approximates the effect of a fault at the anchor's unknown load and component values using nominal conditions.
+The real and imaginary channels are standardized independently using one global scalar mean and one standard deviation per channel computed strictly over all frequencies and healthy training sweeps; the frozen statistics $(\boldsymbol{\mu}, \boldsymbol{\sigma})$ are applied unchanged to synthetic training views, validation sweeps, and held-out test cohorts, producing $\mathbf{X}_i \in \mathbb{R}^{101 \times 2}$.
 
-\subsection{Encoder, Decoder, and Projection}\label{sec:4_3}
+\subsection{Nominal-Load SSA Transfer-Ratio Negative Synthesis}\label{sec:4_2}
 
-The encoder processes the 101 frequency bins as a sequence of two-channel tokens (Fig.~\ref{fig:fig03}). It applies a linear input projection and sinusoidal positional encoding, followed by two self-attention blocks of widths 64 and 128, each with four attention heads \cite{vaswani2017attention}. The attention and feed-forward sublayers use residual connections and layer normalization. The feed-forward layers have hidden widths 256 and 512 and use rectified linear units (ReLUs). The model uses no dropout. Global average pooling and a linear projection yield the 128-dimensional representation $\mathbf h=f(\mathbf X)$.
+During training, only healthy variable-load spectra $\{H_i(j\omega)\}$ are observed, and each sweep's true load resistance $R_i$ is unknown. For each healthy anchor $\mathbf{X}_i$, a positive view $\mathbf{X}_i^+$ is created in standardized space by adding zero-mean Gaussian noise with standard deviation $0.01$ times the anchor's standard deviation and multiplying by a scalar factor drawn uniformly from $[0.98, 1.02]$.
 
-The decoder $g$ expands $\mathbf h$ into a sequence, adds sinusoidal positional encoding, and applies two self-attention blocks of widths 128 and 64. A linear projection produces the two reconstructed channels at each frequency. The separate projection head $p$ has two 128-unit dense layers with batch normalization and a ReLU between them \cite{chen2020simclr}. After $\ell_2$ normalization, the unit-length vector $\mathbf z=p(\mathbf h)$ is used for contrastive training and anomaly scoring.
-
-\subsection{Training Objective and Decision Rule}\label{sec:4_4}
-
-For a batch of $B$ healthy anchors, the shared encoder and projection head map the anchor, positive view, and synthetic negative to $\mathbf z_i$, $\mathbf z_i^+$, and $\mathbf z_i^-$, respectively. Define $u(\mathbf z,\mathbf v)=\exp(\mathbf z^\top\mathbf v/T)$ with temperature $T=0.10$. The contrastive loss compares each anchor with its paired positive and negative \cite{oord2018representation}.
+To generate a counterfactual negative view without measuring $R_i$, we sample one of the five active fault modes uniformly from $\mathcal{M} = \{C_{\mathrm{out}}, \mathrm{ESR}_C, L_{\mathrm{out}}, \mathrm{ESR}_L, R_{\mathrm{ds},1}\}$, draw a fault multiplier uniformly from its Table~\ref{tab:converter_parameters} fault interval relative to nominal, form the multiplier vector $\boldsymbol{\alpha}$ (unity on all non-faulted components), and evaluate the analytical transfer ratio of Eq.~\eqref{eq:gvd_exact} at the \textbf{fixed nominal load} $R^{(0)} = 4.0\,\Omega$:
 \begin{align}
-Z_i &= u(\mathbf z_i,\mathbf z_i^+)+u(\mathbf z_i,\mathbf z_i^-),\\
-\mathcal L_{\mathrm c}
- &= -\frac{1}{B}\sum_{i=1}^B\log\frac{u(\mathbf z_i,\mathbf z_i^+)}{Z_i}.
+\Gamma_{\boldsymbol{\alpha}}(j\omega_k) &= \frac{G_{vd}\!\left(j\omega_k;\, \boldsymbol{\alpha} \odot \boldsymbol{\theta}^{(0)},\, R^{(0)}\right)}{G_{vd}\!\left(j\omega_k;\, \boldsymbol{\theta}^{(0)},\, R^{(0)}\right)}, \label{eq:gamma_ratio} \\
+H_i^-(j\omega_k) &= H_i(j\omega_k)\, \Gamma_{\boldsymbol{\alpha}}(j\omega_k).
 \end{align}
-The training objective is $5\mathcal L_{\mathrm{rec}}+0.5\mathcal L_{\mathrm c}$. Here, $\mathcal L_{\mathrm{rec}}$ is the mean squared error (MSE) between the standardized anchors and their reconstructions. We train with Adam \cite{kingma2015adam} at a learning rate of $5\times10^{-5}$ for up to 150 epochs, with batches of up to 64 anchors. We use the loss on healthy validation sweeps and their fixed synthetic views to select the checkpoint. Training stops after 25 epochs without an improvement of at least $10^{-5}$.
+The complex product $H_i^-(j\omega_k)$ is computed prior to Cartesian standardization. Analytically, because each buck transfer function in Eq.~\eqref{eq:gvd_exact} has a linear numerator and a quadratic denominator, the synthetic product $H_a(s) H_f(s) / H_0(s)$ has a rational denominator of degree up to five prior to any pole--zero cancellation (two poles from the empirical anchor $H_a$, two from the perturbed nominal plant $H_f$, and one from the nominal ESR zero in $H_0$). When $R_i \neq R^{(0)}$ or the anchor's reactive components deviate from nominal, the poles of $H_a(s)$ and $H_0(s)$ do not cancel identically, producing an approximation error around the $LC$ resonance that we quantify directly on matched PSIM pairs in Section~\ref{sec:6_1}. Crucially, $\Gamma_{\boldsymbol{\alpha}}(j\omega)$ is an \emph{empirical training operator} rather than an exact circuit re-simulator: it requires zero online load sensing and only nominal datasheet parameters.
 
-At inference, the encoder and projection head produce the query embedding $\mathbf z$. Let $\mathcal N_5(\mathbf z)$ be its five nearest neighbors among the healthy training embeddings. The anomaly score is the mean Euclidean distance to these embeddings
+\subsection{Contrastive Self-Attention Autoencoder and Zero-Label Scoring}\label{sec:4_3}
+
+Disentangling resistive degradation from variable load requires comparing widely separated frequency regimes simultaneously---specifically, contrasting the DC gain plateau ($100\text{--}400\,\mathrm{Hz}$) against the load-confounded resonance peak ($0.7\text{--}2\,\mathrm{kHz}$) and the high-frequency ESR transition ($8\text{--}50\,\mathrm{kHz}$). The shared encoder $f$ processes the $101$ standardized Cartesian tokens via a linear input projection, sinusoidal positional encoding \cite{vaswani2017attention}, and two Multi-Head Self-Attention blocks of widths $64$ and $128$ (four heads each, residual connections with layer normalization, ReLU feed-forward hidden widths $256$ and $512$, zero dropout), followed by global average pooling and linear projection to $\mathbf{h} = f(\mathbf{X}) \in \mathbb{R}^{128}$. A symmetric two-block self-attention decoder $g$ ($128 \to 64 \to 2$) reconstructs the healthy anchor $\hat{\mathbf{X}} = g(\mathbf{h})$, while a two-layer MLP projection head $p$ ($128 \to \text{BatchNorm} \to \text{ReLU} \to 128$) maps $\mathbf{h}$ onto the unit hypersphere $\mathbf{z} = p(\mathbf{h}) / \|p(\mathbf{h})\|_2 \in \mathbb{S}^{127}$ \cite{chen2020simclr}.
+
+For a mini-batch of $B$ healthy anchors with unit embeddings $\mathbf{z}_i$, positives $\mathbf{z}_i^+$, and SSA-ratio negatives $\mathbf{z}_i^-$, letting $u(\mathbf{z}, \mathbf{v}) = \exp(\mathbf{z}^\top \mathbf{v} / T)$ with temperature $T = 0.10$, the directed contrastive loss \cite{oord2018representation,darban2025carla} is
+\begin{equation}
+\label{eq:carla_loss}
+\mathcal{L}_{\mathrm{c}} = -\frac{1}{B}\sum_{i=1}^{B} \log \frac{u(\mathbf{z}_i, \mathbf{z}_i^+)}{u(\mathbf{z}_i, \mathbf{z}_i^+) + u(\mathbf{z}_i, \mathbf{z}_i^-)}.
+\end{equation}
+The composite training objective minimizes $5.0\,\mathcal{L}_{\mathrm{rec}} + 0.5\,\mathcal{L}_{\mathrm{c}}$, where $\mathcal{L}_{\mathrm{rec}}$ is the reconstruction MSE computed strictly on healthy anchors to prevent embedding collapse across the variable-load manifold. Models are trained with Adam \cite{kingma2015adam} ($\eta = 5 \times 10^{-5}$, batch size up to $64$, up to $150$ epochs, early stopping patience $25$ on healthy validation loss with fixed validation synthetic views).
+
+At deployment, the decoder and physics injector are discarded. Every query spectrum $\mathbf{X}$ is scored by its mean Euclidean distance to its five nearest neighbors $\mathcal{N}_5(\mathbf{z})$ among the frozen healthy training embeddings $\mathcal{Z}_{\mathrm{train}} \subset \mathbb{S}^{127}$:
 \begin{equation}
 \label{eq:knn_score}
-a(\mathbf X)=\frac{1}{5}\sum_{\mathbf v\in\mathcal N_5(\mathbf z)}
-\|\mathbf z-\mathbf v\|_2.
+a(\mathbf{X}) = \frac{1}{5} \sum_{\mathbf{v} \in \mathcal{N}_5(\mathbf{z})} \|\mathbf{z} - \mathbf{v}\|_2.
 \end{equation}
-We flag a query if $a(\mathbf X)>\tau$, where $\tau$ is the empirical 97.5th percentile of scores on the healthy validation sweeps. We denote test F1 at this operating point by $\Fmain$. The corresponding nominal exceedance rate is $2.5\%$ on the calibration distribution. The observed test false-positive rate is reported separately.
+A sweep is flagged anomalous if $a(\mathbf{X}) > \tau$, where $\tau$ is fixed strictly as the empirical $97.5$th percentile (\texttt{p97.5}) of scores on healthy validation sweeps alone (with zero anomalous validation labels).
 
-\section{Experimental Design}\label{sec:5}
+\subsection{Bounded SSA Physical-Manifold Residual Comparator}\label{sec:4_4}
 
-\subsection{Simulation Benchmarks}\label{sec:5_1}
+Because Eq.~\eqref{eq:gvd_exact} matches switched PSIM to $0.0952\%$ at known operating points, a rigorous applied-ML evaluation must test whether a deep contrastive encoder is even necessary relative to direct model-based residual scoring. We therefore implement a bounded physical-manifold residual detector (\texttt{SSAManifold\allowbreak{}Residual\allowbreak{}Detector}) sharing the exact same zero-label calibration protocol. Given an inverse-standardized complex query response $H(j\omega_k)$, we solve the box-constrained nonlinear least-squares problem over the six-dimensional healthy parameter and load box $\mathcal{B}_{\mathrm{healthy}} = \Theta_{\mathrm{healthy}} \times [R_{\min}, R_{\max}]$ (Table~\ref{tab:converter_parameters}):
+\begin{equation}
+\label{eq:ssa_residual}
+r(H) = \min_{(\boldsymbol{\theta}, R) \in \mathcal{B}_{\mathrm{healthy}}} \sqrt{\frac{1}{2 N_f} \sum_{k=1}^{N_f} w_k^2 \left| G_{vd}(j\omega_k; \boldsymbol{\theta}, R) - H(j\omega_k) \right|^2},
+\end{equation}
+using trust-region reflective optimization (\texttt{scipy.\allowbreak{}optimize.\allowbreak{}least\_squares}) equipped with the exact closed-form complex analytic Jacobian of Eq.~\eqref{eq:gvd_exact} and deterministic multi-start initialization across loads $R_0 \in \{2.6, 4.0, 6.6\}\,\Omega$. Importantly, Eq.~\eqref{eq:ssa_residual} scores departure from the healthy plant family without requiring unique identification of individual component values.
 
-Both benchmarks use frequency sweeps from switched Altair PSIM simulations of the converter in Table~\ref{tab:converter_parameters}. The fixed-load comparison draws on an archived benchmark of 4,723 sweeps. The archived test subset contains 520 healthy and 666 faulty sweeps after excluding sweeps with only low-side switch degradation.
+We evaluate two principled, healthy-data-only frequency weightings determined strictly on the healthy training split:
+\begin{itemize}
+    \item \textbf{Uniform complex $L_2$ (\texttt{uniform}):} $w_k = 1 / \mathrm{RMS}_{\mathrm{train}}(|H|)$, weighting all frequency bins equally in physical voltage-gain units (matching the exact error metric of Section~\ref{sec:3_2}).
+    \item \textbf{Gauss--Markov relative amplitude (\texttt{healthy\_rms}):} $w_k = 1 / \mathrm{RMS}_{\mathrm{train}}(|H(j\omega_k)|)$, normalizing each frequency bin by healthy training RMS magnitude so that multiplicative polar FRA jitter induces approximately homoscedastic variance across DC, resonance, and high-frequency ESR bands.
+\end{itemize}
+As with all other one-class detectors, the alarm threshold $\tau$ is fixed at the healthy validation $97.5$th percentile of $r(H)$.
 
-The variable-load benchmark contains 500 healthy sweeps and 300 faulty sweeps, including 161 isolated and 139 compound faults. A stratified split (seed 102) assigns 300 healthy sweeps to training, 100 to validation, and 100 to testing. Of the faulty sweeps, 90 are assigned to fit-validation for the supervised reference and 210 to testing. The faulty test sweeps comprise 23 isolated capacitance, 28 capacitor ESR, 22 inductance, 21 inductor ESR, 19 high-side switch, and 97 compound faults. The one-class detectors, including the contrastive autoencoder, use healthy validation sweeps for checkpoint selection where applicable and for threshold calibration.
+% =============================================================================
+\section{Experimental Design and Protocols}\label{sec:5}
+% =============================================================================
 
-\subsection{Baselines and Controls}\label{sec:5_2}
+\subsection{Datasets and Separation of Selection, Fitting, and Prior Knowledge}\label{sec:5_1}
 
-The classical baselines use 202 features obtained by flattening each standardized spectrum. They include Euclidean $k$-nearest-neighbor ($k$-NN) scores with $k=1$ and $k=5$, a radial-basis one-class SVM ($\nu=0.05$), an isolation forest (200 trees), Mahalanobis distance with ridge regularization ($10^{-6}$) or Ledoit--Wolf covariance shrinkage, and PCA reconstruction residuals. In the plots, raw $k$-NN refers to distances between standardized inputs. PCA ranks chosen using labeled test performance serve as retrospective references. The supervised reference is a histogram gradient-boosting classifier trained on 400 healthy sweeps from the training and validation partitions and the 90 labeled fit-validation faults. Its decision threshold is a predicted fault probability of 0.5.
+To avoid methodological ambiguity, we explicitly distinguish three layers of information used in this study:
+\begin{enumerate}
+    \item \textbf{Historical architecture selection:} The two-block Transformer hyperparameter configuration ($[64, 128]$, $4$ heads, $d_{\mathrm{latent}} = d_{\mathrm{proj}} = 128$) was inherited from an earlier fixed-load benchmark (\texttt{dataset\_01}, $4{,}723$ sweeps at $R_{\mathrm{out}} \equiv 4.0\,\Omega$, archived test split $520$ healthy / $666$ active-five faults), rather than tuned on variable-load test labels. Its suitability under variable load is audited post-hoc against four competing neural backbones (\texttt{LSTM}, \texttt{Conv1D}, \texttt{MLP}, \texttt{GRU}) under identical SSA-ratio training.
+    \item \textbf{Current variable-load fitting and zero-label calibration (\texttt{dataset\_02}):} All model weights, channel standardization statistics, reference banks, physical residual weights, and \texttt{p97.5} decision thresholds are fitted exclusively on healthy variable-load sweeps from \texttt{dataset\_02} ($800$ unique switched PSIM sweeps: $500$ healthy, $300$ faulty; stratified seed \texttt{102} yielding $300$ healthy train, $100$ healthy validation, $100$ healthy test, $90$ fit-validation faults touched \emph{only} by the supervised gradient-boosting reference, and $210$ held-out test faults comprising $23$ $C_{\mathrm{out}}$, $28$ $\mathrm{ESR}_C$, $22$ $L_{\mathrm{out}}$, $21$ $\mathrm{ESR}_L$, $19$ $R_{\mathrm{ds},1}$ isolated single faults plus $97$ compound faults).
+    \item \textbf{Prior circuit knowledge:} Both the SSA-ratio negative generator and the bounded SSA physical residual comparator assume access to the nominal buck equations (Eq.~\eqref{eq:gvd_exact}) and the prescribed healthy/fault component intervals in Table~\ref{tab:converter_parameters}. Neither receives ground-truth faulty PSIM sweeps or online load measurements.
+\end{enumerate}
 
-The Transformer architecture comes from the fixed-load benchmark. All weights are fitted on the variable-load training split. The ablations compare reconstruction-only training scored by MSE or latent $k$-NN, contrastive training with heuristic negatives, and contrastive training with SSA-ratio negatives. The heuristic sampler applies generic spectral perturbations, including spikes, dropouts, resonance shifts, and empirical component-specific changes to the standardized channels. The two contrastive configurations share the encoder architecture and the same $k$-NN scoring rule in the normalized projection space.
+Beyond \texttt{dataset\_02}, we generated two new switched Altair PSIM 2026 validation cohorts using the identical circuit schematic and solver settings:
+\begin{itemize}
+    \item \textbf{Matched-pair ratio audit (\texttt{dataset\_03\_\allowbreak{}paired\_\allowbreak{}ratio\_\allowbreak{}audit}, $147$ sweeps):} Nine healthy anchors (the exact nominal unit plus two shared LHS healthy tolerance units at each of $R_{\mathrm{out}} \in \{2.0, 4.0, 8.0\}\,\Omega$), paired with $135$ single-component faults holding $R_{\mathrm{out}}$ and all four non-faulted components bit-for-bit identical across three severity tiers---near-tolerance guard-band midpoint ($C_{\mathrm{out}}{=}0.75$, $\mathrm{ESR}_C{=}2.5$, $L_{\mathrm{out}}{=}0.75$, $\mathrm{ESR}_L{=}1.7$, $R_{\mathrm{ds},1}{=}2.6$), moderate in-band ($0.65, 3.5, 0.65, 2.5, 5.0$), and severe in-band ($0.45, 6.0, 0.50, 4.5, 11.0$)---plus $3$ exact nominal $C_{\mathrm{out}}=0.70$ ($70\,\mu\mathrm{F}$) reference points at $2, 4, 8\,\Omega$. We distinguish nominal-relative multipliers ($m_j$) from anchor-relative multipliers ($m_j / m_{j,\mathrm{anchor}}$).
+    \item \textbf{Independent out-of-cohort benchmark (\texttt{dataset\_03\_\allowbreak{}independent}, $280$ sweeps):} Completely fresh LHS draws comprising $100$ independent healthy sweeps ($R_{\mathrm{out}} \in [2, 8]\,\Omega$), $75$ unseen intermediate guard-band single faults ($15$ per mode, Table~\ref{tab:converter_parameters}), $75$ fresh isolated in-band single faults ($15$ per mode, zero compound faults), and $30$ extended light-load CCM sweeps ($R_{\mathrm{out}} \in [8, 10]\,\Omega$: $15$ healthy, $15$ isolated in-band faults).
+\end{itemize}
 
-\subsection{Metrics, Simulated Noise, and Paired Comparisons}\label{sec:5_3}
+\subsection{Baselines, Controls, and Evaluation Protocols}\label{sec:5_2}
 
-We report F1, the harmonic mean of precision and recall, at the specified decision thresholds. F1 uses the observed test-set balance, with 210 faulty sweeps out of 310 for variable load. Per-fault recall is the fraction of test sweeps of that fault type that are flagged. To summarize ranking at an assumed fault prevalence $\pi=0.05$, we adjust precision using the test true-positive rate (TPR) and false-positive rate (FPR) \cite{davis2006relationship,saito2015precision}.
+Classical baselines operate on the $202$ flattened standardized Cartesian features: Euclidean raw $k$-NN ($k=5$), RBF OC-SVM ($\nu=0.05$), isolation forest ($200$ trees), Mahalanobis distance with ridge ($10^{-6}$) and Ledoit--Wolf analytical covariance shrinkage \cite{ledoit2004wellconditioned}, and PCA reconstruction residuals \cite{jackson1979control}. Critically, to eliminate retrospective leakage before opening \texttt{dataset\_03}, we fix an unsupervised PCA rank rule a priori at $99\%$ healthy training cumulative variance ($d = 4$ on \texttt{dataset\_02}), reporting retrospective ranks $d \in \{8, 10\}$ strictly as oracle references. The supervised reference is a histogram gradient-boosting classifier trained on all $400$ healthy train/validation sweeps plus the $90$ labeled fit-validation faults (threshold $0.5$).
+
+For the Transformer paired ablation ($10$ seeds, \texttt{200042--200051}, matched weight initializations within each seed), we compare reconstruction MSE, reconstruction latent 5-NN, heuristic contrastive negatives (generic spectral spikes, dropouts, warps, and channel shifts), and our nominal-load SSA-ratio negatives. Exact two-sided paired sign-flip permutation tests enumerate all $2^{10}$ sign assignments ($p_{\min} = 2/2^{10} = 0.00195$, unadjusted and conditional on the test split).
+
+\paragraph{Metrics and physical-state uncertainty}
+Alongside test $\Fmain$ and observed false positives ($\mathrm{FP}/n_H$), we report per-mode isolated recall with exact group sizes $n$, two-sided $95\%$ Wilson score confidence intervals \cite{wilson1927probable} over independent physical states, matched-FPR recall at $2.5\%$ and $5\%$ empirical false-positive rates, ROC-AUC, and prevalence-adjusted average precision ($\AP$) at an assumed realistic field fault prevalence $\pi = 0.05$ \cite{davis2006relationship,saito2015precision}:
 \begin{equation}
 \label{eq:prec_pi}
-\operatorname{Prec}_{\pi} =
-\frac{\pi\operatorname{TPR}}
-{\pi\operatorname{TPR}+(1-\pi)\operatorname{FPR}}.
+\operatorname{Prec}_{\pi} = \frac{\pi \operatorname{TPR}}{\pi \operatorname{TPR} + (1 - \pi) \operatorname{FPR}}.
 \end{equation}
-Prevalence-adjusted average precision ($\AP$) weights the adjusted precision by the increase in recall at each score threshold. This calculation holds the class-conditional score distributions fixed as prevalence changes. We also report the area under the receiver operating characteristic curve (ROC AUC).
 
-We add zero-mean Gaussian jitter to magnitude in decibels and phase in degrees before Cartesian conversion. We draw the perturbations independently across channels, sweeps, and frequency bins, with separate draws for the training, validation, and test partitions. We test magnitude standard deviations of $0$, $0.05$, $0.10$, $0.15$, $0.25$, $0.40$, and $0.60\,\mathrm{dB}$, with phase standard deviations scaled at $5^\circ$ per decibel. At each level, we retain the trained Transformer weights, rebuild its nearest-neighbor reference set from perturbed healthy training spectra, and recalibrate thresholds on perturbed healthy validation spectra. The comparison detectors retain their clean-data fits, except for the PCA variants refitted on perturbed training spectra. All ten Transformer checkpoints use the same perturbations at each level.
+\paragraph{Frozen vs. recalibrated FRA measurement-noise protocols}
+Additive independent zero-mean Gaussian jitter is injected in raw polar coordinates prior to Cartesian conversion across seven instrument-grade levels $\sigma_{\mathrm{mag}} \in \{0.00, 0.05, 0.10, 0.15, 0.25, 0.40, 0.60\}\,\mathrm{dB}$ paired with $\sigma_\phi = 5\sigma_{\mathrm{mag}} \in \{0.00^\circ, \dots, 3.00^\circ\}$, using independent random draws for train, validation, and test splits. We strictly separate two deployment regimes:
+\begin{enumerate}
+    \item \textbf{Frozen calibration shift (\texttt{frozen}):} Clean-trained model weights, clean 5-NN reference bank $\mathcal{Z}_{\mathrm{train}}$, clean residual weights, and clean validation threshold $\tau_{0.975}$ are held completely fixed while noise is injected only into test sweeps.
+    \item \textbf{Matched noise recalibration (\texttt{recalibrated}):} Trained neural weights remain clean, while healthy training reference embeddings (for Transformer) and validation thresholds $\tau_{0.975}$ (for all detectors) are recomputed on perturbed healthy sweeps at the operating noise floor (plus a noisy-refit PCA control fitted directly on noisy healthy training sweeps).
+\end{enumerate}
 
-For neural models, we report the mean and sample standard deviation (SD) across ten seeds evaluated on the same test split. In the Transformer ablation, the initial weights are matched within each seed. For each comparison, a two-sided sign-flip test on the mean paired F1 difference enumerates all $2^{10}$ sign assignments. The test assumes exchangeable difference signs under the null hypothesis and is conditional on this split.
+\paragraph{Strict unseen-load holdout retraining}
+To test true generalization to operating loads never encountered during commissioning, we reserve load intervals prior to fitting any scaler, neural network, or threshold across two protocols pooling \texttt{dataset\_02} and \texttt{dataset\_03\_\allowbreak{}independent} without sample overlap:
+\begin{itemize}
+    \item \textbf{Extrapolation holdout:} Train, standardize, and calibrate strictly on healthy sweeps in $R_{\mathrm{out}} \in [2.5, 6.5]\,\Omega$ ($n_{\mathrm{train}}=250$, $n_{\mathrm{val}}=83$); evaluate on unseen extreme loads $R_{\mathrm{out}} \in [2.0, 2.5) \cup (6.5, 8.0]\,\Omega$ ($n_H = 201$, $n_F = 124$) and independently held-out seen interior loads ($n = 117$).
+    \item \textbf{Interpolation holdout:} Train, standardize, and calibrate strictly on $R_{\mathrm{out}} \in [2.0, 3.5) \cup (5.5, 8.0]\,\Omega$ (excluding the entire central band containing nominal $4\,\Omega$); evaluate on unseen central loads $R_{\mathrm{out}} \in [3.5, 5.5]\,\Omega$.
+\end{itemize}
+Five paired seeds (\texttt{200042--200046}) of the SSA-ratio and heuristic Transformers are retrained from scratch in each scenario and compared on the exact same physical states against Ledoit--Wolf, zero-label PCA ($99\%$ variance), and the SSA physical residual evaluated under both training-load bounds and relaxed wide-load bounds ($[2, 10]\,\Omega$).
 
+% =============================================================================
 \section{Results}\label{sec:6}
+% =============================================================================
 
-\begin{figure*}[t]
+\subsection{Matched-Pair Audit of the Nominal-Load Transfer Ratio}\label{sec:6_1}
+
+Before evaluating detector benchmarks, we answer the central physical question of Eq.~\eqref{eq:gamma_ratio}: how closely does the synthetic negative $H_{\mathrm{healthy}}(R)\,\Gamma(4\,\Omega)$ reproduce the true switched-PSIM spectrum $H_{\mathrm{fault}}(R)$ when the load $R$ differs from $4\,\Omega$? On the exact nominal unit with $C_{\mathrm{out}}$ reduced from $100$ to $70\,\mu\mathrm{F}$ ($0.70\times$), switched PSIM yields relative discrepancy $e / \|H_{\mathrm{fault}}\|_2 = 14.00\%$ ($e / \|\Delta H\|_2 = 65.86\%$) at $2\,\Omega$, $0.039\%$ ($0.093\%$) at $4\,\Omega$, and $25.17\%$ ($37.26\%$) at $8\,\Omega$, closely matching direct analytical evaluation of Eq.~\eqref{eq:gvd_exact} while the oracle known-load ratio stays below $0.075\%$ across all three loads.
+
+Table~\ref{tab:paired_ratio_audit} and Fig.~\ref{fig:fig03} generalize this audit across all $135$ three-tier matched healthy--fault pairs (nominal plus two tolerance units per load). Three physical patterns emerge clearly:
+\begin{enumerate}
+    \item \textbf{Reactive amplitude mismatch vs. high directional alignment:} For $C_{\mathrm{out}}$ and $L_{\mathrm{out}}$ faults, full-band nominal-ratio errors reach $17.85\%\text{--}34.86\%$ and $14.08\%\text{--}30.41\%$, concentrated almost entirely in the $0.7\text{--}2\,\mathrm{kHz}$ resonance corridor ($18.2\%\text{--}43.1\%$) where mismatched damping factors prevent exact pole cancellation (note also that even at $4\,\Omega$, non-nominal healthy tolerance units contribute $14.1\%\text{--}17.2\%$ median error because their individual resonant frequency differs from nominal). Crucially, however, the complex perturbation vector $\Delta H_{\mathrm{synth}} = H_{\mathrm{healthy}}\Gamma(4\,\Omega) - H_{\mathrm{healthy}}$ maintains a median directional cosine alignment $\cos(\Delta H_{\mathrm{synth}}, \Delta H_{\mathrm{true}}) \in [0.916, 0.999]$ with the true switched-PSIM fault shift across every reactive mode and load.
+    \item \textbf{High fidelity on resistive faults:} On the subtle resistive modes that confound classical detectors, nominal-load ratio discrepancy is far smaller: $1.22\%\text{--}3.43\%$ for $\mathrm{ESR}_C$, $2.74\%\text{--}7.14\%$ for $\mathrm{ESR}_L$, and $0.38\%\text{--}0.98\%$ for $R_{\mathrm{ds},1}$ (with DC and high-frequency band errors below $3.3\%$), again maintaining perturbation cosine $\in [0.906, 0.982]$. Across all pairs, oracle known-load ratios match switched PSIM within $0.000\%\text{--}0.074\%$, confirming that Eq.~\eqref{eq:gvd_exact} captures the switched converter physics and isolating the observed discrepancy strictly to the unknown-load and unit-tolerance approximation.
+    \item \textbf{Load-dependent observability of series resistance:} Fig.~\ref{fig:fig03}(b) directly relates physical load scaling to frozen-detector sensitivity on the matched in-band pairs. Reactive faults ($C_{\mathrm{out}}, L_{\mathrm{out}}$) remain strongly detected ($83\%\text{--}100\%$) at all loads despite $18\%\text{--}35\%$ ratio amplitude error, confirming that contrastive learning exploits directional structure rather than requiring exact amplitude matching (global Spearman correlation between ratio error and detection rate is positive, $\rho = 0.481$, because the largest reactive faults have both the largest resonance shifts and the easiest detectability). Conversely, series ohmic faults follow the $1/(R + R_s)$ divider law of Section~\ref{sec:3_3}: frozen SSA-Transformer in-band recall for $\mathrm{ESR}_L$ transitions from $100.0\%$ at $2\,\Omega$ and $98.3\%$ at $4\,\Omega$ to $63.3\%$ at $8\,\Omega$ (where Ledoit--Wolf falls to $0.0\%$), while $R_{\mathrm{ds},1}$ recall drops from $68.3\%$ at $2\,\Omega$ and $55.0\%$ at $4\,\Omega$ to $5.0\%$ at $8\,\Omega$.
+\end{enumerate}
+
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{fig05_pr_curves_and_10seed_ablation.pdf}
-\caption{Ranking and paired ablation under variable load. (a) Precision--recall curves adjusted to 5\% fault prevalence. Each neural curve represents the run at the upper median of ten average precision (AP) values. The legend gives mean $\pm$ standard deviation (SD) for neural models. The principal component analysis (PCA) curve uses the retrospectively selected rank of 10. (b) F1 at the healthy validation 97.5th percentile and prevalence-adjusted AP. Bars and error bars give mean $\pm$ SD over ten paired seeds. Dots show individual runs. AE-TF and CARLA-TF denote the reconstruction-only and contrastive Transformers, respectively. MSE denotes mean squared error. The $p$-values refer to unadjusted paired F1 tests.}
+\includegraphics[width=\textwidth]{fig03_paired_ratio_audit_and_detectability.pdf}
+\caption{Matched healthy--fault PSIM 2026 audit (\texttt{dataset\_03\_\allowbreak{}paired\_\allowbreak{}ratio\_\allowbreak{}audit}, 135 three-tier pairs across $2$, $4$, and $8\,\Omega$). (a) Median nominal-load ratio amplitude error $e/\|H_{\mathrm{fault}}\|_2$ (bars, left axis) paired with median directional perturbation cosine $\cos(\Delta H_{\mathrm{synth}}, \Delta H_{\mathrm{true}})$ (diamonds, right axis; $>0.90$ across all modes and loads). (b) Apples-to-apples frozen in-band recall heatmap by mode and load for the SSA-ratio Transformer, Ledoit--Wolf (LW), and uniform-$L_2$ SSA physical residual (SSA), revealing the physical $2\text{--}8\,\Omega$ observability gradient for $\mathrm{ESR}_L$ and $R_{\mathrm{ds},1}$.}
+\label{fig:fig03}
+\end{figure}
+
+\input{tables/table05_paired_ratio_audit.tex}
+
+\subsection{Clean Variable-Load Benchmark and Physical Residual Comparison}\label{sec:6_2}
+
+Table~\ref{tab:variable_load_benchmark} reports the full clean benchmark on \texttt{dataset\_02} with per-mode group sizes, observed false positives out of $100$ healthy sweeps, isolated versus compound fault recalls, and inference runtimes. Under fixed $4\,\Omega$ load (\texttt{dataset\_01}, descriptive reference), simple input-space $1$-NN already attains $\Fmain = 0.9244$; under $4\times$ variable load (\texttt{dataset\_02}), raw $k$-NN collapses to $\Fmain = 0.7112$ ($k=5$; $0.7134$ for $k=1$), detecting over $90\%$ of reactive shifts ($C_{\mathrm{out}}, L_{\mathrm{out}}$) while missing $96.4\%$ of $\mathrm{ESR}_C$, $95.2\%$ of $\mathrm{ESR}_L$, and $100\%$ of $R_{\mathrm{ds},1}$ isolated faults. Standard OC-SVM ($\Fmain = 0.6892$) and unsupervised $99\%$-variance PCA ($d=4$, $\Fmain = 0.7493$) exhibit the same resistive blindness. Analytical covariance shrinkage (\texttt{Mahalanobis Ledoit--Wolf}) substantially improves separation to $\Fmain = 0.8992$ ($\AP = 0.7874$, $3/100$ FP), recovering $71.4\%$ of $\mathrm{ESR}_C$ and $66.7\%$ of $\mathrm{ESR}_L$ faults, yet still misses one-third of isolated ESR faults and $84.2\%$ of $R_{\mathrm{ds},1}$ faults.
+
+\input{tables/table02_variable_load_benchmark.tex}
+
+The SSA-ratio Transformer attains $\Fmain = 0.9417 \pm 0.0128$ ($\AP = 0.9126 \pm 0.0308$, ROC-AUC $= 0.9740 \pm 0.0064$, $0\text{--}6/100$ FP across ten seeds; exact CPU/GPU replay on the archived checkpoints yields $0.9407\text{--}0.9425$ within floating-point tolerance), recovering $100.0\%$ of $C_{\mathrm{out}}$, $89.6\%$ of $\mathrm{ESR}_C$, $91.8\%$ of $L_{\mathrm{out}}$, $92.4\%$ of $\mathrm{ESR}_L$, $36.3\%$ of $R_{\mathrm{ds},1}$, and $97.4\%$ of compound faults---matching the fault-supervised gradient-boosting reference ($\mathrm{F1} = 0.9340$, $\AP = 0.9322$) without seeing a single labeled fault.
+
+Crucially, Table~\ref{tab:variable_load_benchmark} and Fig.~\ref{fig:fig04}(a) reveal a sharp dichotomy in the new bounded SSA physical-manifold residual comparator:
+\begin{itemize}
+    \item On noiseless simulated sweeps, \textbf{uniform-$L_2$ SSA fitting} achieves the highest clean scores of any zero-label detector: $\Fmain = 0.9640$, $\AP = 0.9596$, ROC-AUC $= 0.9814$, $6/100$ FP, $100.0\%$ recall on both isolated ESR modes, and $73.7\%$ recall on $R_{\mathrm{ds},1}$. Because Eq.~\eqref{eq:gvd_exact} reproduces noiseless switched PSIM to $0.0952\%$ median complex error, any parametric excursion outside the healthy box creates a residual sharply above the $0.1\%$ model-mismatch floor.
+    \item By contrast, \textbf{Gauss--Markov \texttt{healthy\_rms} SSA fitting} drops to $\Fmain = 0.8587$ ($\AP = 0.7771$, $4/100$ FP): while it keeps $100.0\%$ $\mathrm{ESR}_C$ and $L_{\mathrm{out}}$ recall, its $\mathrm{ESR}_L$ recall collapses to $4.8\%$ and $R_{\mathrm{ds},1}$ to $0.0\%$. Weighting each frequency bin by $1/|H(j\omega_k)|$ amplifies the $20\text{--}50\,\mathrm{kHz}$ bins (where $|H|$ is three orders of magnitude smaller than at resonance and switching/dead-time phase lag introduces a $\sim 0.5\text{--}1\%$ relative SSA discrepancy), raising the healthy residual floor above subtle low-frequency ohmic drops.
+\end{itemize}
+As shown in Section~\ref{sec:6_5}, however, the clean advantage of uniform-$L_2$ SSA fitting reverses dramatically once realistic polar FRA acquisition noise is introduced. Computationally, multi-start analytical-Jacobian NLLS takes $14.16\,\mathrm{ms/sweep}$ on CPU, whereas compiled Transformer inference runs at $0.37\,\mathrm{ms/sweep}$ batched on GPU ($9.07\,\mathrm{ms/sweep}$ batched CPU; $13.5\,\mathrm{ms}$ GPU / $24.1\,\mathrm{ms}$ CPU for single-sweep streaming).
+
+\subsection{Paired Ten-Seed Contrastive Ablation and Encoder Inductive Bias}\label{sec:6_3}
+
+Table~\ref{tab:10seed_ablation} and Fig.~\ref{fig:fig04}(b) isolate the causal impact of the training objective and negative generator across ten paired initializations. Training the identical Transformer architecture purely for healthy reconstruction yields $\Fmain = 0.7540 \pm 0.0111$ under MSE scoring ($\mathrm{ESR}_C = 13.2\%$, $\mathrm{ESR}_L = 9.5\%$) and $\Fmain = 0.7090 \pm 0.0067$ under latent 5-NN scoring, confirming that reconstruction preserves dominant load variance rather than resistive fault directions. Adding contrastive learning with generic time-series heuristic negatives degrades performance further to $\Fmain = 0.6868 \pm 0.0281$ ($\AP = 0.5272 \pm 0.0529$): because non-physical spectral spikes and warps are trivially separated from smooth rational curves, the projection head collapses smooth healthy and faulty responses together. Switching solely from heuristic to nominal-load SSA transfer-ratio negatives increases $\Fmain$ by $+0.2548$ on average ($+0.1876$ over MSE reconstruction), improving every single seed ($10/10$, exact two-sided sign-flip $p = 0.00195$).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig04_pr_curves_and_10seed_ablation.pdf}
+\caption{Clean variable-load ranking and paired ablation on \texttt{dataset\_02}. (a) Prevalence-adjusted precision--recall curves at $\pi = 5\%$, including the uniform-$L_2$ ($\AP=0.960$) and healthy-RMS ($\AP=0.777$) SSA physical residual comparators; neural curves depict the upper-median seed while legends state ten-seed mean $\pm$ SD. (b) Paired ten-seed ablation of training objective and negative sampler ($p = 0.00195$ for every contrast with SSA negatives) against clean Ledoit--Wolf and SSA residual reference lines.}
+\label{fig:fig04}
+\end{figure}
+
+\input{tables/table03_10seed_ablation.tex}
+
+Moreover, representation-versus-scorer controls (\ref{sec:appendix}, Table~\ref{tab:representation_vs_scorer}) confirm that separability stems from the learned embedding geometry rather than post-hoc scorer tuning: on SSA-trained embeddings, 5-NN, Ledoit--Wolf, PCA ($d=5$), and PCA ($d=10$) all attain $\Fmain \in [0.9204, 0.9504]$, whereas heuristic embeddings remain weak across all four scorers ($\Fmain \in [0.6674, 0.8042]$). Across five neural encoder architectures trained with identical SSA negatives over five paired seeds [Fig.~\ref{fig:fig05}(b) and Table~\ref{tab:encoder_backbones}], the Transformer ($\Fmain = 0.9447 \pm 0.0133$, $\AP = 0.9195$) outperforms LSTM ($0.8611$, which forgets early DC offsets and drops to $24.8\%$ $\mathrm{ESR}_L$ recall), Conv1D ($0.8426$, local receptive fields dropping to $0.7451$ under $0.15\,\mathrm{dB}$ noise), MLP ($0.7739$), and GRU (unstable bimodal convergence, mean $0.5988$, median $0.8164$) on $5/5$ seeds each.
+
+\subsection{Zero-Shot Generalization Under Leave-One-Fault-Out (LOFO)}\label{sec:6_4}
+
+Because synthetic negatives incorporate prior knowledge of the five fault modes in Table~\ref{tab:converter_parameters}, an essential applied-ML question is whether the detector merely memorizes supplied fault templates or learns a generalizable healthy-manifold boundary capable of catching unmodeled degradation mechanisms. Table~\ref{tab:lofo_generalization} and Fig.~\ref{fig:fig05}(a) present the strict five-mode LOFO evaluation over five seeds, removing each target mode completely from negative synthesis during training and testing zero-shot on isolated test faults of that mode.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig05_lofo_and_encoder_generalization.pdf}
+\caption{Zero-shot fault transfer and architectural inductive bias on \texttt{dataset\_02} (five seeds). (a) Strict five-mode Leave-One-Fault-Out (LOFO) recall comparing all-modes-included versus target-mode-omitted training (bars: mean $\pm$ SD; orange ticks: LOFO median; white circles: individual seeds; annotations: held-out single-fault ROC-AUC and test group size $n$). (b) Five encoder backbones trained under identical nominal-load SSA-ratio negatives across clean $\Fmain$, $\AP$, and noisy ($0.15\,\mathrm{dB}$) $\Fmain$.}
 \label{fig:fig05}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\input{tables/table04_lofo_generalization.tex}
+
+The LOFO results clearly distinguish which physical mechanisms generalize automatically from those that depend strongly on explicit negative coverage:
+\begin{itemize}
+    \item \textbf{Reactive shifts ($C_{\mathrm{out}}, L_{\mathrm{out}}$) transfer near-perfectly:} Omitting $C_{\mathrm{out}}$ preserves $99.1\% \pm 1.9\%$ recall (median $100.0\%$, ROC-AUC $= 0.9989$), and omitting $L_{\mathrm{out}}$ preserves $93.6\% \pm 2.5\%$ recall (ROC-AUC $= 0.9911$), because training against the other four modes already constrains horizontal resonant-frequency excursions orthogonal to the vertical load-damping axis.
+    \item \textbf{Resistive modes ($\mathrm{ESR}_C, \mathrm{ESR}_L$) show strong median transfer but substantial seed variance:} When $\mathrm{ESR}_C$ is withheld, four of five seeds recover $89.3\%\text{--}100.0\%$ recall (median $92.9\%$, IQR $3.6\%$, ROC-AUC $= 0.9715$), while one seed settles at $39.3\%$, yielding a mean of $82.9\% \pm 24.7\%$. When $\mathrm{ESR}_L$ is withheld, four of five seeds recover $85.7\%\text{--}90.5\%$ (median $90.5\%$, IQR $4.8\%$, ROC-AUC $= 0.9470$), while one outlier seed drops to $19.0\%$, reducing the mean from $94.3\%$ (included) to $75.2\% \pm 31.5\%$. Including all passive circuit parasitics in Eq.~\eqref{eq:gamma_ratio} therefore serves a concrete regularizing role: it collapses cross-seed boundary uncertainty along subtle resistive directions.
+    \item \textbf{Switch resistance ($R_{\mathrm{ds},1}$) leverages shared series-path physics:} Even when $R_{\mathrm{ds},1}$ is completely omitted, training against $\mathrm{ESR}_L$ negatives transfers nearly $80\%$ of in-distribution switch recall ($30.5\% \pm 13.6\%$ vs. $38.9\% \pm 8.0\%$, ROC-AUC $= 0.7466$) because both elements perturb $R_s = \mathrm{ESR}_L + D R_{\mathrm{ds},1}$ in Eq.~\eqref{eq:gvd_exact}.
+\end{itemize}
+
+\subsection{Measurement-Noise Robustness: Frozen Shift vs. Matched Recalibration}\label{sec:6_5}
+
+Figure~\ref{fig:fig06} and Table~\ref{tab:fra_noise_sweep} present the seven-level polar FRA jitter benchmark, separating uncalibrated \textbf{frozen} deployment from \textbf{recalibrated} deployment and contrasting threshold-free $\AP$ across all comparators.
+
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{fig07_pca_cliff_and_7level_fra_noise.pdf}
-\caption{Effect of principal component analysis (PCA) rank and simulated measurement noise on F1. (a) Results by PCA rank on clean spectra and with $0.15\,\mathrm{dB}$ magnitude and $0.75^\circ$ phase jitter, with the corresponding SSA-ratio Transformer scores as horizontal lines. (b) Results at seven jitter levels. Shading shows $\pm$ one standard deviation across ten Transformer seeds. LW denotes Ledoit--Wolf covariance shrinkage. Reference PCA ranks were selected retrospectively.}
+\includegraphics[width=\textwidth]{fig06_noise_frozen_vs_recalibrated.pdf}
+\caption{PCA rank sensitivity and seven-level polar FRA measurement-noise robustness on \texttt{dataset\_02}. (a) Zero-label PCA $\Fmain$ versus retained rank $d$: standard variance rules ($d \le 5$) fail, whereas the noiseless retrospective peak ($d=8$) collapses under $0.15\,\mathrm{dB}$ jitter. (b) Frozen-calibration false positives out of $100$ healthy sweeps: uniform-$L_2$ SSA residual, PCA ($d=8$), and Ledoit--Wolf suffer $94\text{--}100/100$ false-alarm collapse by $0.05\text{--}0.10\,\mathrm{dB}$, whereas the frozen SSA-ratio Transformer holds $2.9\text{--}6.1/100$ up to $0.15\,\mathrm{dB}$. (c) Recalibrated $\Fmain$ with matched noisy healthy calibration. (d) Threshold-free $\AP$ across jitter levels (independent of threshold calibration), exposing a $+20.1$-point margin for the SSA-ratio Transformer over uniform-$L_2$ SSA fitting at $0.15\,\mathrm{dB}$.}
+\label{fig:fig06}
+\end{figure}
+
+\input{tables/table06_fra_noise_frozen_vs_recalibrated.tex}
+
+Three decisive findings resolve when contrastive self-attention pays off over classical subspaces and direct physical fitting:
+\begin{enumerate}
+    \item \textbf{The unobservable PCA subspace cliff [Fig.~\ref{fig:fig06}(a)]:} Retaining $95\%$, $99\%$, or $99.5\%$ of healthy training variance selects $d \in \{3, 4, 5\}$ ($\Fmain \in [0.7229, 0.7493]$). High clean PCA accuracy occurs only in a narrow retrospective window ($d=8$, $99.987\%$ variance, $\Fmain = 0.9584$) before dropping back to $0.7710$ at $d=12$.
+    \item \textbf{Immediate frozen false-alarm collapse of high-precision residual detectors [Fig.~\ref{fig:fig06}(b)]:} Under a tiny $0.05\,\mathrm{dB}$ / $0.25^\circ$ polar jitter---well below typical online PRBS uncertainty---keeping clean thresholds frozen drives \texttt{SSA residual (uniform)} to $100/100$ false positives and retrospective \texttt{PCA ($d=8$)} to $96/100$ false positives (yielding the trivial all-positive $\mathrm{F1} = 420/520 = 0.8077$); by $0.10\,\mathrm{dB}$, \texttt{Ledoit--Wolf} also collapses ($94/100$ FP). Because multiplicative polar jitter scales linearly with $|H(j\omega)|$, even $0.05\,\mathrm{dB}$ ($\approx 0.58\%$) at the resonant peak is six times larger than the $0.095\%$ clean PSIM-to-SSA mismatch, swamping the clean residual distribution. By contrast, the completely \textbf{frozen SSA-ratio Transformer} (clean reference bank and clean threshold, zero noisy retraining) maintains $2.9/100$ FP ($\Fmain = 0.9410$) at $0.05\,\mathrm{dB}$, $3.6/100$ FP ($0.9391$) at $0.10\,\mathrm{dB}$, and $6.1/100$ FP ($0.9364$) at $0.15\,\mathrm{dB}$.
+    \item \textbf{Threshold-free ranking superiority under noise [Fig.~\ref{fig:fig06}(c--d)]:} Even when every comparator is recalibrated with noisy healthy sweeps---and even in threshold-free $\AP$---the uniform-$L_2$ SSA physical residual falls steeply from $\AP = 0.9596$ (clean) to $0.8880$ ($0.05\,\mathrm{dB}$), $0.7982$ ($0.10\,\mathrm{dB}$), $0.6995$ ($0.15\,\mathrm{dB}$, recal. $\Fmain = 0.7922$), and $0.6202$ ($0.25\,\mathrm{dB}$, recal. $\Fmain = 0.7212$). Retrospective PCA ($d=8$) falls to $\Fmain = 0.7967$ clean-fit / $0.8177$ noisy-refit at $0.15\,\mathrm{dB}$ ($0.6869 / 0.7337$ at $0.25\,\mathrm{dB}$), and Ledoit--Wolf plunges to $\Fmain = 0.7240$ ($\AP = 0.6140$). Meanwhile, \texttt{SSA residual (healthy RMS)} resists noise flatly ($\Fmain \approx 0.858$, $\AP \approx 0.777$, frozen FP $\le 5/100$ up to $0.25\,\mathrm{dB}$) precisely because $1/|H|$ weighting suppresses resonant jitter, yet remains permanently blind to $\mathrm{ESR}_L$ ($4.8\%$) and $R_{\mathrm{ds},1}$ ($0.0\%$). Only the SSA-ratio Transformer achieves high resistive observability \emph{and} noise robustness simultaneously, sustaining $\AP = 0.9009$ (recal. $\Fmain = 0.9162$, $1.8/100$ FP) at $0.15\,\mathrm{dB}$---a $+20.1$-point $\AP$ margin over uniform-$L_2$ SSA fitting and $+28.7$ points over Ledoit--Wolf---and $\AP = 0.8783$ (recal. $\Fmain = 0.9021$) at $0.25\,\mathrm{dB}$.
+\end{enumerate}
+
+\subsection{Independent PSIM Cohort, Guard-Band Severities, and Unseen-Load Holdout}\label{sec:6_6}
+
+Table~\ref{tab:independent_and_load_holdout} and Fig.~\ref{fig:fig07} evaluate generalization beyond the single \texttt{dataset\_02} test split across both an independent PSIM cohort (\texttt{dataset\_03\_\allowbreak{}independent}) with frozen \texttt{dataset\_02} detectors and strict unseen-load holdout retraining.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig07_independent_cohort_and_unseen_loads.pdf}
+\caption{Out-of-cohort and unseen-load generalization in switched Altair PSIM 2026. (a) Frozen \texttt{dataset\_02} detectors evaluated on fresh isolated in-band faults ($n=15$/mode, clean and $0.15\,\mathrm{dB}$ recalibrated) and unseen intermediate guard-band faults ($n=15$/mode) from \texttt{dataset\_03\_\allowbreak{}independent}. (b) Strict unseen-load holdout retraining (extrapolation: trained on $[2.5, 6.5]\,\Omega$, tested on $[2.0, 2.5)\cup(6.5, 8.0]\,\Omega$; interpolation: trained excluding $[3.5, 5.5]\,\Omega$, tested on $[3.5, 5.5]\,\Omega$), reporting unseen-load $\AP$ across clean and $0.15\,\mathrm{dB}$ noisy sweeps.}
 \label{fig:fig07}
-\end{figure*}
+\end{figure}
 
-\subsection{Detection Under Variable Load}\label{sec:6_1}
+\input{tables/table07_independent_and_load_holdout.tex}
 
-Table~\ref{tab:variable_load_benchmark} compares the detectors on the variable-load test split. The SSA-ratio Transformer achieves $\Fmain=0.9417\pm0.0128$, $\AP=0.9126\pm0.0308$, and a ROC AUC of $0.9740\pm0.0064$ (mean $\pm$ SD). Across the ten seeds it flags between 0 and 6 of the 100 healthy test sweeps. The supervised reference attains F1 of $0.9340$ and adjusted average precision of $0.9322$.
+\paragraph{Independent cohort and isolated-only class mix}
+On the $100$ fresh healthy sweeps of \texttt{dataset\_03\_\allowbreak{}independent}, frozen \texttt{p97.5} thresholds calibrated on $n_{\mathrm{val}} = 100$ healthy sweeps from \texttt{dataset\_02} produce empirical false-positive rates of $8.3\%$ (mean across 10 seeds, $95\%$ Wilson CI $[4.3\%, 15.4\%]$ at $8/100$) for the SSA-ratio Transformer, $7.0\%$ ($[3.4\%, 13.7\%]$) for Ledoit--Wolf, $5.0\%$ for zero-label PCA ($d=4$), and $3.0\%$ for uniform-$L_2$ SSA residual. This upward spread from the nominal $2.5\%$ target reflects finite-sample order-statistic variance when estimating an extreme $97.5$th quantile from $100$ validation sweeps.
 
-For isolated capacitor and inductor ESR faults, $k$-NN on the input spectra ($k=5$) achieves recalls of $3.6\%$ and $4.8\%$, respectively. Ledoit--Wolf Mahalanobis scoring achieves $71.4\%$ and $66.7\%$. With SSA-ratio negatives, the mean recalls increase to $(89.6\pm7.2)\%$ and $(92.4\pm4.0)\%$. The same model detects $100.0\%$ of isolated capacitance faults, $91.8\%$ of isolated inductance faults, and $97.4\%$ of compound faults on average. Mean recall for isolated high-side switch faults is $(36.3\pm10.4)\%$.
+On the $75$ fresh isolated in-band faults ($15$ per mode, zero compound faults, $42.9\%$ fault prevalence vs. $67.7\%$ with $97$ compound faults in \texttt{dataset\_02}), frozen per-mode recalls remain closely aligned with \texttt{dataset\_02}: the SSA-ratio Transformer achieves $94.0\% \pm 2.1\%$ on $C_{\mathrm{out}}$, $88.7\% \pm 4.5\%$ on $\mathrm{ESR}_C$, $82.0\% \pm 4.5\%$ on $L_{\mathrm{out}}$, $86.0\% \pm 2.1\%$ on $\mathrm{ESR}_L$, and $40.0\% \pm 13.3\%$ on $R_{\mathrm{ds},1}$ ($\mathrm{F1} = 0.8257$, $\AP = 0.6709$; note that aggregate F1 reflects the harder isolated-only mix with $20\%$ $R_{\mathrm{ds},1}$ faults). On the exact same sweeps, Ledoit--Wolf falls to $\mathrm{F1} = 0.7187$ ($53.3\%$ $\mathrm{ESR}_C$, $73.3\%$ $\mathrm{ESR}_L$, $0.0\%$ $R_{\mathrm{ds},1}$) and zero-label PCA ($d=4$) to $13.3\%$ $\mathrm{ESR}_C$ and $33.3\%$ $\mathrm{ESR}_L$. Again, uniform-$L_2$ SSA fitting leads in the noiseless regime ($\mathrm{F1} = 0.9167$, $100\%$ ESR recall), yet under $0.15\,\mathrm{dB}$ / $0.75^\circ$ jitter both uniform-$L_2$ SSA and Ledoit--Wolf hit $100.0\%$ frozen FPR (and after recalibration strictly on \texttt{dataset\_02} noisy healthy sweeps, drop to $\mathrm{F1} = 0.6726$ and $0.5455$), whereas the SSA-ratio Transformer maintains $\mathrm{F1} = 0.8071$ frozen ($\mathrm{FPR} = 12.6\%$) and $\mathrm{F1} = 0.7955$ recalibrated ($\mathrm{FPR} = 7.3\%$, $\AP = 0.6507$).
 
-As a fixed-load reference, nearest-neighbor scoring on the input spectra ($k=1$) gives $\Fmain=0.9244$, compared with $0.7134$ under variable load. Because the test cohorts differ in size and composition, this comparison is descriptive.
+\paragraph{Near-tolerance guard-band severities and out-of-range $8\text{--}10\,\Omega$ shift}
+Evaluating the frozen detectors on the $75$ unseen guard-band faults strictly between Table~\ref{tab:converter_parameters} healthy and fault bounds quantifies the true onset of detectability without unsupported early-detection claims. On clean guard-band drifts, the SSA-ratio Transformer detects $53\%$ of $C_{\mathrm{out}}$ ($70\text{--}80\,\mu\mathrm{F}$), $46\%$ of $L_{\mathrm{out}}$ ($140\text{--}160\,\mu\mathrm{H}$), $25\%$ of $\mathrm{ESR}_C$ ($40\text{--}60\,\mathrm{m}\Omega$), $22\%$ of $\mathrm{ESR}_L$ ($140\text{--}200\,\mathrm{m}\Omega$), and $2\%$ of $R_{\mathrm{ds},1}$ ($22\text{--}30\,\mathrm{m}\Omega$) ($\mathrm{F1} = 0.4210$, $24.1\%$ recall at $5\%$ matched FPR), outperforming Ledoit--Wolf ($\mathrm{F1} = 0.3265$, $7\%$ $\mathrm{ESR}_C$ and $\mathrm{ESR}_L$). Uniform-$L_2$ SSA fitting achieves higher clean guard-band ESR recall ($53\%$ $\mathrm{ESR}_C$, $40\%$ $\mathrm{ESR}_L$, $32.0\%$ matched-FPR recall), yet collapses under $0.15\,\mathrm{dB}$ recalibrated noise to $0\%$ $\mathrm{ESR}_C$ and $0\%$ $\mathrm{ESR}_L$ ($\mathrm{F1} = 0.1013$), while the SSA-ratio Transformer retains $\mathrm{F1} = 0.3962$ ($24.1\%$ matched-FPR recall). Finally, when the frozen $[2, 8]\,\Omega$-commissioned models are queried outside their commissioning range on $R_{\mathrm{out}} \in [8, 10]\,\Omega$ ($n = 15$ healthy, $15$ faults), false alarms rise sharply for every fixed-box detector ($33.3\%$ FPR for the Transformer, $60.0\%$ for Ledoit--Wolf, $66.7\%$ for uniform-$L_2$ SSA), underscoring why load-range coverage must be audited explicitly.
 
-\input{tables/table02_variable_load_summary.tex}
+\paragraph{Strict unseen-load holdout retraining}
+Table~\ref{tab:independent_and_load_holdout}(b--c) and Fig.~\ref{fig:fig07}(b) report the strict unseen-load holdout experiments over five paired seeds. In both scenarios, heuristic contrastive negatives collapse on unseen loads ($\AP = 0.1459$ in extrapolation, $0.0840$ in interpolation; ROC-AUC $= 0.5735$ and $0.4920$), confirming that the physics-informed negative-sampling advantage transfers decisively across unseen load intervals. Under clean extrapolation ($[2.5, 6.5] \to [2.0, 2.5)\cup(6.5, 8.0]\,\Omega$, $n_H = 201$, $n_F = 124$), the retrained SSA-ratio Transformer attains $\AP = 0.6596 \pm 0.0507$ ($66.1\%$ recall at $5\%$ matched FPR), outperforming Ledoit--Wolf ($0.5508$, $55.6\%$), zero-label PCA ($0.5022$, $49.2\%$), and training-bound SSA fitting ($0.6441$, $63.7\%$); only wide-bound SSA fitting ($[2, 10]\,\Omega$ relaxed bounds) leads in noiseless extrapolation ($\AP = 0.9411$). Once $0.15\,\mathrm{dB} / 0.75^\circ$ jitter is added, however, the SSA-ratio Transformer preserves $\AP = 0.6333 \pm 0.0318$ ($63.1\%$ matched-FPR recall), matching wide-bound SSA fitting ($0.6335$, $60.5\%$) and outperforming Ledoit--Wolf ($0.4982$) by $+13.5$ AP points. In unseen-load interpolation (excluding $[3.5, 5.5]\,\Omega$, $n_H = 200$, $n_F = 126$), the SSA-ratio Transformer achieves $\AP = 0.7544 \pm 0.0670$ clean and becomes the top-ranked detector under $0.15\,\mathrm{dB}$ jitter ($\AP = 0.7513 \pm 0.0608$, $75.1\%$ matched-FPR recall, recalibrated $\Fmain = 0.7457$, frozen $\Fmain = 0.7088$), exceeding both SSA physical fitting ($\AP = 0.6677$, $65.1\%$ matched-FPR recall, frozen $\Fmain = 0.5575$) and Ledoit--Wolf ($\AP = 0.6067$, $61.1\%$). Importantly, the holdout study also exposes an operational calibration limitation: when load extremes are completely absent from commissioning, every detector experiences severe uncalibrated FPR inflation ($40.3\%\text{--}59.2\%$ in extrapolation), and even in interpolation the non-parametric 5-NN reference bank incurs $41.0\%$ FPR across the missing $[3.5, 5.5]\,\Omega$ gap (versus $0\%\text{--}2\%$ for convex statistical/physical models), because healthy embeddings trace an ordered load curve with a density gap where no training anchors reside.
 
-\subsection{Effect of the Training Objective and Negative Samples}\label{sec:6_2}
+\subsection{Mechanistic Attribution: Spectral Reference Bus and Resonance Notch}\label{sec:6_7}
 
-Fig.~\ref{fig:fig05} compares the training configurations across ten paired seeds. Scoring by MSE after reconstruction-only training gives mean F1 of $0.7540$ and mean recalls of $13.2\%$ and $9.5\%$ for isolated capacitor and inductor ESR faults. Scoring the reconstruction-only latent space with $k$-NN gives mean F1 of $0.7090$. Contrastive training with heuristic negatives gives mean F1 of $0.6868$.
+To understand \emph{how} the SSA-ratio Transformer achieves simultaneous load invariance and polar-noise resilience, we pair layer-averaged attention entropy with axiomatic input-Jacobian score sensitivity $\|\nabla_{\mathbf{X}_k} a(\mathbf{X})\|_2$ across all ten seeds (Fig.~\ref{fig:fig08}), heeding the caution that raw attention weights alone do not constitute feature attribution \cite{jain2019attention}. Both reconstruction-only ($\text{entropy } H = 0.8298$) and heuristic-contrastive ($H = 0.8281$) Transformers suffer resonance attention collapse around $1.01\,\mathrm{kHz}$ and exhibit $2.67\times\text{--}2.92\times$ Jacobian spikes inside $[0.7, 2.0]\,\mathrm{kHz}$, amplifying both load swings and resonant polar jitter. By contrast, SSA-ratio training produces a near-uniform all-to-all spectral reference bus ($H = 0.9996 \pm 0.0002$) paired with a learned \textbf{resonance load-invariance notch} that suppresses Jacobian score sensitivity inside $[0.7, 2.0]\,\mathrm{kHz}$ to $0.78\times\text{--}0.83\times$ of uniform while elevating diagnostic sensitivity in the DC gain plateau ($1.23\times$ on $\mathrm{ESR}_L$ and $R_{\mathrm{ds},1}$) and high-frequency ESR transition ($1.08\times$ on $\mathrm{ESR}_C$). This learned notch explains both why the network rejects $8.5\,\mathrm{dB}$ resonant load variations \emph{and} why it avoids the resonant-jitter explosion that breaks uniform-$L_2$ SSA fitting and rank-8 PCA under polar FRA noise.
 
-With SSA-ratio negatives, F1 increases by $0.188$ to $0.255$ on average and is higher for all ten seeds in each paired comparison (two-sided $p=0.00195$ for each comparison, unadjusted). The comparison with heuristic negatives isolates the effect of the negative sampler for the tested architecture and scorer. The reconstruction-only controls also change the training objective and the input to the anomaly score.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig08_mechanistic_attribution.pdf}
+\caption{Mechanistic attribution across ten seeds on \texttt{dataset\_02}. (a) Mean self-attention key weights by frequency: physics-free models collapse onto the $1.01\,\mathrm{kHz}$ load-dominated resonance, whereas SSA-ratio training establishes a uniform all-to-all reference bus ($H = 0.9996$). (b) Input-Jacobian score sensitivity $\|\nabla_{\mathbf{X}_k} a(\mathbf{X})\|_2$: SSA-ratio training suppresses resonant sensitivity to $0.78\times\text{--}0.83\times$ (a learned load- and jitter-invariance notch) while focusing gradient weight on the DC ohmic plateau and high-frequency ESR transition.}
+\label{fig:fig08}
+\end{figure}
 
-\subsection{Sensitivity to Simulated Measurement Noise}\label{sec:6_4}
-
-In Fig.~\ref{fig:fig07}(a), retaining $95\%$, $99\%$, or $99.5\%$ of the variance in healthy training data gives ranks 3, 4, and 5, with F1 scores of $0.7229$, $0.7493$, and $0.7347$, respectively. Retrospective rank selection using labeled test performance yields F1 of $0.9584$ at rank 8 on clean spectra. The gap between these results illustrates the sensitivity of PCA to rank selection.
-
-In the seven-level sweep [Fig.~\ref{fig:fig07}(b)], the Transformer trained on clean sweeps reaches $\Fmain=0.9160\pm0.0138$ at $0.15\,\mathrm{dB}$ magnitude jitter and $0.75^\circ$ phase jitter. At the same level, rank-8 PCA reaches $0.7967$ when fitted on clean spectra and $0.8177$ when refitted on noisy healthy spectra. The rank sweep in panel (a) uses a separate draw at the same noise level, giving Transformer F1 of $0.9284\pm0.0154$. At the highest tested noise level ($0.60\,\mathrm{dB}$ and $3.00^\circ$), the Transformer gives mean F1 of $0.7695$.
-
+% =============================================================================
 \section{Discussion}\label{sec:7}
+% =============================================================================
 
-The results support using modeled transfer ratios to generate negative views for this simulated buck converter. The matched-seed comparison with heuristic negatives provides evidence for the sampler under variable resistive load, with the largest practical gains in recall for the isolated ESR faults. The known-load agreement between averaged and switched responses addresses plant modeling. The accuracy of an individual synthetic fault view at an unknown operating point remains to be measured.
+\subsection{When Does Physics-Informed Contrastive Learning Pay Off?}\label{sec:7_1}
 
-The evaluation covers one topology, predefined healthy and fault intervals, and one held-out split. The spread across seeds quantifies variability from training on this split. Intermediate degradation levels and performance across hardware units, independently generated cohorts, and different load distributions require separate evaluation.
+Adding the bounded SSA physical-manifold residual comparator alongside Ledoit--Wolf and PCA yields a nuanced, operationally actionable answer to when the SSA-ratio Transformer is justified over simpler alternatives:
+\begin{itemize}
+    \item \textbf{Noiseless exact-model regime:} When the analytical circuit model matches the physical plant to $<0.1\%$ across the full band and measurement noise is negligible, bounded uniform-$L_2$ SSA fitting outperforms both statistical and neural detectors ($\Fmain = 0.9640$, $\AP = 0.9596$, $73.7\%$ $R_{\mathrm{ds},1}$ recall) without any neural training, at a modest $14.2\,\mathrm{ms/sweep}$ CPU optimization cost. Retrospective rank-8 PCA ($\Fmain = 0.9584$) is similarly strong only if labeled anomalies exist to identify $d=8$; without anomaly labels, standard $99\%$-variance PCA ($d=4$) fails ($\Fmain = 0.7493$).
+    \item \textbf{Realistic noisy FRA and frozen-threshold deployment:} The balance tips decisively once even mild polar FRA acquisition uncertainty ($0.05\text{--}0.25\,\mathrm{dB}$, $0.25^\circ\text{--}1.25^\circ$) is present---conditions routinely encountered in online PRBS identification \cite{roinila2021frequency}. Uniform-$L_2$ SSA fitting, rank-8 PCA, and Ledoit--Wolf all collapse to $94\text{--}100\%$ false alarms under frozen thresholds and lose $20\text{--}29$ $\AP$ points relative to the SSA-ratio Transformer at $0.15\,\mathrm{dB}$. Re-weighting the physical fit by $1/|H|$ (\texttt{healthy\_rms}) restores noise stability at the unacceptable cost of blinding the detector to low-frequency $\mathrm{ESR}_L$ ($4.8\%$) and $R_{\mathrm{ds},1}$ ($0.0\%$) degradation. Only the SSA-ratio Transformer preserves both resistive observability and noise immunity without noisy retraining, while executing in $0.37\,\mathrm{ms/sweep}$ batched on GPU (no iterative runtime solver).
+    \item \textbf{Sample efficiency and commissioning budget:} Prior sample-complexity curves on \texttt{dataset\_02} show that $N_{\mathrm{train}} = 200\text{--}300$ healthy variable-load sweeps suffice for the SSA-ratio Transformer to converge ($\Fmain = 0.9358$ at $N_{\mathrm{train}} = 200$), while the independent cohort reveals that increasing the healthy validation calibration pool beyond $n_{\mathrm{val}} = 100$ is advisable in practice to tighten finite-sample variance on extreme \texttt{p97.5} false-alarm quantiles.
+\end{itemize}
 
-The noise experiment quantifies sensitivity to independent Gaussian jitter under matched calibration. Hardware FRA introduces other effects, including timing errors, quantization, correlated interference, and temperature-dependent parasitics. Identification from a regulated converter also depends on the excitation and feedback paths \cite{roinila2021frequency}. Experiments on hardware are needed to establish acquisition repeatability and diagnostic performance under these conditions.
+\subsection{Why Nominal-Load Transfer Ratios Work Despite Amplitude Mismatch}\label{sec:7_2}
 
+A central theoretical concern raised by Eq.~\eqref{eq:gamma_ratio} is that multiplying an off-nominal healthy spectrum $H_i(R)$ by a nominal-load ratio $\Gamma(4\,\Omega)$ leaves non-canceling resonant poles (denominator degree up to five) and produces $14\%\text{--}35\%$ complex $L_2$ amplitude errors on reactive faults at $2$ and $8\,\Omega$. Our matched-pair PSIM audit resolves why this approximation remains highly effective for contrastive learning: (i) on resistive faults ($\mathrm{ESR}_C, \mathrm{ESR}_L, R_{\mathrm{ds},1}$), where variable-load masking is most severe, nominal-load ratio errors are small ($0.38\%\text{--}7.14\%$); (ii) across all five modes and loads, the synthesized perturbation vector aligns directionally with the true switched-PSIM fault shift with median cosine $0.906\text{--}0.999$; and (iii) the contrastive objective (Eq.~\eqref{eq:carla_loss}) pushes negative views away from healthy anchors along these aligned directions without requiring calibrated physical amplitudes, allowing the Transformer to carve out the resonant load-invariance notch of Fig.~\ref{fig:fig08}(b).
+
+Our strict unseen-load holdout experiments sharpen the practical engineering boundary of this transfer. Because the SSA-ratio Transformer preserves strong ranking separability across excluded load ranges---outperforming heuristic negatives by $+0.51$ to $+0.67$ $\AP$ and surpassing every comparator under $0.15\,\mathrm{dB}$ noise in interpolation ($\AP = 0.7513$ vs. $0.6677$ for SSA fitting and $0.6067$ for Ledoit--Wolf)---the learned representation genuinely generalizes across unseen operating damping regimes. At the same time, the $41\%\text{--}53\%$ uncalibrated FPR observed when load bands are completely absent from the 5-NN reference bank highlights an important commissioning rule: while the contrastive encoder extrapolates and interpolates fault directions well, non-parametric $k$-NN scoring requires healthy reference sweeps that span the expected operating load envelope without large density voids (or pairing the SSA-trained embedding with a smoother parametric scorer such as Ledoit--Wolf on $\mathbf{z}$, which already achieved $\Fmain = 0.9504$ in Table~\ref{tab:representation_vs_scorer}).
+
+\subsection{Dependence on Prior Fault Knowledge and Physical Observability Limits}\label{sec:7_3}
+
+Transparency about prior knowledge and failure modes is essential for industrial deployment. First, our LOFO results demonstrate an informative asymmetry: reactive shifts ($C_{\mathrm{out}}, L_{\mathrm{out}}$) are detected with $>93\%$ recall even when completely absent from negative synthesis, whereas omitting resistive modes ($\mathrm{ESR}_C, \mathrm{ESR}_L$) introduces large cross-seed dispersion ($\text{SD} = 24.7\text{--}31.5$ percentage points) even though four of five seeds still exceed $85\%$ recall. Supplying physically grounded circuit parasitics in the negative generator therefore acts as a crucial variance-reduction mechanism rather than mere template memorization.
+
+Second, our independent guard-band cohort delineates the boundary between healthy manufacturing dispersion and reliable fault detection: near-tolerance drifts produce partial sensitivity ($46\%\text{--}53\%$ on reactive shifts, $22\%\text{--}25\%$ on ESR, $2\%$ on $R_{\mathrm{ds},1}$), showing that strict one-class FRA monitoring on a single unmeasured-load snapshot should be framed as \emph{moderate-to-severe parametric fault detection} rather than early incipient wear-out tracking. Third, isolated high-side switch resistance ($R_{\mathrm{ds},1}$) exhibits a fundamental physical ceiling dictated by load current: recall reaches $68.3\%$ at $2\,\Omega$ ($10\,\mathrm{A}$) but collapses to $5.0\%$ at $8\,\Omega$ ($2.5\,\mathrm{A}$), while low-side $R_{\mathrm{ds},2}$ is masked by body-diode clamping. Applications requiring reliable semiconductor prognostics across light loads should fuse FRA embeddings with on-state voltage ($V_{\mathrm{ds(on)}}$) or case-temperature telemetry \cite{celaya2010mosfet}.
+
+\subsection{Scope, Limitations, and Path to Hardware Validation}\label{sec:7_4}
+
+Four concrete limitations bound the present conclusions. First, all empirical evidence comes from switched Altair PSIM 2026 simulations of a single synchronous buck topology in CCM, supplemented with independent Gaussian polar jitter. Although switched PSIM captures PWM ripple, dead-time transitions, and parasitic conduction drops, real hardware FRA introduces ADC quantization, modulator transport delay $e^{-s T_d}$, PCB stray inductance, correlated switching EMI, and reversible temperature-driven shifts in electrolytic ESR and magnetic permeability \cite{wang2014capacitors,zhao2021capacitors}. Second, our benchmark evaluates open-loop $G_{vd}(j\omega)$; in closed-loop regulated converters, PRBS cross-spectral identification $S_{vu}(j\omega)/S_{du}(j\omega)$ elevates low-frequency estimation variance where loop gain is high \cite{roinila2021frequency}, directly affecting the $100\text{--}400\,\mathrm{Hz}$ band used for $\mathrm{ESR}_L$ detection. Third, ultra-light-load discontinuous conduction mode (DCM) alters the buck plant to a load-dependent first-order response not covered by Eq.~\eqref{eq:gvd_exact}. Fourth, the current detector performs binary converter-level anomaly detection rather than component localization or remaining-useful-life regression. A logical hardware validation campaign would acquire repeated PRBS sweeps across multiple physical buck units and electronic load steps, reserve an unseen hardware unit for testing, evaluate the frozen simulation-trained detector first, and quantify the recovery gained by calibrating the reference bank and threshold on measured healthy sweeps.
+
+% =============================================================================
 \section{Conclusion}\label{sec:8}
+% =============================================================================
 
-Nominal-load transfer-ratio augmentation improved detection of isolated capacitor and inductor ESR increases in simulated buck converter responses under variable load. With a threshold calibrated on healthy validation sweeps, the SSA-ratio Transformer achieved mean F1 of $0.9417$ on the held-out split and $0.9160$ with simulated magnitude and phase jitter of $0.15\,\mathrm{dB}$ and $0.75^\circ$. Isolated high-side switch degradation remained difficult to detect. Measurements on hardware are needed to assess whether these gains transfer to practical FRA.
+Variable operating load is a central obstacle to deploying frequency-response anomaly detectors in switched-mode power converters. On a $4\times$ variable-load synchronous buck benchmark ($R_{\mathrm{out}} \in [2, 8]\,\Omega$) calibrated strictly without anomalous validation labels, replacing generic contrastive heuristics with sensorless nominal-load SSA transfer-function ratios raises ten-seed Transformer $\Fmain$ from $0.6868$ to $0.9417 \pm 0.0128$ ($p = 0.00195$) and recovers $89.6\%$ $\mathrm{ESR}_C$ and $92.4\%$ $\mathrm{ESR}_L$ single-fault recall, outperforming Ledoit--Wolf Mahalanobis scoring ($0.8992$) and four alternative neural backbones. While bounded uniform-$L_2$ physical SSA fitting achieves higher accuracy on noiseless simulated sweeps ($\Fmain = 0.9640$), even minor polar FRA jitter ($0.05\text{--}0.15\,\mathrm{dB}$) collapses uniform-$L_2$ SSA fitting, retrospective PCA, and Ledoit--Wolf to $94\text{--}100/100$ frozen false alarms and reduces uniform-$L_2$ SSA $\AP$ to $0.6995$ at $0.15\,\mathrm{dB}$, whereas the frozen SSA-ratio Transformer retains $\Fmain = 0.9364$, $6.1/100$ false alarms, and $\AP = 0.9009$. Matched healthy--fault PSIM audits explain this transferability via $>0.90$ directional perturbation alignment and an emergent resonance load-invariance notch, while LOFO trials, independent guard-band sweeps, and strict unseen-load holdouts (retaining $\AP = 0.6333\text{--}0.7513$ under $0.15\,\mathrm{dB}$ noise while revealing the need for full-envelope healthy reference coverage to control 5-NN false alarms) establish realistic operational boundaries ahead of laboratory hardware FRA validation.
 
-\section*{Data and Code Availability}
+% =============================================================================
+\section*{CRediT authorship contribution statement}
+% =============================================================================
+\textbf{Ignacio Martin-Salinas:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization.
+\textbf{Jose A. Belloch:} Methodology, Resources, Writing -- review \& editing, Supervision.
+\textbf{Adri\'an Amor-Mart\'in:} Methodology, Formal analysis, Validation, Writing -- review \& editing, Supervision.
+\textbf{Pablo Zumel:} Conceptualization, Resources, Writing -- review \& editing, Supervision.
+\textbf{Cristina Fernandez:} Conceptualization, Resources, Writing -- review \& editing, Supervision, Project administration.
 
-The experiment code and summary results are publicly available in \href{https://github.com/igmsalinas/fault-converters-code}{fault-converters-code}. The \href{https://github.com/igmsalinas/fault-converters-data}{fault-converters-data} repository contains the variable-load sweeps, manifest, split, and saved runs, as well as fixed-load evaluation records. Large data artifacts use Git LFS.
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\section*{Acknowledgment}
+\section*{Data and code availability}
+The complete object-oriented experiment codebase, unit test suite, physical residual comparator, and derived numerical summaries are publicly available in the \href{https://github.com/igmsalinas/fault-converters-code/tree/mlwa-v1.0}{fault-converters-code} repository (release tag \texttt{mlwa-v1.0}, commit \texttt{fa6d2f9}). The switched Altair PSIM 2026 datasets (\texttt{dataset\_02}, \texttt{dataset\_03\_\allowbreak{}paired\_\allowbreak{}ratio\_\allowbreak{}audit}, and \texttt{dataset\_03\_\allowbreak{}independent}), manifests, frozen splits, archived fixed-load evaluation records, and trained multi-seed checkpoints (including unseen-load holdouts) are archived in \href{https://github.com/igmsalinas/fault-converters-data/tree/mlwa-v1.0}{fault-converters-data} (release tag \texttt{mlwa-v1.0}, commit \texttt{f0d43ba}, using Git LFS for large binary artifacts). Verification of all reported tables and figures can be reproduced directly by replaying the archived checkpoints and persisted JSON/CSV artifacts; full regeneration from scratch additionally requires Altair PSIM 2026 (Windows \texttt{psimapipy}) for switched AC sweeps and a CUDA-capable GPU for multi-seed neural retraining.
 
-This work was supported by the Department of Electronic Technology at Universidad Carlos III de Madrid, Legan\'es, Spain.
+\section*{Acknowledgments}
+This work was supported by the Department of Electronic Technology at Universidad Carlos III de Madrid (UC3M), Legan\'es, Spain.
 
-% Recheck the last-page column break if the bibliography changes.
-\IEEEtriggeratref{20}
-\bibliographystyle{IEEEtran}
+\appendix
+\section{Additional Architectural and Representation Controls}\label{sec:appendix}
+
+Tables~\ref{tab:encoder_backbones} and~\ref{tab:representation_vs_scorer} report the complete numerical records supporting Section~\ref{sec:6_3}: the five-architecture encoder backbone comparison under identical nominal-load SSA-ratio training, and the ten-seed representation-versus-scorer decoupling matrix across latent ($\mathbf{h}$) and normalized projection ($\mathbf{z}$) spaces.
+
+\input{tables/tableA1_encoder_backbones.tex}
+\input{tables/tableA2_representation_vs_scorer.tex}
+
+\bibliographystyle{elsarticle-num}
 \bibliography{references}
+
 \end{document}

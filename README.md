@@ -1,19 +1,35 @@
-# Detecting Component Degradation Under Variable Load From Buck Converter Frequency Responses
+# Physics-Informed Negative Sampling for Anomaly Detection in Buck-Converter Frequency Responses under Variable Load
 
-IEEE journal manuscript on physics-informed anomaly detection from simulated buck converter frequency responses.
+Elsevier (*Machine Learning with Applications*, `elsarticle`) manuscript repository for physics-informed self-supervised anomaly detection on variable-load synchronous buck-converter frequency-response analysis (FRA) sweeps.
 
-- [main.tex](main.tex) is the IEEE manuscript source, with five figures and two tables.
-- `manuscript.md` is the Markdown edition.
-- `references.bib` contains the bibliography.
-- The [figure source assets](figures) and [full tabular records](tables) also include assets used in earlier drafts.
+## Submission Files
 
-Build the manuscript with the IEEEtran document class and BibTeX. The LaTeX source is also ready to build in Overleaf.
+- [main.tex](main.tex): Main `elsarticle` LaTeX manuscript (8 main figures, 7 main tables, 2 appendix tables, ~6,000 prose words).
+- [references.bib](references.bib): Bibliography formatted with `elsarticle-num.bst` (35 cited entries).
+- [HIGHLIGHTS.md](HIGHLIGHTS.md): 5 Elsevier highlights (each strictly $\le 85$ characters).
+- [COVER_LETTER.md](COVER_LETTER.md): Submission cover letter for *Machine Learning with Applications*.
+- [figures/](figures/): Publication-ready vector PDFs and 300-dpi PNGs (`fig01`–`fig08` plus `graphical_abstract.{pdf,png}`), along with editable vector sources in [figures/source/](figures/source/).
+- [tables/](tables/): Machine-generated `booktabs` LaTeX tables (`table01`–`table07`, `tableA1`–`tableA2`) written directly from persisted JSON/CSV experiment artifacts.
 
-## Review and reproducibility
+## Building and Auditing
 
-- [Cross-repository reproducibility review](REVIEW.md) records the verified results, manuscript corrections, and remaining gaps.
-- [Experiment code](https://github.com/igmsalinas/fault-converters-code) hosts the training and evaluation code and the derived variable-load results.
-- [Data and archived runs](https://github.com/igmsalinas/fault-converters-data) hosts the variable-load sweeps, split, checkpoints, and fixed-load evaluation records.
-- [Data and code availability](DATA_CODE_AVAILABILITY.md) links to the public repositories and records the release requirements.
+Compile locally with Tectonic (or Overleaf / TeX Live with `elsarticle` + BibTeX):
 
-Figures 1 and 3 are vector schematics. Run `python3 figures/source/draw_method_figures.py` with Matplotlib and NumPy to regenerate their PDF and PNG versions.
+```bash
+tectonic -X compile main.tex
+```
+
+From the sibling code repository (`fault_converters` / `fault-converters-code`), regenerate all derived figures/tables and verify 100% numerical and citation consistency:
+
+```bash
+.venv/bin/python scripts/generate_mlwa_submission_artifacts.py
+.venv/bin/python scripts/audit_mlwa_submission.py
+.venv/bin/pytest tests/evaluation/test_mlwa_submission_audit.py
+```
+
+## Review and Reproducibility
+
+- [REVIEW.md](REVIEW.md): Cross-repository reproducibility and verification audit for the MLWA submission.
+- [DATA_CODE_AVAILABILITY.md](DATA_CODE_AVAILABILITY.md): Code/data repository links, verification vs. full regeneration distinction, and release checklist.
+- [fault-converters-code](https://github.com/igmsalinas/fault-converters-code): Object-oriented Python codebase, unit tests, experiment scripts, and derived JSON/CSV numerical summaries.
+- [fault-converters-data](https://github.com/igmsalinas/fault-converters-data): Switched Altair PSIM 2026 cohorts (`dataset_02`, `dataset_03_paired_ratio_audit`, `dataset_03_independent`), frozen splits, and multi-seed checkpoints (Git LFS).
