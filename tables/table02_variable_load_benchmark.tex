@@ -1,6 +1,6 @@
 \begin{table}[!t]
 \centering
-\caption{Clean variable-load detection benchmark on \texttt{dataset\_02} ($n=100$ healthy and $n=210$ faulty test sweeps, comprising $113$ isolated single faults and $97$ compound faults). All one-class detectors use strict zero-anomaly-label calibration at the healthy validation 97.5th percentile (\texttt{p97.5}); SSA residuals fit the bounded healthy plant family (Eq.~\eqref{eq:gvd_exact}) with unknown load $R \in [2, 8]\,\Omega$. Per-mode columns report isolated single-fault recall (\%) with exact test group sizes.}
+\caption{Clean benchmark on the variable-load test split ($100$ healthy and $210$ faulty sweeps: $113$ isolated and $97$ compound faults). All one-class detectors are thresholded at the 97.5th percentile of healthy validation scores. SSA residuals fit the healthy plant family of Eq.~\eqref{eq:gvd_exact} with unknown load $R \in [2, 8]\,\Omega$. Per-mode columns give isolated-fault recall (\%) with test group sizes.}
 \label{tab:variable_load_benchmark}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}

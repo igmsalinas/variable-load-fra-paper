@@ -1,6 +1,6 @@
 \begin{table}[!t]
 \centering
-\caption{Out-of-cohort generalization in switched Altair PSIM 2026: (a) frozen \texttt{dataset\_02} detectors evaluated on fresh healthy sweeps, fresh isolated in-band faults, and unseen intermediate guard-band faults; (b--c) strict unseen-load holdout retraining (5 paired seeds for neural detectors) comparing clean and $0.15\,\mathrm{dB} / 0.75^\circ$ noisy operation on the exact same physical states.}
+\caption{Generalization beyond the main test split. (a) Detectors trained on the variable-load benchmark, applied unchanged to the independent cohort. (b--c) Retraining with load intervals held out (five seeds for neural detectors), clean and with $0.15\,\mathrm{dB} / 0.75^\circ$ jitter.}
 \label{tab:independent_and_load_holdout}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -10,7 +10,7 @@
  & Clean & Clean & Clean & 0.15 dB & 0.15 dB & Guard rec. / & Guard mFPR5 / & 0.15 dB Guard / \\
 Detector & FPR & F1 & $\AP$ & F1 (recal.) & $\AP$ & mFPR5$^\dagger$ & Seen F1$^\dagger$ & mFPR5$^\dagger$ \\
 \midrule
-\multicolumn{9}{l}{\textit{(a) Independent PSIM cohort (\texttt{dataset\_03\_independent}, frozen \texttt{dataset\_02} detectors; $n=100$ healthy, $n=75$ in-band, $n=75$ guard-band)}} \\
+\multicolumn{9}{l}{\textit{(a) Independent cohort, frozen detectors ($n=100$ healthy, $75$ in-band, $75$ guard-band faults)}} \\
 \textbf{SSA-ratio Transformer (10 seeds)} & 8.3\% & $0.8257$ & $0.6709$ & $0.7955$ & $0.6507$ & 29.7\% & 24.1\% & 27.2\% \\
 Mahalanobis (Ledoit--Wolf) & 7.0\% & 0.7187 & 0.5486 & 0.5455 & 0.4355 & 21.3\% & 21.3\% & 16.0\% \\
 PCA (99\% var., $d=4$) & 5.0\% & 0.5714 & 0.4263 & 0.5565 & 0.4187 & 18.7\% & 18.7\% & 20.0\% \\
