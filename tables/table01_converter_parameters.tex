@@ -1,10 +1,9 @@
-\begin{table}[!t]
+\begin{table}[!htb]
 \centering
-\caption{Electrical parameters and prescribed sampling intervals for the switched synchronous buck converter benchmarks. Guard-band intervals are used only in the independent cohort and never during training.}
+\caption{Electrical parameters and prescribed sampling intervals for the switched synchronous buck converter benchmarks. ESR denotes equivalent series resistance, and $R_{\mathrm{ds},1}$ and $R_{\mathrm{ds},2}$ are the high- and low-side on-resistances. Guard-band values are used only for evaluation and never during training: the matched-pair audit uses their midpoints, and the independent cohort samples the intervals.}
 \label{tab:converter_parameters}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llllll}
 \toprule
 Parameter & Symbol & Nominal & Healthy range & Guard-band test & Fault range \\
@@ -22,5 +21,4 @@ Low-side on-resistance & $R_{\mathrm{ds},2}$ & $10\,\mathrm{m}\Omega$ & See Sec.
 Operating load & $R_{\mathrm{out}}$ & $4.0\,\Omega$ & $2.0\text{--}8.0\,\Omega$ & $2.0\text{--}8.0\,\Omega$ & $2.0\text{--}8.0\,\Omega$ ($8\text{--}10\,\Omega$ extrap.) \\
 \bottomrule
 \end{tabular}
-}
 \end{table}

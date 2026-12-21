@@ -1,10 +1,9 @@
 \begin{table}[!t]
 \centering
-\caption{Representation versus scorer over ten seeds: $\Fmain$ for four zero-label scorers applied to the same embeddings, and $\AP$ under 5-NN scoring.}
+\caption{Representation versus scorer over ten seeds: $\Fmain$ for four zero-label scorers applied to the same embeddings, and $\AP$ under 5-NN scoring. $\Fmain$ is the F1 score at the 97.5th-percentile threshold, $\AP$ the average precision at $5\%$ prevalence, 5-NN five-nearest-neighbor scoring, PCA principal component analysis, SSA the state-space-averaged model, and $\mathbf{h}$/$\mathbf{z}$ the latent/projected embeddings.}
 \label{tab:representation_vs_scorer}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Representation & 5-NN $\Fmain$ & Ledoit--Wolf $\Fmain$ & PCA ($d{=}5$) $\Fmain$ & PCA ($d{=}10$) $\Fmain$ & 5-NN $\AP$ \\
@@ -15,5 +14,5 @@ SSA negatives ($\mathbf{h}$) & $0.9296 \pm 0.0203$ & $0.9421 \pm 0.0037$ & $0.95
 \textbf{SSA negatives ($\mathbf{z}$)} & $0.9415 \pm 0.0125$ & $0.9504 \pm 0.0109$ & $0.9351 \pm 0.0129$ & $0.9474 \pm 0.0121$ & $0.9126 \pm 0.0304$ \\
 \bottomrule
 \end{tabular}
-}
+\par\smallskip\parbox{\textwidth}{\scriptsize The SSA-negatives ($\mathbf{z}$) 5-NN $\Fmain$ ($0.9415$) is the mean over ten seeds of this scorer-control run; the paired ablation run gives $0.9417$ (Table~\ref{tab:10seed_ablation}) and the clean noise-sweep replay gives $0.9407$ (Table~\ref{tab:fra_noise_sweep}).}
 \end{table}

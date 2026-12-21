@@ -1,13 +1,12 @@
 \begin{table}[!t]
 \centering
-\caption{Leave-one-fault-out (LOFO) evaluation of the SSA-ratio Transformer over five seeds. In each row, the target mode is excluded from negative synthesis and evaluated zero-shot on isolated test faults.}
+\caption{Leave-one-fault-out (LOFO) evaluation of the SSA-ratio Transformer over five seeds. In each row, the target mode is excluded from negative synthesis and evaluated zero-shot on isolated test faults. $\Fmain$ is the F1 score at the 97.5th-percentile threshold, ROC-AUC the area under the receiver operating characteristic curve, SD standard deviation, IQR interquartile range, and SSA the state-space-averaged model. Values are means $\pm$ SD over the five seeds; brackets give the median [IQR].}
 \label{tab:lofo_generalization}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Omitted mode & $n$ & Held-out ROC AUC & Included recall (\%) & Omitted mean $\pm$ SD (\%) & Omitted med. [IQR] (\%) & Overall $\Fmain$ \\
+Omitted mode & $n$ & \shortstack{Held-out\\ROC-AUC} & \shortstack{Included\\recall (\%)} & \shortstack{Omitted\\mean $\pm$ SD (\%)} & \shortstack{Omitted\\med.\ [IQR] (\%)} & \shortstack{Overall\\$\Fmain$} \\
 \midrule
 $C_{\mathrm{out}}$ & 23 & $0.9989 \pm 0.0008$ & $100.0 \pm 0.0$ & $99.1 \pm 1.9$ & $100.0$ [0.0] & $0.9482 \pm 0.0094$ \\
 $L_{\mathrm{out}}$ & 22 & $0.9911 \pm 0.0027$ & $91.8 \pm 2.0$ & $93.6 \pm 2.5$ & $95.5$ [4.5] & $0.9473 \pm 0.0071$ \\
@@ -16,5 +15,4 @@ $\mathrm{ESR}_L$ & 21 & $0.9470 \pm 0.0717$ & $94.3 \pm 2.1$ & $75.2 \pm 31.5$ &
 $R_{\mathrm{ds},1}$ & 19 & $0.7466 \pm 0.0563$ & $38.9 \pm 8.0$ & $30.5 \pm 13.6$ & $31.6$ [10.5] & $0.9177 \pm 0.0524$ \\
 \bottomrule
 \end{tabular}
-}
 \end{table}

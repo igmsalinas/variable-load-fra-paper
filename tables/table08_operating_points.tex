@@ -1,0 +1,36 @@
+\begin{table*}[!htb]
+\centering
+\caption{Operating points of five detectors at a hypothetical $5\%$ fault prevalence ($50$ faulty and $950$ healthy sweeps per $1{,}000$), computed from mean sensitivity and false-alarm rates; $\mathrm{PPV} = 0.05\,\mathrm{TPR}/(0.05\,\mathrm{TPR}+0.95\,\mathrm{FPR})$. Sens.\ is sensitivity (recall), FPR the false-positive (false-alarm) rate, PPV the positive predictive value, TPR the true-positive rate, SSA the state-space-averaged model, PCA principal component analysis, RMS root mean square, and recal.\ recalibrated on noisy healthy sweeps. No field data are used. (a) Global operating points; independent-cohort columns use clean frozen thresholds. (b) Exploratory load-stratified healthy false-positive rates and in-band recalls on the independent cohort; dashes indicate that per-sweep decisions were not archived for the healthy-RMS SSA residual.}
+\label{tab:operating_points}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\textit{(a) Global operating points}\par\smallskip
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Main test clean (\%)} & \multicolumn{4}{c}{Main test 0.15\,dB (\%)} & \multicolumn{3}{c}{Independent cohort (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-11}
+Detector & Sens. & FPR & PPV & Sens. & FPR & PPV & PPV recal. & Sens. & FPR & PPV \\
+\midrule
+\textbf{SSA-ratio Transformer (10 seeds)} & 90.0 & 2.7 & 63.7 & 90.6 & 6.1 & 43.9 & 71.4 & 78.1 & 8.3 & 33.1 \\
+Mahalanobis (Ledoit--Wolf) & 82.9 & 3.0 & 59.2 & 100.0 & 100.0 & 5.0 & 37.9 & 61.3 & 7.0 & 31.6 \\
+PCA (99\% var., $d=4$) & 60.5 & 2.0 & 61.4 & 61.4 & 5.0 & 39.3 & 44.5 & 42.7 & 5.0 & 31.0 \\
+SSA residual (uniform $L_2$) & 95.7 & 6.0 & 45.6 & 100.0 & 100.0 & 5.0 & 30.9 & 88.0 & 3.0 & 60.7 \\
+SSA residual (healthy RMS) & 76.7 & 4.0 & 50.2 & 76.7 & 5.0 & 44.7 & 57.4 & 56.0 & 2.0 & 59.6 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{(b) Load-stratified independent-cohort rates}\par\smallskip
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Healthy FPR by load (\%)} & \multicolumn{2}{c}{In-band recall by load (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Detector & \shortstack{$2$--$4\,\Omega$\\ ($n=33$)} & \shortstack{$4$--$8\,\Omega$\\ ($n=67$)} & \shortstack{$2$--$4\,\Omega$\\ ($n=25$)} & \shortstack{$4$--$8\,\Omega$\\ ($n=50$)} \\
+\midrule
+\textbf{SSA-ratio Transformer (10 seeds)} & 19.7 & 2.7 & 87.2 & 73.6 \\
+Mahalanobis (Ledoit--Wolf) & 6.1 & 7.5 & 72.0 & 56.0 \\
+PCA (99\% var., $d=4$) & 9.1 & 3.0 & 64.0 & 32.0 \\
+SSA residual (uniform $L_2$) & 0.0 & 4.5 & 84.0 & 90.0 \\
+SSA residual (healthy RMS) & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

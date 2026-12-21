@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+\centering
+\caption{Generalization to an independent cohort of fresh units. Detectors trained on the variable-load benchmark are applied with frozen thresholds and reference banks unchanged in the clean columns ($n=100$ healthy, $75$ in-band and $75$ guard-band faults); the $0.15\,\mathrm{dB}$ columns use thresholds and the Transformer reference bank recalibrated on noisy healthy sweeps. FPR denotes the false-positive rate, F1 the F1 score at the 97.5th-percentile threshold, $\mathrm{AP}_{0.05}$ the average precision at $5\%$ prevalence, SSA the state-space-averaged model, PCA principal component analysis, RMS root mean square, and matched FPR the empirical false-positive rate. Guard-band columns give recall at the frozen threshold (clean and $0.15\,\mathrm{dB}$ recalibrated) and at $5\%$ matched FPR (clean).}
+\label{tab:independent_cohort}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \shortstack{Clean\\FPR} & \shortstack{Clean\\F1} & \shortstack{Clean\\$\mathrm{AP}_{0.05}$} & \shortstack{0.15 dB\\recal. F1} & recal. $\mathrm{AP}_{0.05}$ & \shortstack[l]{Guard-band\\recall (clean,\\frozen)} & \shortstack[l]{Guard-band recall\\at 5\% matched\\FPR (clean)} & \shortstack[l]{Guard-band\\recall (0.15 dB,\\recal.)} \\
+\midrule
+\shortstack[l]{\textbf{SSA-ratio Transformer}\\ \textbf{(10 seeds)}} & 8.3\% & $0.8257$ & $0.6709$ & $0.7955$ & $0.6507$ & 29.7\% & 24.1\% & 27.2\% \\
+\shortstack[l]{Mahalanobis\\ (Ledoit--Wolf)} & 7.0\% & 0.7187 & 0.5486 & 0.5455 & 0.4355 & 21.3\% & 21.3\% & 16.0\% \\
+\shortstack[l]{PCA (99\% var.,\\ $d=4$)} & 5.0\% & 0.5714 & 0.4263 & 0.5565 & 0.4187 & 18.7\% & 18.7\% & 20.0\% \\
+\shortstack[l]{SSA residual\\ (uniform $L_2$)} & 3.0\% & 0.9167 & 0.8719 & 0.6726 & 0.5748 & 24.0\% & 32.0\% & 5.3\% \\
+\shortstack[l]{SSA residual\\ (healthy RMS)} & 2.0\% & 0.7059 & 0.6308 & 0.7059 & 0.6301 & 25.3\% & 30.7\% & 25.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -4,12 +4,27 @@ Elsevier (*Machine Learning with Applications*, `elsarticle`) manuscript reposit
 
 ## Submission Files
 
-- [main.tex](main.tex): Main `elsarticle` LaTeX manuscript (8 main figures, 7 main tables, 2 appendix tables, ~6,000 prose words).
-- [references.bib](references.bib): Bibliography formatted with `elsarticle-num.bst` (35 cited entries).
-- [HIGHLIGHTS.md](HIGHLIGHTS.md): 5 Elsevier highlights (each strictly $\le 85$ characters).
+- [main.tex](main.tex): Main `elsarticle` LaTeX manuscript (9 main figures and 7 main tables; Appendix A adds 1 figure and 5 tables).
+- [references.bib](references.bib): Bibliography formatted with `elsarticle-harv.bst` (author–year, as required by the MLWA guide for authors).
+- [HIGHLIGHTS.md](HIGHLIGHTS.md): 5 Elsevier highlights (each at most 85 characters).
 - [COVER_LETTER.md](COVER_LETTER.md): Submission cover letter for *Machine Learning with Applications*.
-- [figures/](figures/): Publication-ready vector PDFs and 300-dpi PNGs (`fig01`–`fig08` plus `graphical_abstract.{pdf,png}`), along with editable vector sources in [figures/source/](figures/source/).
-- [tables/](tables/): Machine-generated `booktabs` LaTeX tables (`table01`–`table07`, `tableA1`–`tableA2`) written directly from persisted JSON/CSV experiment artifacts.
+- [REVISION_RESPONSE.md](REVISION_RESPONSE.md): Response matrix and verification status for the revision.
+- [figures/](figures/): Publication-ready vector PDFs and 300-dpi PNGs, with editable sources in [figures/source/](figures/source/).
+- [tables/](tables/): Machine-generated `booktabs` LaTeX tables written from persisted JSON/CSV experiment artifacts.
+
+### Figure inventory
+
+Main text: `fig01_buck_circuit`, `fig02_physics_ssa_fidelity_and_bode`, `fig_method_overview`, `fig_architecture`, `fig03_paired_ratio_audit_and_detectability`, `fig04_pr_curves_and_10seed_ablation`, `fig05_lofo_and_encoder_generalization`, `fig06_noise_frozen_vs_recalibrated`, and `fig07_independent_cohort_and_unseen_loads`.
+
+Appendix A: `fig08_mechanistic_attribution`.
+
+Separate submission asset: `graphical_abstract`. Every figure used by the manuscript has PDF and PNG versions.
+
+### Table inventory
+
+Main text: `table00_datasets`, `table01_converter_parameters`, `table02_variable_load_benchmark`, `table03_10seed_ablation`, `table07a_independent_cohort`, `table07b_load_holdout`, and `table08_operating_points`.
+
+Appendix A: `table04_lofo_generalization`, `table05_paired_ratio_audit`, `table06_fra_noise_frozen_vs_recalibrated`, `tableA1_encoder_backbones`, and `tableA2_representation_vs_scorer`.
 
 ## Building and Auditing
 
@@ -19,12 +34,12 @@ Compile locally with Tectonic (or Overleaf / TeX Live with `elsarticle` + BibTeX
 tectonic -X compile main.tex
 ```
 
-From the sibling code repository (`fault_converters` / `fault-converters-code`), regenerate all derived figures/tables and verify 100% numerical and citation consistency:
+From the sibling code repository (`fault_converters` / `fault-converters-code`), regenerate the derived figures/tables and run the numerical and citation audit:
 
 ```bash
-.venv/bin/python scripts/generate_mlwa_submission_artifacts.py
-.venv/bin/python scripts/audit_mlwa_submission.py
-.venv/bin/pytest tests/evaluation/test_mlwa_submission_audit.py
+MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run python scripts/generate_mlwa_submission_artifacts.py
+MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run python scripts/audit_mlwa_submission.py
+MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run pytest -p no:cacheprovider tests/evaluation -q
 ```
 
 ## Review and Reproducibility

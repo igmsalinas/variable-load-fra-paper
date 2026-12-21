@@ -1,35 +1,32 @@
 \begin{table}[!t]
 \centering
-\caption{Matched-pair audit of the nominal-load ratio (135 healthy--fault pairs at $2$, $4$ and $8\,\Omega$). Each faulty sweep shares load and non-faulted component values with its healthy anchor. Errors compare $H_{\mathrm{healthy}}(R)\,\Gamma(4\,\Omega)$ with the simulated $H_{\mathrm{fault}}(R)$; the oracle column uses the known-load ratio $\Gamma(R)$. Recall columns give frozen in-band recall, as in Fig.~\ref{fig:fig03}(b).}
+\caption{Matched-pair audit of the nominal-load ratio (135 healthy--fault pairs at $2$, $4$ and $8\,\Omega$). Each faulty sweep shares load and non-faulted component values with its healthy anchor. All units compares $H_{\mathrm{healthy}}(R)\,\Gamma(4\,\Omega)$ with the simulated $H_{\mathrm{fault}}(R)$ using the nominal $4\,\Omega$ ratio and nominal-relative fault multiplier (Nom.\ unit restricts this to the nominal unit); Load-only evaluates $\Gamma$ at the anchor's actual load with all other components nominal; Oracle ($R{+}$unit) uses the known load and unit; Delta err.\ normalizes by $\|\Delta H\|_2$. TF denotes the SSA-ratio Transformer, LW Ledoit--Wolf Mahalanobis, SSA-res uniform-$L_2$ SSA residual fitting, and SSA the state-space-averaged model; the TF in-band, LW in-band and SSA-res in-band recall columns give frozen in-band (moderate and severe) recall, as in Fig.~\ref{fig:fig03}(b).}
 \label{tab:paired_ratio_audit}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular}{@{}llccccccccc@{}}
 \toprule
- & & All units & Nom. unit & Delta err. & Known-$R$ & Cosine & Res. band & TF in-band & LW in-band & SSA-res in-band \\
-Mode & Load & $e/\|H_f\|_2$ (\%) & $e/\|H_f\|_2$ (\%) & $e/\|\Delta H\|_2$ (\%) & $e/\|H_f\|_2$ (\%) & $\cos(\Delta H)$ & $e/\|H_f\|_2$ (\%) & recall (\%) & recall (\%) & recall (\%) \\
+\shortstack[l]{Mode} & \shortstack{Load} & \shortstack{All units\\ $e/\|H_f\|_2$ (\%)} & \shortstack{Nom. unit\\ $e/\|H_f\|_2$ (\%)} & \shortstack{Delta err.\\ $e/\|\Delta H\|_2$ (\%)} & \shortstack{Load-only\\ $e/\|H_f\|_2$ (\%)} & \shortstack{Oracle\\ ($R{+}$unit)\\ $e/\|H_f\|_2$ (\%)} & \shortstack{Cosine\\ $\cos(\Delta H)$} & \shortstack{TF\\in-band\\recall (\%)} & \shortstack{LW\\in-band\\recall (\%)} & \shortstack{SSA-res\\in-band\\recall (\%)} \\
 \midrule
-$C_{\mathrm{out}}$ & $2\,\Omega$ & 17.85 & 16.46 & 65.5 & 0.026 & 0.961 & 29.34 & 100.0 & 100.0 & 100.0 \\
- & $4\,\Omega$ & 17.21 & 0.05 & 29.0 & 0.045 & 0.999 & 23.31 & 100.0 & 100.0 & 83.3 \\
- & $8\,\Omega$ & 34.86 & 28.07 & 44.7 & 0.055 & 0.967 & 43.13 & 100.0 & 100.0 & 66.7 \\
+$C_{\mathrm{out}}$ & $2\,\Omega$ & 17.85 & 16.46 & 65.5 & 9.55 & 0.026 & 0.961 & 100.0 & 100.0 & 100.0 \\
+ & $4\,\Omega$ & 17.21 & 0.05 & 29.0 & 17.21 & 0.045 & 0.999 & 100.0 & 100.0 & 83.3 \\
+ & $8\,\Omega$ & 34.86 & 28.07 & 44.7 & 25.31 & 0.055 & 0.967 & 100.0 & 100.0 & 66.7 \\
 \addlinespace[2pt]
-$L_{\mathrm{out}}$ & $2\,\Omega$ & 25.19 & 18.61 & 54.5 & 0.031 & 0.916 & 37.15 & 100.0 & 83.3 & 66.7 \\
- & $4\,\Omega$ & 14.08 & 0.04 & 25.4 & 0.043 & 0.974 & 18.24 & 83.3 & 83.3 & 66.7 \\
- & $8\,\Omega$ & 30.41 & 27.60 & 38.5 & 0.074 & 0.951 & 36.07 & 90.0 & 100.0 & 100.0 \\
+$L_{\mathrm{out}}$ & $2\,\Omega$ & 25.19 & 18.61 & 54.5 & 5.28 & 0.031 & 0.916 & 100.0 & 83.3 & 66.7 \\
+ & $4\,\Omega$ & 14.08 & 0.04 & 25.4 & 14.08 & 0.043 & 0.974 & 83.3 & 83.3 & 66.7 \\
+ & $8\,\Omega$ & 30.41 & 27.60 & 38.5 & 27.77 & 0.074 & 0.951 & 90.0 & 100.0 & 100.0 \\
 \addlinespace[2pt]
-$\mathrm{ESR}_C$ & $2\,\Omega$ & 1.41 & 1.41 & 56.2 & 0.013 & 0.967 & 2.36 & 68.3 & 66.7 & 100.0 \\
- & $4\,\Omega$ & 1.22 & 0.02 & 27.3 & 0.030 & 0.962 & 1.74 & 83.3 & 50.0 & 100.0 \\
- & $8\,\Omega$ & 3.43 & 2.77 & 46.0 & 0.054 & 0.921 & 4.37 & 76.7 & 50.0 & 100.0 \\
+$\mathrm{ESR}_C$ & $2\,\Omega$ & 1.41 & 1.41 & 56.2 & 0.44 & 0.013 & 0.967 & 68.3 & 66.7 & 100.0 \\
+ & $4\,\Omega$ & 1.22 & 0.02 & 27.3 & 1.22 & 0.030 & 0.962 & 83.3 & 50.0 & 100.0 \\
+ & $8\,\Omega$ & 3.43 & 2.77 & 46.0 & 3.01 & 0.054 & 0.921 & 76.7 & 50.0 & 100.0 \\
 \addlinespace[2pt]
-$\mathrm{ESR}_L$ & $2\,\Omega$ & 5.33 & 5.33 & 49.3 & 0.016 & 0.906 & 7.18 & 100.0 & 100.0 & 100.0 \\
- & $4\,\Omega$ & 2.74 & 0.02 & 18.8 & 0.022 & 0.982 & 4.01 & 98.3 & 66.7 & 100.0 \\
- & $8\,\Omega$ & 7.14 & 7.14 & 31.5 & 0.049 & 0.966 & 9.11 & 63.3 & 0.0 & 100.0 \\
+$\mathrm{ESR}_L$ & $2\,\Omega$ & 5.33 & 5.33 & 49.3 & 0.84 & 0.016 & 0.906 & 100.0 & 100.0 & 100.0 \\
+ & $4\,\Omega$ & 2.74 & 0.02 & 18.8 & 2.74 & 0.022 & 0.982 & 98.3 & 66.7 & 100.0 \\
+ & $8\,\Omega$ & 7.14 & 7.14 & 31.5 & 6.77 & 0.049 & 0.966 & 63.3 & 0.0 & 100.0 \\
 \addlinespace[2pt]
-$R_{\mathrm{ds},1}$ & $2\,\Omega$ & 0.76 & 0.81 & 43.2 & 0.000 & 0.906 & 0.92 & 68.3 & 50.0 & 50.0 \\
- & $4\,\Omega$ & 0.38 & 0.02 & 21.1 & 0.020 & 0.981 & 0.52 & 55.0 & 0.0 & 50.0 \\
- & $8\,\Omega$ & 0.98 & 0.98 & 34.8 & 0.043 & 0.951 & 1.16 & 5.0 & 16.7 & 66.7 \\
+$R_{\mathrm{ds},1}$ & $2\,\Omega$ & 0.76 & 0.81 & 43.2 & 0.24 & 0.000 & 0.906 & 68.3 & 50.0 & 50.0 \\
+ & $4\,\Omega$ & 0.38 & 0.02 & 21.1 & 0.38 & 0.020 & 0.981 & 55.0 & 0.0 & 50.0 \\
+ & $8\,\Omega$ & 0.98 & 0.98 & 34.8 & 0.79 & 0.043 & 0.951 & 5.0 & 16.7 & 66.7 \\
 \bottomrule
 \end{tabular}
-}
 \end{table}

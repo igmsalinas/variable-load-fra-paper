@@ -1,0 +1,30 @@
+\begin{table}[!htb]
+\centering
+\caption{Unseen-load holdout: detectors retrained with load intervals held out (five seeds for neural detectors), clean and with $0.15\,\mathrm{dB} / 0.75^\circ$ jitter. Clean columns use the clean-trained thresholds and reference banks; $0.15\,\mathrm{dB}$ columns use thresholds and Transformer reference banks recalibrated on noisy healthy sweeps. FPR denotes the false-positive rate, F1 the F1 score at the 97.5th-percentile threshold, $\AP$ the average precision at $5\%$ prevalence, Rec.@5\% FPR the recall at $5\%$ matched false-positive rate, SSA the state-space-averaged model, PCA principal component analysis, RMS root mean square, cl.\ clean, rec.\ recalibrated, and Seen-load F1 the clean F1 on the seen-load test split.}
+\label{tab:load_holdout}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & Unseen & Unseen & Unseen & Unseen & Unseen & Unseen & Rec.@5\% & Seen-load & Rec.@5\% \\
+Detector & FPR cl. & FPR rec. & F1 cl. & $\AP$ cl. & F1 rec. & $\AP$ rec. & FPR cl. & F1 cl. & FPR rec. \\
+\midrule
+\multicolumn{10}{l}{\textit{(a) Unseen-load extrapolation: trained on $R \in [2.5, 6.5]\,\Omega$, tested on $[2.0, 2.5)\cup(6.5, 8.0]\,\Omega$ ($n_H=201, n_F=124$)}} \\
+\textbf{SSA-ratio Transformer (5 seeds)} & 52.6\% & 44.1\% & $0.6470$ & $0.6596$ & $0.6669$ & $0.6333$ & 66.1\% & $0.8476$ & 63.1\% \\
+Heuristic negatives (5 seeds) & 21.5\% & 19.3\% & $0.3805$ & $0.1459$ & $0.3683$ & $0.1431$ & 13.9\% & $0.3243$ & 13.5\% \\
+Mahalanobis (Ledoit--Wolf) & 44.3\% & 30.3\% & 0.6646 & 0.5508 & 0.5769 & 0.4982 & 55.6\% & 0.7556 & 49.2\% \\
+PCA (99\% var., $d=4$) & 42.3\% & 44.8\% & 0.5536 & 0.5022 & 0.5392 & 0.4997 & 49.2\% & 0.6824 & 50.0\% \\
+SSA residual (train-$R$ bounds) & 59.2\% & 22.9\% & 0.6612 & 0.6441 & 0.6973 & 0.5963 & 63.7\% & 0.9000 & 58.1\% \\
+SSA residual (wide-$R$ bounds) & 40.3\% & 14.9\% & 0.7307 & 0.9411 & 0.6949 & 0.6335 & 93.5\% & 0.8889 & 60.5\% \\
+\midrule
+\multicolumn{10}{l}{\textit{(b) Unseen-load interpolation: trained on $[2.0, 3.5)\cup(5.5, 8.0]\,\Omega$, tested on $[3.5, 5.5]\,\Omega$ ($n_H=200, n_F=126$)}} \\
+\textbf{SSA-ratio Transformer (5 seeds)} & 41.0\% & 35.2\% & $0.7276$ & $0.7544$ & $0.7457$ & $0.7513$ & 73.7\% & $0.7892$ & 75.1\% \\
+Heuristic negatives (5 seeds) & 73.7\% & 72.6\% & $0.4803$ & $0.0840$ & $0.4788$ & $0.0835$ & 6.7\% & $0.6073$ & 6.7\% \\
+Mahalanobis (Ledoit--Wolf) & 2.0\% & 1.5\% & 0.7963 & 0.7404 & 0.6421 & 0.6067 & 80.2\% & 0.6585 & 61.1\% \\
+PCA (99\% var., $d=4$) & 2.0\% & 2.0\% & 0.6528 & 0.6427 & 0.6528 & 0.6211 & 65.1\% & 0.5600 & 64.3\% \\
+SSA residual (train-$R$ bounds) & 0.0\% & 0.0\% & 0.9544 & 0.9237 & 0.7463 & 0.6677 & 91.3\% & 0.9149 & 65.1\% \\
+SSA residual (wide-$R$ bounds) & 0.0\% & 0.0\% & 0.9544 & 0.9237 & 0.7463 & 0.6677 & 91.3\% & 0.9032 & 65.1\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\textwidth}{\scriptsize In interpolation, the SSA residual with train-$R$ bounds admits the full $2$--$8\,\Omega$ range, including the excluded interval (bounds $0.5$--$2.0 \times 4\,\Omega$); only observations are excluded.}
+\end{table}

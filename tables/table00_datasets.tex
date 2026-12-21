@@ -1,0 +1,17 @@
+\begin{table}[!htb]
+\centering
+\caption{Archived sweep datasets used in this study. Sweep counts follow the archived manifests.}
+\label{tab:datasets}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.15\textwidth-\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.09\textwidth-\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.43\textwidth-\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.31\textwidth-\tabcolsep\relax}@{}}
+\toprule
+Set & Sweeps & Design and load & Role \\
+\midrule
+Fixed-load reference & 4,723 & Fixed $R_{\mathrm{out}}=4\,\Omega$ & Earlier architecture selection; descriptive context (Fig.~\ref{fig:fig02}c, Section~\ref{sec:6_2}). \\
+Variable-load benchmark & 800 & 500 healthy, 300 faulty; $2$--$8\,\Omega$ & Training, validation/calibration and main test. \\
+Matched-pair audit & 147 & 3 units at $2$, $4$ and $8\,\Omega$; 9 anchors, 135 single-component faults, 3 extra $C_{\mathrm{out}}=70\,\mu$F sweeps & Ratio error with load and other components held fixed. \\
+Independent cohort & 280 & 100 healthy, 75 guard-band and 75 in-band faults ($2$--$8\,\Omega$); 30 sweeps at $8$--$10\,\Omega$ & New units from the same simulator; severity and light-load extrapolation. \\
+\bottomrule
+\end{tabular}
+\end{table}

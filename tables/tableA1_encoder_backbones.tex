@@ -1,10 +1,9 @@
 \begin{table}[!t]
 \centering
-\caption{Five encoder architectures trained with the same SSA-ratio negatives (five paired seeds). The bracketed value is the GRU median across seeds.}
+\caption{Five encoder architectures trained with the same SSA-ratio negatives (five paired seeds). The bracketed value is the GRU median across seeds. $\Fmain$ is the F1 score at the 97.5th-percentile threshold, $\AP$ the average precision at $5\%$ prevalence, SSA the state-space-averaged model, ESR equivalent series resistance, SD standard deviation, LSTM long short-term memory, GRU gated recurrent unit, Conv1D 1-D convolutional network, and MLP multilayer perceptron.}
 \label{tab:encoder_backbones}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Encoder & Clean $\Fmain$ & Noisy 0.15 dB $\Fmain$ & $\AP$ & $\mathrm{ESR}_C$ (\%) & $\mathrm{ESR}_L$ (\%) & $R_{\mathrm{ds},1}$ (\%) \\
@@ -16,5 +15,4 @@ MLP & $0.7739 \pm 0.0210$ & $0.7506 \pm 0.0207$ & $0.7227 \pm 0.0322$ & $30.0 \p
 GRU & $0.5988 \pm 0.3207$ [0.8164] & $0.6021 \pm 0.2965$ & $0.5147 \pm 0.3052$ & $60.7 \pm 52.2$ & $7.6 \pm 5.4$ & $3.2 \pm 4.7$ \\
 \bottomrule
 \end{tabular}
-}
 \end{table}
