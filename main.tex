@@ -368,7 +368,7 @@ All evidence concerns one switched-simulated synchronous buck in CCM. The single
 \section{Conclusion}\label{sec:8}
 % =============================================================================
 
-In this simulated buck converter, nominal-load SSA ratios improved one-class detection over the tested heuristic perturbations, especially for resistive faults, without fault labels or load measurements. Uniform model fitting was best on clean sweeps; the learned detector gave fewer frozen-threshold false alarms under synthetic noise and better ranking after recalibration. Despite resonant-band approximation errors, the negatives remained useful for training. Healthy-data load coverage governed performance, and alarm reliability varied even within the commissioning range. Hardware studies should test healthy calibration across loads and devices.
+In this simulated buck converter, nominal-load SSA ratios improved one-class detection over the tested heuristic perturbations, especially for resistive faults. Training and calibration used neither fault labels nor load measurements, although the encoder family was chosen on the labeled test split. Uniform model fitting was best on clean sweeps; the learned detector gave fewer frozen-threshold false alarms under synthetic noise and better ranking after recalibration. Despite resonant-band approximation errors, the negatives remained useful for training. Healthy-data load coverage governed performance, and alarm reliability varied even within the commissioning range. Hardware studies should test healthy calibration across loads and devices.
 
 \section*{CRediT authorship contribution statement}
 % =============================================================================
