@@ -1,0 +1,51 @@
+COVER_LETTER.md
+  s_c14374bb2dd73a::t_935c7b7dea3159 12,14,16-20,25
+HIGHLIGHTS.md
+  s_c14374bb2dd73a::t_e44f061e815594 7,9
+README.md
+  s_c14374bb2dd73a::t_c6306be5f71a0b 41
+REVIEW.md
+  s_c14374bb2dd73a::t_9374e0b3f85baa 5-6,18
+REVISION_RESPONSE.md
+  s_c14374bb2dd73a::t_f3900d509bb331 1,3-5,20,23,27,35,44,116-132,135
+main.tex
+  s_c14374bb2dd73a::t_bb34d5d8f22ee0 45,68,74,80-82,88,123,128,132-134,138,160,176,210,215,223,231,238,248,250,261-280,282,287,291,293,295,297,299,301,303-305,307-311,320,322,324,326,328,330,332,345,347,349,351,353,357-359,365-369,395-397,405
+references.bib
+  s_c14374bb2dd73a::t_9991b07e78886a 381-390
+tables/table02_variable_load_benchmark.tex
+  s_c14374bb2dd73a::t_1e4859be9ea97b 11-20,22,25
+tables/table03_10seed_ablation.tex
+  s_c14374bb2dd73a::t_75015221a07e9e 11-14
+tables/table04_lofo_generalization.tex
+  s_c14374bb2dd73a::t_53b74fe42c9e24 11-15
+tables/table05_paired_ratio_audit.tex
+  s_c14374bb2dd73a::t_cfbf632aa4068c 11-13,15-17,19-21,23-25,27-29
+tables/table06_fra_noise_frozen_vs_recalibrated.tex
+  s_c14374bb2dd73a::t_91b8a18562452b 3,11-17
+tables/table07a_independent_cohort.tex
+  s_c14374bb2dd73a::t_37c0091413654c 11-15
+tables/table07b_load_holdout.tex
+  s_c14374bb2dd73a::t_6f76ff7bb674e2 13-18,21-26
+tables/table08_operating_points.tex
+  s_c14374bb2dd73a::t_30479a2daea504 3,14-18,22,24,26-28,30-33,36
+tables/tableA1_encoder_backbones.tex
+  s_c14374bb2dd73a::t_b5907e6c1c974a 11-15
+tables/tableA2_representation_vs_scorer.tex
+  s_c14374bb2dd73a::t_48e653e8671150 11-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "86acf778a3cb0fc502109a2bd26a8377ff0d81c6",
+  "prompts": {},
+  "sessions": {
+    "s_c14374bb2dd73a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f5b9116-842d-49ec-a09b-2fa5cbda48b0",
+        "model": "unknown"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    }
+  }
+}
