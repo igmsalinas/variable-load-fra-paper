@@ -1,6 +1,6 @@
 \begin{table*}[!htb]
 \centering
-\caption{Operating points of five detectors at a hypothetical $5\%$ fault prevalence ($50$ faulty and $950$ healthy sweeps per $1{,}000$), computed from mean sensitivity and false-alarm rates; $\mathrm{PPV} = 0.05\,\mathrm{TPR}/(0.05\,\mathrm{TPR}+0.95\,\mathrm{FPR})$. Sens.\ is sensitivity (recall), FPR the false-positive (false-alarm) rate, PPV the positive predictive value, TPR the true-positive rate, SSA the state-space-averaged model, PCA principal component analysis, RMS root mean square, and recal.\ recalibrated on noisy healthy sweeps. No field data are used. (a) Global operating points; independent-cohort columns use clean frozen thresholds. (b) Exploratory rates by load interval on the independent cohort, with PPV assuming the same $5\%$ prevalence within each interval; the healthy-RMS SSA residual is omitted because its per-sweep decisions were not archived. Clean main-test values come from the noise-study evaluation pass (see the note to Table~\ref{tab:variable_load_benchmark}).}
+\caption{Operating points of five detectors at a hypothetical $5\%$ fault prevalence ($50$ faulty and $950$ healthy sweeps per $1{,}000$), computed from mean sensitivity and false-alarm rates; $\mathrm{PPV} = 0.05\,\mathrm{TPR}/(0.05\,\mathrm{TPR}+0.95\,\mathrm{FPR})$. Sens.\ is sensitivity (recall), FPR the false-positive (false-alarm) rate, PPV the positive predictive value, TPR the true-positive rate, SSA the state-space-averaged model, PCA principal component analysis, RMS root mean square, and recal.\ recalibrated on noisy healthy sweeps. No field data are used. Values at $0.15\,\mathrm{dB}$ are means over 30 noise realizations. (a) Global operating points; independent-cohort columns use clean frozen thresholds. (b) Exploratory rates by load interval on the independent cohort, with PPV assuming the same $5\%$ prevalence within each interval; the healthy-RMS SSA residual is omitted because its per-sweep decisions were not archived. Clean main-test values come from the noise-study evaluation pass (see the note to Table~\ref{tab:variable_load_benchmark}).}
 \label{tab:operating_points}
 \footnotesize
 \setlength{\tabcolsep}{3.0pt}
@@ -11,11 +11,11 @@
 \cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-11}
 Detector & Sens. & FPR & PPV & Sens. & FPR & PPV & PPV recal. & Sens. & FPR & PPV \\
 \midrule
-\textbf{SSA-ratio Transformer (10 seeds)} & 90 & 2.7 & 64 & 91 & 6.1 & 44 & 71 & 78 & 8.3 & 33 \\
-Mahalanobis (Ledoit--Wolf) & 83 & 3.0 & 59 & 100 & 100 & 5.0 & 38 & 61 & 7.0 & 32 \\
-PCA (99\% var., $d=4$) & 60 & 2.0 & 61 & 61 & 5.0 & 39 & 45 & 43 & 5.0 & 31 \\
-SSA residual (uniform $L_2$) & 96 & 6.0 & 46 & 100 & 100 & 5.0 & 31 & 88 & 3.0 & 61 \\
-SSA residual (healthy RMS) & 77 & 4.0 & 50 & 77 & 5.0 & 45 & 57 & 56 & 2.0 & 60 \\
+\textbf{SSA-ratio Transformer (10 seeds)} & 90 & 2.7 & 64 & 91 & 6.4 & 43 & 59 & 78 & 8.3 & 33 \\
+Mahalanobis (Ledoit--Wolf) & 83 & 3.0 & 59 & 100 & 100 & 5.0 & 43 & 61 & 7.0 & 32 \\
+PCA (99\% var., $d=4$) & 60 & 2.0 & 61 & 61 & 3.5 & 48 & 52 & 43 & 5.0 & 31 \\
+SSA residual (uniform $L_2$) & 96 & 6.0 & 46 & 100 & 100 & 5.0 & 53 & 88 & 3.0 & 61 \\
+SSA residual (healthy RMS) & 77 & 4.0 & 50 & 77 & 5.0 & 45 & 49 & 56 & 2.0 & 60 \\
 \bottomrule
 \end{tabular}
 \par\medskip

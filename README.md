@@ -4,7 +4,7 @@ Elsevier (*Machine Learning with Applications*, `elsarticle`) manuscript reposit
 
 ## Submission Files
 
-- [main.tex](main.tex): Main `elsarticle` LaTeX manuscript (9 main figures and 7 main tables; Appendix A adds 1 figure and 5 tables).
+- [main.tex](main.tex): Main `elsarticle` LaTeX manuscript (9 main figures and 9 main tables; Appendix A adds 1 figure and 5 tables).
 - [references.bib](references.bib): Bibliography formatted with `elsarticle-harv.bst` (author–year, as required by the MLWA guide for authors).
 - [HIGHLIGHTS.md](HIGHLIGHTS.md): 5 Elsevier highlights (each at most 85 characters).
 - [COVER_LETTER.md](COVER_LETTER.md): Submission cover letter for *Machine Learning with Applications*.
@@ -22,7 +22,7 @@ Separate submission asset: `graphical_abstract`. Every figure used by the manusc
 
 ### Table inventory
 
-Main text: `table00_datasets`, `table01_converter_parameters`, `table02_variable_load_benchmark`, `table03_10seed_ablation`, `table07a_independent_cohort`, `table07b_load_holdout`, and `table08_operating_points`.
+Main text: `table00_datasets`, `table01_converter_parameters`, `table02_variable_load_benchmark`, `table03_10seed_ablation`, `table03b_matched_negatives`, `table07a_independent_cohort`, `table07b_load_holdout`, `table08_operating_points`, and `table09_reserved_calibration`.
 
 Appendix A: `table04_lofo_generalization`, `table05_paired_ratio_audit`, `table06_fra_noise_frozen_vs_recalibrated`, `tableA1_encoder_backbones`, and `tableA2_representation_vs_scorer`.
 

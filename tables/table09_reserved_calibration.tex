@@ -1,0 +1,20 @@
+\begin{table}[!htb]
+\centering
+\caption{Alarm thresholds set on reserved healthy sweeps. In each of five random splits, 200 healthy sweeps train the detector, 100 stop the training and 100 only calibrate the threshold; the Transformer is trained with ten seeds per split (50 networks). CV is the coefficient of variation of the reserved threshold over all runs. False alarms are given in percent of healthy sweeps: mean with the threshold reused from the stopping sweeps, mean with the reserved threshold, 5th--95th percentile over runs, and mean by load interval, the last two with the reserved threshold. With five runs, the range of the non-neural detectors is only indicative. SSA is the state-space-averaged model, PCA principal component analysis and RMS root mean square.}
+\label{tab:reserved_calibration}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{Main test (\%)} & \multicolumn{5}{c}{Independent units (\%)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Detector & \shortstack{Threshold\\CV (\%)} & Reused & Reserved & Range & $2$--$4\,\Omega$ & $4$--$8\,\Omega$ & Reused & Reserved & Range & $2$--$4\,\Omega$ & $4$--$8\,\Omega$ \\
+\midrule
+\textbf{SSA-ratio Transformer} & 16 & 2.4 & 3.2 & 0--6.5 & 3.0 & 3.3 & 5.2 & 6.8 & 3.5--12 & 15 & 2.9 \\
+Mahalanobis (Ledoit--Wolf) & 13 & 2.4 & 2.8 & 2.0--4.6 & 0 & 3.8 & 5.4 & 5.8 & 3.2--9.6 & 5.5 & 6.0 \\
+PCA (99\% var.) & 29 & 3.0 & 3.0 & 2.0--4.6 & 0 & 4.1 & 5.4 & 6.6 & 3.4--11 & 7.9 & 6.0 \\
+SSA residual (uniform $L_2$) & 12 & 6.0 & 5.6 & 2.0--8.8 & 0 & 7.7 & 2.8 & 3.4 & 2.0--5.0 & 0 & 5.1 \\
+SSA residual (healthy RMS) & 2.8 & 3.8 & 4.0 & 2.2--5.8 & 0.7 & 5.2 & 1.6 & 1.6 & 0.2--2.8 & 0.6 & 2.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

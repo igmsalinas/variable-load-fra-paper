@@ -47,8 +47,8 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | D2.1 | F1 depende de la mezcla; referencia trivial 0,8077. | §6.1 la indica y prioriza recall por modo y AP. | hecho |
 | D2.2 | Sensibilidad, falsas alarmas y VPP al umbral fijado. | Tabla `tab:operating_points`, §5.2 y §6.4. | hecho |
 | D2.3 | Falsas alarmas por carga (19,7 % frente a 2,7 %). | §6.4, como análisis exploratorio. | hecho |
-| D2.4 | Separar sanos de parada temprana y calibración o cuantificar la sensibilidad. | El doble uso se declara en §4.3 y §6.4. | **pendiente de experimento nuevo**: recalibración con sanos reservados y análisis de incertidumbre del umbral |
-| D2.5 | Incertidumbre agrupando semillas; Wilson no explica el 8,3 %. | §6.4 distingue incertidumbre binomial, promedio de semillas y percentil de calibración. | parcial: falta un bootstrap por estado |
+| D2.4 | Separar sanos de parada temprana y calibración o cuantificar la sensibilidad. | Ejecutado con 50 redes (cinco repartos por diez semillas; 200/100/100 sanos). Reservar la calibración no reduce las falsas alarmas; pesan más el número de barridos y el cambio de unidades (§6.3 y tabla nueva). El texto deja de presentar la reserva como requisito. | hecho |
+| D2.5 | Incertidumbre agrupando semillas; Wilson no explica el 8,3 %. | §6.3 da la variación del umbral entre repartos y semillas, el intervalo de falsas alarmas entre redes y un intervalo por remuestreo de barridos para la diferencia por carga. | parcial: sin intervalo por remuestreo para el 8,3 % |
 | D2.6 | Intervalos por modo anunciados. | Se retiró la promesa no respaldada de §5.2. | **pendiente** si se desea publicar esos intervalos |
 | D3.1 | Ranking y umbral juntos en el holdout. | §6.5 presenta AP y FPR en limpio y recalibrado (41,0 %, 52,6 %, 35,2 %, 44,1 %). | hecho |
 | D3.2 | Ledoit–Wolf frente a 5-NN sobre las mismas proyecciones en holdout. | §7.3 lo plantea; 0,9504 se limita al test principal. | **pendiente de experimento nuevo** con los cinco modelos de cada escenario |
@@ -63,7 +63,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | D4.8 | Sensibilidad al ruido en dB y grados. | El apéndice advierte que los gradientes usan coordenadas cartesianas estandarizadas. | **pendiente** de cálculo |
 | D4.9 | Invariancia analítica de escala. | §3.3 contiene la transformación, el ejemplo λ = 1,4 y sus límites, sin tabla adicional. | hecho |
 | D5.1 | Nombrar método, rango y nivel; AP congelado/recalibrado. | Resumen, §6.3, §7.1 y carta distinguen los protocolos y valores 0,9009 / 0,8843. | hecho |
-| D5.2 | Varias realizaciones de ruido emparejadas. | §5.2 declara una realización por nivel y §7.4 marca su alcance. | **pendiente de experimento nuevo** |
+| D5.2 | Varias realizaciones de ruido emparejadas. | 30 realizaciones por nivel, las mismas para todos los detectores; sus medias sustituyen a los valores de una sola realización en texto, tablas y figuras. Las comparaciones entre codificadores (tabla A.1) y con cargas excluidas (tabla del holdout) siguen con una realización. | hecho en el estudio principal de ruido |
 | D5.3 | Perturbación correlacionada o alcance limitado a ruido gaussiano sintético. | El alcance se declara desde el resumen; no se hacen afirmaciones de realismo instrumental. | parcial: **pendiente de experimento nuevo** con ganancia común o retardo |
 | D5.4 | Conocimiento previo y selección histórica de arquitectura. | §5.1 distingue selección previa, ajuste con sanos y calibración. | hecho |
 | D5.5 | No reclamar detección incipiente. | §6.5 y §7.4 indican 29,7 % en banda de guarda. | hecho |
@@ -119,7 +119,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 |---|---|---|---|
 | T1 | Qué aporta la forma del fallo sintético. | El ensayo con perturbaciones igualadas (D1.3) no muestra ventaja de la forma exacta. El modelo aporta el tamaño y la distribución en frecuencia. | hecho |
 | T2 | Proporción de alarmas correctas por carga. | VPP al 5 % por tramo en `tab:operating_points`(b) e interpretación en §6.3. La repetición de las diez redes archivadas muestra que el exceso por debajo de 4 Ω no aparece en la prueba principal (2,2 % frente a 3,0 %), y el texto lo dice. | hecho |
-| T3 | Calibración con sanos reservados y ruido repetido. | Declarado en §6.3 y §7.2. | **pendiente** de ejecutar (D2.4, D5.2) |
+| T3 | Calibración con sanos reservados y ruido repetido. | Ejecutado (D2.4, D5.2). La conclusión sobre el ruido se mantiene en las 30 realizaciones. El exceso de falsas alarmas a carga alta se repite en los cinco repartos, pero solo en las unidades independientes, y así se dice en §6.3. | hecho |
 | T4 | Error del modelo entre 20 y 50 kHz. | §3.1 da 11 % en la banda y 33 % y 151 % en las dos últimas frecuencias; sustituye al «0,5–1 %», que no se reproducía. §6.2 explica que el ajuste healthy-RMS depende de esos dos puntos. Se mantiene la banda completa. | hecho; **pendiente** comprobar la extracción en PSIM cerca de 50 kHz |
 | T5 | Falsas alarmas del Transformer en la tabla del benchmark. | 2,5 por 100 (0–6), que corresponde al mismo cálculo que el F1. La nota de la tabla explica el 2,7 del estudio de ruido. | hecho |
 | T6 | Uso de etiquetas. | La tabla del benchmark, la carta, §4.2, §5.1 y §7.2 dicen que la familia de codificador se eligió con etiquetas de prueba. §6.3 da protagonismo a la cohorte independiente. | hecho |
