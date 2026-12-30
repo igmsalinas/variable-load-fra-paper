@@ -42,7 +42,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 |---|---|---|---|
 | D1.1 | Las diez semillas comparten partición; p mide consistencia entre entrenamientos. | Declarado en §5.2. | hecho |
 | D1.2 | Once operaciones sobre canales estandarizados y escalas. | §5.2 compara los generadores completos: medianas 5,4 y 3,6, percentiles 95 de 279 y 16. | hecho (texto) |
-| D1.3 | Control con negativos equiparados en escala, suavidad y energía por bandas. | Declarado como control necesario en §7.4. | **pendiente de experimento nuevo**: perturbaciones suaves antes de estandarizar, norma y energía equiparadas, y diez semillas emparejadas en limpio y 0,15 dB |
+| D1.3 | Control con negativos equiparados en escala, suavidad y energía por bandas. | Ejecutado con diseño fijado antes de entrenar: perturbaciones suaves de módulo y fase antes de estandarizar, con igual norma, energía en cinco bandas y suavidad; diez semillas y tres generadores. El F1 medio es el mismo que con los cocientes SSA, así que §6.1, el resumen, los highlights, la carta y la conclusión ya no atribuyen la mejora a la forma física. | hecho |
 | D1.4 | Corregir operaciones expresadas incorrectamente como grados o dB. | El texto ya distingue el desplazamiento estandarizado de un giro físico de fase. | **pendiente** en la implementación del generador |
 | D2.1 | F1 depende de la mezcla; referencia trivial 0,8077. | §6.1 la indica y prioriza recall por modo y AP. | hecho |
 | D2.2 | Sensibilidad, falsas alarmas y VPP al umbral fijado. | Tabla `tab:operating_points`, §5.2 y §6.4. | hecho |
@@ -82,7 +82,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | C6 | §6.4 usa Wilson 4,1–15,0 % para 8/100 y explica qué no cubre. | hecho |
 | C7 | El pie de la tabla 1 indica que la banda de guarda es solo de evaluación, con puntos medios en pares e intervalos en la cohorte independiente. | hecho |
 | C8 | §3.3 atribuye la escala aproximada 1/R a la pérdida relativa y a la corriente, no al divisor. | hecho |
-| C9 | §5.2 describe once operaciones, canales estandarizados y escalas; §7.4 mantiene pendiente el control equiparado. | hecho |
+| C9 | §5.2 describe once operaciones, canales estandarizados y escalas; y el control equiparado. | hecho |
 | C10 | §3.2 distingue 9,1 dB nominal de la dispersión central 8,5 dB y la varianza explicada del 97 %. | hecho |
 | C11 | §4.3 y §6.4 declaran el doble uso de los 100 sanos de validación y excluyen etiquetas de test. | hecho |
 | C12 | §5.2 y §6.5 precisan que se excluyen observaciones, no el conocimiento físico del hueco ni el modelo a 4 Ω. | hecho |
@@ -117,7 +117,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 
 | # | Punto | Acción | Estado |
 |---|---|---|---|
-| T1 | Qué aporta la forma del fallo sintético. | §5.2, §6.1, §7.2 y el resumen dicen que la mejora no separa forma y magnitud. | texto hecho; **pendiente** el ensayo con perturbaciones igualadas (D1.3) |
+| T1 | Qué aporta la forma del fallo sintético. | El ensayo con perturbaciones igualadas (D1.3) no muestra ventaja de la forma exacta. El modelo aporta el tamaño y la distribución en frecuencia. | hecho |
 | T2 | Proporción de alarmas correctas por carga. | VPP al 5 % por tramo en `tab:operating_points`(b) e interpretación en §6.3. La repetición de las diez redes archivadas muestra que el exceso por debajo de 4 Ω no aparece en la prueba principal (2,2 % frente a 3,0 %), y el texto lo dice. | hecho |
 | T3 | Calibración con sanos reservados y ruido repetido. | Declarado en §6.3 y §7.2. | **pendiente** de ejecutar (D2.4, D5.2) |
 | T4 | Error del modelo entre 20 y 50 kHz. | §3.1 da 11 % en la banda y 33 % y 151 % en las dos últimas frecuencias; sustituye al «0,5–1 %», que no se reproducía. §6.2 explica que el ajuste healthy-RMS depende de esos dos puntos. Se mantiene la banda completa. | hecho; **pendiente** comprobar la extracción en PSIM cerca de 50 kHz |
