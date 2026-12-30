@@ -1,0 +1,27 @@
+COVER_LETTER.md
+  s_60d3e97ae22965::t_1b76be923e18e8 14
+HIGHLIGHTS.md
+  s_60d3e97ae22965::t_41beec02223036 6
+REVISION_RESPONSE.md
+  s_60d3e97ae22965::t_30754a4fc13ff5 45,85,120
+main.tex
+  s_60d3e97ae22965::t_d9cf49deabd7d7 45,66,231-233,250,263-268,271,280,282,365,373
+tables/table03b_matched_negatives.tex
+  s_60d3e97ae22965::t_175ad7e97524ba 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fea183454588639dfde4fbc7835f6d2196ed6046",
+  "prompts": {},
+  "sessions": {
+    "s_60d3e97ae22965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "26f59183-cbeb-4c4d-a410-9d0d22a93fd5",
+        "model": "unknown"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    }
+  }
+}
