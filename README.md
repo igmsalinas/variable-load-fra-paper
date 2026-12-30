@@ -38,6 +38,7 @@ From the sibling code repository (`fault_converters` / `fault-converters-code`),
 
 ```bash
 MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run python scripts/generate_mlwa_submission_artifacts.py
+MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run python scripts/build_mlwa_fig02.py
 MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run python scripts/audit_mlwa_submission.py
 MLWA_PAPER_DIR=/absolute/path/to/variable-load-fra-paper uv run pytest -p no:cacheprovider tests/evaluation -q
 ```

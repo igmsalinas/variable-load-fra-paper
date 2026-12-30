@@ -10,20 +10,20 @@
 Detector & FPR cl. & FPR rec. & F1 cl. & $\AP$ cl. & F1 rec. & $\AP$ rec. & FPR cl. & F1 cl. & FPR rec. \\
 \midrule
 \multicolumn{10}{l}{\textit{(a) Unseen-load extrapolation: trained on $R \in [2.5, 6.5]\,\Omega$, tested on $[2.0, 2.5)\cup(6.5, 8.0]\,\Omega$ ($n_H=201, n_F=124$)}} \\
-\textbf{SSA-ratio Transformer (5 seeds)} & 52.6\% & 44.1\% & $0.6470$ & $0.6596$ & $0.6669$ & $0.6333$ & 66.1\% & $0.8476$ & 63.1\% \\
-Heuristic negatives (5 seeds) & 21.5\% & 19.3\% & $0.3805$ & $0.1459$ & $0.3683$ & $0.1431$ & 13.9\% & $0.3243$ & 13.5\% \\
-Mahalanobis (Ledoit--Wolf) & 44.3\% & 30.3\% & 0.6646 & 0.5508 & 0.5769 & 0.4982 & 55.6\% & 0.7556 & 49.2\% \\
-PCA (99\% var., $d=4$) & 42.3\% & 44.8\% & 0.5536 & 0.5022 & 0.5392 & 0.4997 & 49.2\% & 0.6824 & 50.0\% \\
-SSA residual (train-$R$ bounds) & 59.2\% & 22.9\% & 0.6612 & 0.6441 & 0.6973 & 0.5963 & 63.7\% & 0.9000 & 58.1\% \\
-SSA residual (wide-$R$ bounds) & 40.3\% & 14.9\% & 0.7307 & 0.9411 & 0.6949 & 0.6335 & 93.5\% & 0.8889 & 60.5\% \\
+\textbf{SSA-ratio Transformer (5 seeds)} & 53\% & 44\% & $0.65$ & $0.66$ & $0.67$ & $0.63$ & 66\% & $0.85$ & 63\% \\
+Heuristic negatives (5 seeds) & 21\% & 19\% & $0.38$ & $0.15$ & $0.37$ & $0.14$ & 14\% & $0.32$ & 14\% \\
+Mahalanobis (Ledoit--Wolf) & 44\% & 30\% & 0.66 & 0.55 & 0.58 & 0.50 & 56\% & 0.76 & 49\% \\
+PCA (99\% var., $d=4$) & 42\% & 45\% & 0.55 & 0.50 & 0.54 & 0.50 & 49\% & 0.68 & 50\% \\
+SSA residual (train-$R$ bounds) & 59\% & 23\% & 0.66 & 0.64 & 0.70 & 0.60 & 64\% & 0.90 & 58\% \\
+SSA residual (wide-$R$ bounds) & 40\% & 15\% & 0.73 & 0.94 & 0.69 & 0.63 & 94\% & 0.89 & 60\% \\
 \midrule
 \multicolumn{10}{l}{\textit{(b) Unseen-load interpolation: trained on $[2.0, 3.5)\cup(5.5, 8.0]\,\Omega$, tested on $[3.5, 5.5]\,\Omega$ ($n_H=200, n_F=126$)}} \\
-\textbf{SSA-ratio Transformer (5 seeds)} & 41.0\% & 35.2\% & $0.7276$ & $0.7544$ & $0.7457$ & $0.7513$ & 73.7\% & $0.7892$ & 75.1\% \\
-Heuristic negatives (5 seeds) & 73.7\% & 72.6\% & $0.4803$ & $0.0840$ & $0.4788$ & $0.0835$ & 6.7\% & $0.6073$ & 6.7\% \\
-Mahalanobis (Ledoit--Wolf) & 2.0\% & 1.5\% & 0.7963 & 0.7404 & 0.6421 & 0.6067 & 80.2\% & 0.6585 & 61.1\% \\
-PCA (99\% var., $d=4$) & 2.0\% & 2.0\% & 0.6528 & 0.6427 & 0.6528 & 0.6211 & 65.1\% & 0.5600 & 64.3\% \\
-SSA residual (train-$R$ bounds) & 0.0\% & 0.0\% & 0.9544 & 0.9237 & 0.7463 & 0.6677 & 91.3\% & 0.9149 & 65.1\% \\
-SSA residual (wide-$R$ bounds) & 0.0\% & 0.0\% & 0.9544 & 0.9237 & 0.7463 & 0.6677 & 91.3\% & 0.9032 & 65.1\% \\
+\textbf{SSA-ratio Transformer (5 seeds)} & 41\% & 35\% & $0.73$ & $0.75$ & $0.75$ & $0.75$ & 74\% & $0.79$ & 75\% \\
+Heuristic negatives (5 seeds) & 74\% & 73\% & $0.48$ & $0.08$ & $0.48$ & $0.08$ & 6.7\% & $0.61$ & 6.7\% \\
+Mahalanobis (Ledoit--Wolf) & 2.0\% & 1.5\% & 0.80 & 0.74 & 0.64 & 0.61 & 80\% & 0.66 & 61\% \\
+PCA (99\% var., $d=4$) & 2.0\% & 2.0\% & 0.65 & 0.64 & 0.65 & 0.62 & 65\% & 0.56 & 64\% \\
+SSA residual (train-$R$ bounds) & 0\% & 0\% & 0.95 & 0.92 & 0.75 & 0.67 & 91\% & 0.91 & 65\% \\
+SSA residual (wide-$R$ bounds) & 0\% & 0\% & 0.95 & 0.92 & 0.75 & 0.67 & 91\% & 0.90 & 65\% \\
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\textwidth}{\scriptsize In interpolation, the SSA residual with train-$R$ bounds admits the full $2$--$8\,\Omega$ range, including the excluded interval (bounds $0.5$--$2.0 \times 4\,\Omega$); only observations are excluded.}

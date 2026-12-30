@@ -8,11 +8,10 @@
 \toprule
 \shortstack[l]{Training objective\\and scorer} & $\Fmain$ & $\AP$ & ROC-AUC & \shortstack{$\mathrm{ESR}_C$\\ (\%)} & \shortstack{$\mathrm{ESR}_L$\\ (\%)} & \shortstack{$R_{\mathrm{ds},1}$\\ (\%)} & \shortstack{$\Delta\Fmain$ vs.\\SSA} \\
 \midrule
-\shortstack[l]{Reconstruction error\\ (MSE)} & $0.7540 \pm 0.0111$ & $0.6640 \pm 0.0153$ & $0.9033 \pm 0.0129$ & $13.2 \pm 2.9$ & $9.5 \pm 6.3$ & $3.2 \pm 2.7$ & $+0.1876$ ($p=0.00195$) \\
-\shortstack[l]{Reconstruction latent\\ 5-NN} & $0.7090 \pm 0.0067$ & $0.6129 \pm 0.0053$ & $0.8190 \pm 0.0114$ & $3.6 \pm 0.0$ & $4.8 \pm 0.0$ & $1.1 \pm 2.2$ & $+0.2327$ ($p=0.00195$) \\
-\shortstack[l]{Contrastive,\\ heuristic negatives} & $0.6868 \pm 0.0281$ & $0.5272 \pm 0.0529$ & $0.8344 \pm 0.0224$ & $17.1 \pm 4.4$ & $5.2 \pm 3.5$ & $6.8 \pm 3.6$ & $+0.2548$ ($p=0.00195$) \\
-\shortstack[l]{\textbf{Contrastive,}\\ \textbf{SSA-ratio negatives}} & $0.9417 \pm 0.0128$ & $0.9126 \pm 0.0308$ & $0.9740 \pm 0.0064$ & $89.6 \pm 7.2$ & $92.4 \pm 4.0$ & $36.3 \pm 10.4$ & --- \\
+\shortstack[l]{Reconstruction error\\ (MSE)} & $0.75 \pm 0.01$ & $0.66 \pm 0.02$ & $0.90 \pm 0.01$ & $13 \pm 3$ & $9.5 \pm 6.3$ & $3.2 \pm 2.7$ & $+0.19$ ($p=0.002$) \\
+\shortstack[l]{Reconstruction latent\\ 5-NN} & $0.71 \pm 0.01$ & $0.61 \pm 0.01$ & $0.82 \pm 0.01$ & $3.6 \pm 0.0$ & $4.8 \pm 0.0$ & $1.1 \pm 2.2$ & $+0.23$ ($p=0.002$) \\
+\shortstack[l]{Contrastive,\\ heuristic negatives} & $0.69 \pm 0.03$ & $0.53 \pm 0.05$ & $0.83 \pm 0.02$ & $17 \pm 4$ & $5.2 \pm 3.5$ & $6.8 \pm 3.6$ & $+0.25$ ($p=0.002$) \\
+\shortstack[l]{\textbf{Contrastive,}\\ \textbf{SSA-ratio negatives}} & $0.94 \pm 0.01$ & $0.91 \pm 0.03$ & $0.97 \pm 0.01$ & $90 \pm 7$ & $92 \pm 4$ & $36 \pm 10$ & --- \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\textwidth}{\scriptsize The SSA-ratio Transformer $\Fmain$ ($0.9417$) is the mean over the ten paired seeds of this zero-label ablation run; the separate clean replay in Table~\ref{tab:fra_noise_sweep} gives $0.9407$ and the scorer controls in Table~\ref{tab:representation_vs_scorer} give $0.9415$.}
 \end{table}

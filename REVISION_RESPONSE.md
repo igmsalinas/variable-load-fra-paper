@@ -1,6 +1,8 @@
-# Matriz de respuesta — revisiones 1 y 2 (MLWA)
+# Matriz de respuesta — revisiones 1 a 3 (MLWA)
 
-Manuscrito: *Physics-Informed Negative Sampling for Anomaly Detection in Buck-Converter Frequency Responses under Variable Load*. Las secciones citadas corresponden a la versión revisada de `main.tex`.
+Manuscrito: *Physics-Informed Negative Sampling for Anomaly Detection in Buck-Converter Frequency Responses under Variable Load*. Las filas de las secciones 1 a 4 describen las dos primeras revisiones y conservan su numeración y sus decimales. La sección 5 recoge la tercera.
+
+Equivalencia de secciones tras la tercera revisión: §2.1–2.2 → §2 · §3.1–3.2 → §3.1 · §3.3 → §3.2 · §4.1–4.2 → §4.1 · §4.3 → §4.2 · §4.4 → §4.3 · §6.1 y la auditoría de pares de §6.6 → §6.1 · §6.2–6.3 → §6.2 · §6.4–6.5 → §6.3 · banda de guarda, LOFO y sensibilidad por carga (§6.5–6.6) → §6.4 · §6.7 → una frase en §6.1 y el apéndice · §7.1–7.3 → §7.1 · §7.4 → §7.2.
 
 Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **parcial** (resuelto en parte; se especifica lo que falta) · **pendiente** (requiere un experimento, cálculo o cambio adicional).
 
@@ -15,14 +17,14 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | I1 | Reescribir los mecanismos de degradación. | §1 los presenta en lenguaje llano: condensador, bobina y MOSFET, con referencias. | hecho |
 | I2 | Definir ESR antes de usarla. | Definida como «equivalent series resistance (ESR)» en el primer párrafo. | hecho |
 | I3 | Introducción muy técnica, con símbolos. | La introducción contiene solo prosa, sin expresiones matemáticas ni figuras. | hecho |
-| I4 | Estado del arte y resultados anticipados. | Se eliminaron «three standard approaches break down» y el 13 %. El estado del arte se organiza por qué se mide, qué se conoce y qué se infiere. | parcial: una revisión bibliográfica más amplia queda a criterio de los autores |
+| I4 | Estado del arte y resultados anticipados. | Resultados anticipados retirados. En la tercera revisión, §2 explica con Beohar et al. por qué un solo barrido no separa carga y desgaste, y sitúa la elección de negativos frente a Nivarthi et al. (2026). | hecho |
 | I5 | Estilo de contribuciones. | Tres contribuciones numeradas en prosa, sin negritas. | hecho |
 | I6 | Figura inicial fuera de lugar. | La introducción no tiene figuras. El circuito está en §3.1 y el esquema de método abre §4. | hecho |
-| I7 | Unificar tipografía de figuras. | Todas las figuras conceptuales y de resultados (Fig. 1, 3–9, A.1 y resumen gráfico) usan Computer Modern. | parcial: la Fig. 2 es un binario heredado en sans-serif; su función actual del repositorio de código dibuja otros casos de fallo en el panel (a), por lo que no se ha sustituido |
+| I7 | Unificar tipografía de figuras. | La Fig. 2 se ha vuelto a dibujar con Computer Modern desde los datos archivados, sin cambiar los casos mostrados; las leyendas están debajo de los paneles y no tapan curvas. | hecho |
 | I8 | Signos y distancias poco claros en el esquema. | La figura de método identifica ancla, positivo, negativo, banco, puntuación y umbral. §4.3 define z(X) y a(X). | hecho |
 | R1 | ¿Related Work dentro de la introducción? | Se mantiene separado y cierra con la pregunta abierta. | hecho (decisión razonada) |
 | R2 | «plant FRA with digital PRBS excitation» poco claro. | Reescrito y acompañado de la precisión de que los datos son barridos AC de pequeña señal en PSIM. | hecho |
-| R3 | Más detalle de trabajos previos. | Añadida Beohar et al. (2018) según su título y distinguido CARLA completo del generador heurístico propio. | parcial |
+| R3 | Más detalle de trabajos previos. | §2 indica qué identifican Beohar et al. y con qué error, y qué concluyen Nivarthi et al. sobre la elección de negativos. La observación de que el factor de calidad mezcla carga, pérdidas y filtro es nuestra, a partir de la ecuación (3). | hecho |
 | B1 | La tabla 1 está bien. | Se mantiene, con el pie corregido sobre la banda de guarda. | hecho |
 | B2 | Explicar el hipercubo latino y los bloques de fallos. | §3.1 explica estratos y permutaciones; §5.1 da 60 configuraciones por modo, probabilidad 0,12 y los recuentos resultantes. | hecho |
 | B3 | §3.3 demasiado breve. | Incluye observabilidad de interruptores, corrección C8 e invariancia de escala con el ejemplo λ = 1,4 en prosa. | hecho |
@@ -30,7 +32,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | M2 | Justificar las opciones. | Se justifican coordenadas cartesianas, carga nominal, autoatención, 5-NN como elección empírica y percentil 97,5 como objetivo nominal. | hecho |
 | E1 | Los cuatro conjuntos, mejor en tabla y un párrafo. | Tabla `tab:datasets` y un único párrafo en §5.1. | hecho |
 | S1 | Evitar preguntas al inicio de resultados. | Todos los títulos de §6 son declarativos. | hecho |
-| S2 | Demasiados datos y pocas conclusiones. | §6 se organiza en siete mensajes con interpretación; ruido completo, LOFO y auditoría de pares están en el apéndice, y la atribución se resume en §6.7. | hecho |
+| S2 | Demasiados datos y pocas conclusiones. | §6 se ha reescrito en cuatro apartados, uno por pregunta. Cada uno dice qué significa el resultado, por qué ocurre (separando lo demostrado de la hipótesis) y qué implica para el usuario. Las cifras de detalle están solo en las tablas. | hecho |
 | D1 | Ubicación de la discusión. | Se mantiene una discusión breve y separada, opción admitida por la guía de estilo. | hecho |
 | D2 | Comparación con otros métodos en la conclusión. | La conclusión compara solo protocolos medidos; la diferencia de alcance frente a Miao et al. se explica en §7.1. | hecho |
 
@@ -39,7 +41,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | # | Punto | Acción realizada | Estado |
 |---|---|---|---|
 | D1.1 | Las diez semillas comparten partición; p mide consistencia entre entrenamientos. | Declarado en §5.2. | hecho |
-| D1.2 | Once operaciones sobre canales estandarizados y escalas 50,25 / 3,57 / 1,45. | Descritas en §5.2; la salvedad se recoge en §6.1 y §7.4. | hecho (texto) |
+| D1.2 | Once operaciones sobre canales estandarizados y escalas. | §5.2 compara los generadores completos: medianas 5,4 y 3,6, percentiles 95 de 279 y 16. | hecho (texto) |
 | D1.3 | Control con negativos equiparados en escala, suavidad y energía por bandas. | Declarado como control necesario en §7.4. | **pendiente de experimento nuevo**: perturbaciones suaves antes de estandarizar, norma y energía equiparadas, y diez semillas emparejadas en limpio y 0,15 dB |
 | D1.4 | Corregir operaciones expresadas incorrectamente como grados o dB. | El texto ya distingue el desplazamiento estandarizado de un giro físico de fase. | **pendiente** en la implementación del generador |
 | D2.1 | F1 depende de la mezcla; referencia trivial 0,8077. | §6.1 la indica y prioriza recall por modo y AP. | hecho |
@@ -111,10 +113,26 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | R3.6 | Reproducibilidad: código publicado como `mlwa-v1.2` (commit `9e3871e`), con los scripts y resultados nuevos de esta revisión. El artículo enlaza solo a los repositorios de código y datos, sin versión ni referencias a código. | hecho |
 | R3.7 | Declaraciones de financiación y de uso de IA generativa exigidas por la revista. | **pendiente**: decisión de los autores |
 
-## 5. Decisiones de estilo
+## 5. Tercera ronda
+
+| # | Punto | Acción | Estado |
+|---|---|---|---|
+| T1 | Qué aporta la forma del fallo sintético. | §5.2, §6.1, §7.2 y el resumen dicen que la mejora no separa forma y magnitud. | texto hecho; **pendiente** el ensayo con perturbaciones igualadas (D1.3) |
+| T2 | Proporción de alarmas correctas por carga. | VPP al 5 % por tramo en `tab:operating_points`(b) e interpretación en §6.3. La repetición de las diez redes archivadas muestra que el exceso por debajo de 4 Ω no aparece en la prueba principal (2,2 % frente a 3,0 %), y el texto lo dice. | hecho |
+| T3 | Calibración con sanos reservados y ruido repetido. | Declarado en §6.3 y §7.2. | **pendiente** de ejecutar (D2.4, D5.2) |
+| T4 | Error del modelo entre 20 y 50 kHz. | §3.1 da 11 % en la banda y 33 % y 151 % en las dos últimas frecuencias; sustituye al «0,5–1 %», que no se reproducía. §6.2 explica que el ajuste healthy-RMS depende de esos dos puntos. Se mantiene la banda completa. | hecho; **pendiente** comprobar la extracción en PSIM cerca de 50 kHz |
+| T5 | Falsas alarmas del Transformer en la tabla del benchmark. | 2,5 por 100 (0–6), que corresponde al mismo cálculo que el F1. La nota de la tabla explica el 2,7 del estudio de ruido. | hecho |
+| T6 | Uso de etiquetas. | La tabla del benchmark, la carta, §4.2, §5.1 y §7.2 dicen que la familia de codificador se eligió con etiquetas de prueba. §6.3 da protagonismo a la cohorte independiente. | hecho |
+| T7 | Amortiguamiento y error de 4,0 %. | §3.1: de 0,39 a 0,13 (factor 2,9). El 4,0 % es el modelo con ganancia estática ideal; sin pérdidas, 23 %. Pie y rótulos de la Fig. 2 corregidos. | hecho |
+| T8 | Dependencia de $R_{ds,1}$ con la carga. | §3.2 la limita a baja frecuencia: 2,5 → 0,76 % entre 100 y 400 Hz, 3,0 → 4,3 % en el barrido completo. | hecho |
+| T9 | Alcance de las conclusiones. | Limitadas a simulación en conducción continua, ruido gaussiano de 0,15 dB y 0,75°, umbral congelado y ajuste uniforme. §6.2 dice que PCA de rango 4 y healthy-RMS dan menos falsas alarmas que la red. | hecho |
+| T10 | Redondeo. | Dos decimales en puntuaciones y dos cifras significativas en porcentajes y errores, en texto, tablas, figuras, resumen y carta. Se aplica en el generador y la auditoría lo comprueba. | hecho |
+| T11 | Tres evaluaciones casi iguales del mismo modelo. | Un solo valor (0,94) en el texto; la procedencia está en la nota de la tabla del benchmark. | hecho |
+
+## 6. Decisiones de estilo
 
 - **Citas autor–año.** `elsarticle` con `authoryear` y `elsarticle-harv.bst`; `\citet` para citas narrativas y `\citep` para parentéticas.
-- **Resumen.** Un párrafo de aproximadamente 209 palabras, sin referencias ni Ledoit–Wolf.
+- **Resumen.** Un párrafo de aproximadamente 225 palabras, sin referencias ni Ledoit–Wolf.
 - **Keywords y highlights.** Se mantienen 6 keywords y 5 viñetas de hasta 85 caracteres.
 - **Introducción.** Solo texto, sin símbolos ni figuras; contribuciones numeradas en prosa.
 - **Cuerpo.** Cero `\textbf`, títulos declarativos y grafía US.
