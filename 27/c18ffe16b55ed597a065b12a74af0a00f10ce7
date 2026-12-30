@@ -1,0 +1,37 @@
+COVER_LETTER.md
+  s_60d3e97ae22965::t_892c525fae3770 16,18
+HIGHLIGHTS.md
+  s_60d3e97ae22965::t_4e58f90c07aabe 8
+README.md
+  s_60d3e97ae22965::t_c0e6e80f365d85 7,25
+REVIEW.md
+  s_60d3e97ae22965::t_efd77483c8dd45 15-16,20
+REVISION_RESPONSE.md
+  s_60d3e97ae22965::t_c06f4d547aa9fd 50-51,66,122
+main.tex
+  s_60d3e97ae22965::t_1ba18bbcee6aa2 45,242,290,299,301,311,315,317-321,361,369,379,381
+tables/table06_fra_noise_frozen_vs_recalibrated.tex
+  s_60d3e97ae22965::t_6a2e53bfd90dde 3,11-17
+tables/table07a_independent_cohort.tex
+  s_60d3e97ae22965::t_d62b6ba007afe3 3,11,13-14
+tables/table08_operating_points.tex
+  s_60d3e97ae22965::t_cfb0a7db6fd84d 3,14-18
+tables/table09_reserved_calibration.tex
+  s_60d3e97ae22965::t_c6ee079f9d0d49 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "27c18ffe16b55ed597a065b12a74af0a00f10ce7",
+  "prompts": {},
+  "sessions": {
+    "s_60d3e97ae22965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "26f59183-cbeb-4c4d-a410-9d0d22a93fd5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    }
+  }
+}
