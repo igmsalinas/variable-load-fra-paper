@@ -1,0 +1,29 @@
+REVIEW.md
+  s_d2455514c0e368::t_64b5d53be2f502 5,14,18-19
+REVISION_RESPONSE.md
+  s_218d1f600c2d57::t_4787b9c8edff1f 103,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "aaf75a8c1a09a9f7b2092157e04c735777dfaeb4",
+  "prompts": {},
+  "sessions": {
+    "s_218d1f600c2d57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51b112b9-2e8c-47f1-9abe-c9eb6b86345f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    },
+    "s_d2455514c0e368": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cc1d-1f54-70a2-8bde-c60237673c73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    }
+  }
+}
