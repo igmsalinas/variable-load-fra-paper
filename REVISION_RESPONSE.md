@@ -46,27 +46,27 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | D1.4 | Corregir operaciones expresadas incorrectamente como grados o dB. | El texto ya distingue el desplazamiento estandarizado de un giro físico de fase. | **pendiente** en la implementación del generador |
 | D2.1 | F1 depende de la mezcla; referencia trivial 0,8077. | La referencia trivial (0,81) está en el pie de la Tabla A.3; la Tabla 5 (§6.2) da recall por modo y AP. | hecho |
 | D2.2 | Sensibilidad, falsas alarmas y VPP al umbral fijado. | Tabla `tab:operating_points`, §5.2 y §6.3. | hecho |
-| D2.3 | Falsas alarmas por carga (19,7 % frente a 2,7 %). | §6.3, como análisis exploratorio. | hecho |
+| D2.3 | Falsas alarmas por carga (19,7 % frente a 2,7 %). | Tabla 6(b) de §6.3 da 20 % a 2–4 Ω frente a 2,7 % a 4–8 Ω, como análisis exploratorio. | hecho |
 | D2.4 | Separar sanos de parada temprana y calibración o cuantificar la sensibilidad. | Ejecutado con 50 redes (cinco repartos por diez semillas; 200/100/100 sanos). Reservar la calibración no reduce las falsas alarmas; pesan más el número de barridos y el cambio de unidades (§6.3 y tabla nueva). El texto deja de presentar la reserva como requisito. | hecho |
 | D2.5 | Incertidumbre agrupando semillas; Wilson no explica el 8,3 %. | §6.3 da la variación del umbral entre repartos y semillas, el intervalo de falsas alarmas entre redes y un intervalo por remuestreo de barridos para la diferencia por carga. | parcial: sin intervalo por remuestreo para el 8,3 % |
 | D2.6 | Intervalos por modo anunciados. | Se retiró la promesa no respaldada de §5.2. | **pendiente** si se desea publicar esos intervalos |
-| D3.1 | Ranking y umbral juntos en el holdout. | §6.3 presenta AP y FPR en limpio y recalibrado (41,0 %, 52,6 %, 35,2 %, 44,1 %). | hecho |
-| D3.2 | Ledoit–Wolf frente a 5-NN sobre las mismas proyecciones en holdout. | §7.1 lo plantea; 0,9504 se limita al test principal. | **pendiente de experimento nuevo** con los cinco modelos de cada escenario |
+| D3.1 | Ranking y umbral juntos en el holdout. | Tabla 8 (§6.3) da FPR y AP0,05 en limpio y recalibrado a 0,15 dB sobre la cohorte independiente: Transformer, FPR 8,3 % y AP 0,67 en limpio, 0,65 recalibrado. | hecho |
+| D3.2 | Ledoit–Wolf frente a 5-NN sobre las mismas proyecciones en holdout. | §7.1 lo plantea como límite. El artículo no reporta esa comparación; la cifra de 0,9504 solo está en los resultados archivados. | **pendiente de experimento nuevo** con los cinco modelos de cada escenario |
 | D3.3 | El ajuste SSA admite el hueco y el generador conserva 4 Ω. | Explicitado en §5.2 y §6.3 (C12). | hecho |
 | D4.1 | Distinguir carga conocida de carga y unidad conocidas. | §6.1 compara cociente nominal, solo carga y oráculo de carga y unidad, incluidos los subconjuntos no nominales. | hecho |
-| D4.2 | Corregir «< 0,08 % para cada par». | §6.1 y Tabla A.5: medianas ≤ 0,074 %, 6/135 por encima de 0,08 % y máximo 0,160 %. | hecho |
-| D4.3 | Alineación como hipótesis; control de 70 µF. | §6.1 declara la invariancia del coseno y presenta el control como contraejemplo a una regla simple. | hecho |
-| D4.4 | Reescalar el cambio sintético manteniendo la dirección. | Propuesto en §7.2. | **pendiente de experimento nuevo** |
-| D4.5 | El 5 % de R_ds1 a 8 Ω es específico del detector. | §6.1 y Tabla A.5 añaden SSA uniforme 66,7 % y Ledoit–Wolf 16,7 %, con umbrales propios. | hecho |
+| D4.2 | Corregir «< 0,08 % para cada par». | §6.1 ya no afirma esa cota; da la mediana global de 0,038 % (carga y unidad conocidas) y la Tabla A.5 da medianas por modo y carga. El recuento 6/135 y el máximo 0,160 % solo están en los resultados archivados. | hecho |
+| D4.3 | Alineación como hipótesis; control de 70 µF. | §6.1 presenta la alineación del coseno como hipótesis no comprobada y el control de 70 µF (coseno 0,97 en ambos casos; detección a 2 Ω y no a 8 Ω) como contraejemplo. La invariancia del coseno no figura en el artículo. | hecho |
+| D4.4 | Reescalar el cambio sintético manteniendo la dirección. | No figura en el artículo: §7.2 no propone el reescalado. | **pendiente de experimento nuevo** |
+| D4.5 | El 5 % de R_ds1 a 8 Ω es específico del detector. | Tabla A.5 da recall en banda a 8 Ω para Rds,1 con umbral propio de cada detector: Transformer 5,0 %, Ledoit–Wolf 17 % y SSA uniforme 67 %. | hecho |
 | D4.6 | Comparación a igual tasa de falsas alarmas para esos casos. | No se presenta como realizada. | **pendiente** de cálculo |
-| D4.7 | Gradientes corregidos y mismos casos en atribución. | §6.1 y el Apéndice A usan 2,92 / 2,24 / 0,85 y limitan la interpretación a evidencia cualitativa. La Fig. A.1(b) dibuja los tres regímenes sobre todos los barridos de test; las curvas por modo de fallo se rotulan aparte y el pie indica que el modelo solo de reconstrucción se puntúa en su espacio latente. | parcial: la comparación sobre los mismos casos y en el mismo espacio de puntuación no está realizada |
+| D4.7 | Gradientes corregidos y mismos casos en atribución. | El Apéndice A da gradientes de 2,9 / 2,2 / 0,85 (banda de 0,7–2 kHz frente a la media) y §6.1 limita la interpretación a evidencia cualitativa. La Fig. A.1(b) muestra la curva principal sobre todos los barridos de test y dos curvas finas de ESRC y Rds,1; el pie indica que el modelo solo de reconstrucción se puntúa en su espacio latente. | parcial: la comparación sobre los mismos casos y en el mismo espacio de puntuación no está realizada |
 | D4.8 | Sensibilidad al ruido en dB y grados. | El apéndice advierte que los gradientes usan coordenadas cartesianas estandarizadas. | **pendiente** de cálculo |
 | D4.9 | Invariancia analítica de escala. | §3.2 contiene la transformación, el ejemplo λ = 1,4 y sus límites, sin tabla adicional. | hecho |
-| D5.1 | Nombrar método, rango y nivel; AP congelado/recalibrado. | Resumen, §6.3, §7.1 y carta distinguen los protocolos y valores 0,9009 / 0,8843. | hecho |
+| D5.1 | Nombrar método, rango y nivel; AP congelado/recalibrado. | §6.2 da un AP0,05 recalibrado de 0,89 y la Tabla A.3 da 0,90 congelado, ambos a 0,15 dB. Los cuatro decimales (0,897148 y 0,885889) están solo en los resultados archivados. | hecho |
 | D5.2 | Varias realizaciones de ruido emparejadas. | 30 realizaciones por nivel, las mismas para todos los detectores; sus medias sustituyen a los valores de una sola realización en texto, tablas y figuras. Las comparaciones entre codificadores (tabla A.1) y con cargas excluidas (tabla del holdout) siguen con una realización. | hecho en el estudio principal de ruido |
 | D5.3 | Perturbación correlacionada o alcance limitado a ruido gaussiano sintético. | El alcance se declara desde el resumen; no se hacen afirmaciones de realismo instrumental. | parcial: **pendiente de experimento nuevo** con ganancia común o retardo |
 | D5.4 | Conocimiento previo y selección histórica de arquitectura. | §5.1 distingue selección previa, ajuste con sanos y calibración. | hecho |
-| D5.5 | No reclamar detección incipiente. | §6.4 indica el 30 % (29,7 % sin redondear) en banda de guarda. | hecho |
+| D5.5 | No reclamar detección incipiente. | §6.4 indica el 30 % en banda de guarda (el valor sin redondear, 29,7 %, solo está en los resultados archivados). | hecho |
 | D5.6 | Dividir la tabla 7 y reducir benchmark. | Se usan `tab:independent_cohort` y `tab:load_holdout`; el benchmark no incluye tiempos ni PCA d=10. | hecho |
 | D5.7 | Mantener ESR, falsos positivos y resultados adversos. | Se conservan en §6.1–§6.4 y en las tablas. | hecho |
 
@@ -74,42 +74,42 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 
 | # | Aplicación en la versión revisada | Estado |
 |---|---|---|
-| C1 | Resumen y §6.3 nombran método, rango y nivel: 100/100, 96/100, 11/100, 94/100 y 5/100 según corresponda; carta y highlights no generalizan. | hecho |
-| C2 | §6.3 etiqueta AP 0,9009 como congelada y 0,8843 como recalibrada. | hecho |
-| C3 | §6.1 incluye mediana global 0,038 %, medianas ≤ 0,074 %, 6/135 y máximo 0,160 %. | hecho |
+| C1 | Resumen y §6.3 nombran método, rango y nivel: 100/100 con ajuste uniforme a 0,15 dB (Tabla A.3), 6,4 % de la red a 0,15 dB (resumen), 8,3 % de sanos independientes (Tabla 8) y 41 % con la carga central ausente (Tabla 9). Los valores 96/100, 11/100, 94/100 y 5/100 no figuran en el artículo; carta y highlights no generalizan. | parcial: esos cuatro valores no están en el PDF |
+| C2 | §6.2 y la Tabla A.3 etiquetan el AP0,05 a 0,15 dB como congelado (0,90, Tabla A.3) y recalibrado (0,89, §6.2). Los cuatro decimales (0,897148 y 0,885889) están solo en los resultados archivados. | hecho |
+| C3 | §6.1 incluye la mediana global 0,038 % y la Tabla A.5 las medianas por modo y carga. El recuento 6/135 y el máximo 0,160 % solo están en los resultados archivados. | parcial: no impresos |
 | C4 | §3.2 demuestra la ambigüedad λ = 1,4 en prosa; §6.2 elimina cualquier garantía universal de residuo. | hecho |
-| C5 | §6.1 y Apéndice A distinguen enriquecimiento de atención 2,73 / 2,68 y gradientes 2,92 / 2,24 / 0,85. | hecho |
+| C5 | §6.1 y Apéndice A distinguen la atención (descrita de forma cualitativa: resonancia cerca de 1 kHz) de los gradientes 2,9 / 2,2 / 0,85. Los enriquecimientos de atención 2,73 / 2,68 no figuran en el artículo (solo en los resultados archivados). | parcial: cifras de atención no impresas |
 | C6 | Wilson 4,1–15,0 % para 8/100 y explica qué no cubre (se citaba §6.4). | pendiente: el PDF no contiene el intervalo de Wilson |
-| C7 | La tabla 2 (`tab:datasets`) indica que la banda de guarda es solo de evaluación, con puntos medios en pares e intervalos en la cohorte independiente. | parcial: el PDF no dice que la banda de guarda sea solo de evaluación |
+| C7 | §3.1 y el pie de la tabla 1 indican que la banda de guarda es solo de evaluación, con puntos medios en la auditoría de pares e intervalos en la cohorte independiente. | hecho |
 | C8 | §3.2 atribuye la escala aproximada 1/R a la pérdida relativa y a la corriente, no al divisor. | hecho |
 | C9 | §5.2 describe once operaciones, canales estandarizados y escalas; y el control equiparado. | hecho |
-| C10 | §3.1 distingue 9,1 dB nominal de la dispersión central 8,5 dB y la varianza explicada del 97 %. | hecho |
-| C11 | §4.3 y §5.1 declaran el doble uso de los 100 sanos de validación y excluyen etiquetas de test. | hecho |
+| C10 | §3.1 da 9,1 dB nominales y la varianza explicada del 97 %. La dispersión central de 8,5 dB no figura en el artículo. | parcial: 8,5 dB no impreso |
+| C11 | §4.2 declara el doble uso de los 100 sanos de validación (parada y umbral). §5.1 indica que pesos, bancos y umbrales no usan etiquetas de fallo ni medidas de carga, y declara que la familia de codificador se eligió con el test etiquetado. | hecho |
 | C12 | §5.2 y §6.3 precisan que se excluyen observaciones, no el conocimiento físico del hueco ni el modelo a 4 Ω. | hecho |
 
 ## 4. Correcciones de la segunda ronda
 
 | # | Acción | Estado |
 |---|---|---|
-| R2.1 | §6.3 limita las falsas alarmas a 8–10 Ω a Transformer 33 %, Ledoit–Wolf 60 % y SSA uniforme 67 %, y añade la excepción healthy-RMS 0/15. | hecho |
-| R2.2 | §6.3 distingue SSA uniforme congelado (marca todo) de recalibrado (ninguna detección ESR en banda de guarda). | hecho |
-| R2.3 | §6.3 separa el «todos > 40 %» de extrapolación limpia de las tasas recalibradas 30,35 / 44,78 / 22,89 / 14,93 %. | hecho |
+| R2.1 | §6.3 limita las falsas alarmas a 8–10 Ω a Transformer 33 % y SSA uniforme 67 % (15 sanos). La excepción de 0 de 33 que sí figura es la del SSA uniforme a 2–4 Ω (Tabla 6(b)). Las cifras de Ledoit–Wolf (60 %) y healthy-RMS (0/15) no están en el artículo. | parcial: esas dos cifras no impresas |
+| R2.2 | §6.3 y la Tabla 8 distinguen SSA uniforme congelado (100/100 sanos marcados a 0,15 dB, Tabla A.3) de recalibrado (recuperación en banda de guarda de 5,5 % a 0,15 dB, Tabla 8). El desglose por ESR no figura en el artículo. | parcial: desglose ESR no impreso |
+| R2.3 | §6.3 y la Tabla 9 separan el «al menos 40 %» de sanos limpios en extrapolación (salvo los negativos heurísticos, 21 %) de las tasas recalibradas: Ledoit–Wolf 30 %, PCA 45 %, SSA con límites de entrenamiento 23 % y SSA con límites amplios 15 %. Las cifras con dos decimales solo están en los resultados archivados. | hecho |
 | R2.4 | §5.1 limita el ajuste con sanos a detectores one-class y excluye explícitamente al comparador supervisado. | hecho |
 | R2.5 | §6.3 diferencia evaluación limpia congelada de evaluación con ruido recalibrada. | hecho |
 | R2.6 | §6.1 atribuye la discrepancia principalmente a carga desconocida y tolerancias, e identifica las medianas por modo y carga. | hecho |
-| R2.7 | Se ordenaron las llamadas a figuras; Fig. 2(a) y 2(c) se citan en §3.1 (el panel 2(b) no tiene llamada en el texto), la ablación se cita en §6.1, cada float se coloca tras su primera cita (`flafter`) y los floats del apéndice se vacían antes de las referencias. | parcial: el panel 2(b) no tiene llamada en el texto |
+| R2.7 | Se ordenaron las llamadas a figuras; Fig. 2(a), 2(b) y 2(c) se citan en §3.1, la ablación se cita en §6.1, cada float se coloca tras su primera cita (`flafter`) y los floats del apéndice se vacían antes de las referencias. | hecho |
 | R2.8 | Se redujeron §1–§8, se comprimió §5.1, se convirtió la ambigüedad de escala en prosa y se agruparon limitaciones en §7.2. | hecho |
 | R2.9 | Se revisaron siglas y grafía US; PRBS, SSA, TPR, FPR, MSE, RMS, RBF, ROC-AUC, ADC, PCB, SiC, PPV y AP se definen en su primer uso; MSE, 5-NN y SD también en los primeros pies que los usan. | hecho |
-| R2.10 | Resumen no estructurado de 250 palabras, sin perder C1/C2. | hecho |
+| R2.10 | Resumen no estructurado de 250 palabras, sin perder los matices de C1. | hecho |
 | R2.11 | Eliminada la latencia de 14 ms por carecer de respaldo en los resultados archivados. | hecho |
 | R2.12 | §7.1 indica los requisitos de despliegue y divide las frases extensas. | hecho |
-| R2.13 | §6.1 y los pies de tabla identifican 0,9417 / 0,9407 / 0,9415 con la ablación emparejada canónica, la repetición limpia del estudio de ruido y el control de puntuadores, todos sobre las mismas diez semillas. | hecho |
+| R2.13 | Tabla 3, Tabla A.2 y Tabla A.3 dan 0,94 para la ablación emparejada, la repetición sin ruido del estudio de ruido y el control de puntuadores, todos sobre las mismas diez semillas. Las cifras de cuatro decimales (0,9417 / 0,9407 / 0,9415) solo están en los resultados archivados. | hecho |
 | R2.14 | Bibliografía: ordenación explícita de van den Oord y artículo 113910 de Toussi en `pages`; README con inventarios actualizados. | hecho |
 | R3.1 | El régimen recalibrado mantiene todos los ajustes limpios (pesos, bases PCA, estadísticos de Ledoit–Wolf) y solo recalcula umbrales y banco; el reajuste de PCA con ruido se presenta como control aparte. | hecho |
-| R3.2 | Interpolación: el 0–2 % de falsas alarmas se limita a Ledoit–Wolf, PCA y ambos ajustes SSA; extrapolación recalibrada: entre Ledoit–Wolf, PCA y los dos ajustes SSA, solo PCA sigue por encima del 40 % (44,78 %); el Transformer SSA queda en 44,1 %. | hecho |
+| R3.2 | Interpolación: el 0–2 % de falsas alarmas se limita a Ledoit–Wolf, PCA y ambos ajustes SSA; extrapolación recalibrada: entre Ledoit–Wolf, PCA y los dos ajustes SSA, solo PCA sigue por encima del 40 % (45 %); el Transformer queda en 44 %. | hecho |
 | R3.3 | Ejemplo de ambigüedad de escala con $C = 117/1{,}4 \approx 83{,}6$ µF y tolerancia 10⁻¹³ con valores sin redondear; coseno del control a 4 Ω 0,9999996. | hecho |
 | R3.4 | Fig. A.1(b): curva principal sobre todo el test (0,85×, coherente con el texto), curvas por modo rotuladas aparte y espacio de puntuación del modelo de reconstrucción indicado en el pie. | hecho |
-| R3.5 | Tablas del cuerpo sin `\resizebox`, Tabla 5 en dos bloques; cabecera de la Tabla A.3 corregida; figuras de resultados redimensionadas al ancho de inclusión para que leyendas y anotaciones sean legibles; resumen gráfico retocado. | hecho |
+| R3.5 | Tablas del cuerpo sin `\resizebox`, Tabla 6 en dos bloques; cabecera de la Tabla A.3 corregida; figuras de resultados redimensionadas al ancho de inclusión para que leyendas y anotaciones sean legibles; resumen gráfico retocado. | hecho |
 | R3.6 | Reproducibilidad: código publicado como `mlwa-v1.2` (commit `9e3871e`), con los scripts y resultados nuevos de esta revisión. El artículo enlaza solo a los repositorios de código y datos, sin versión ni referencias a código. | hecho |
 | R3.7 | Declaraciones de financiación y de uso de IA generativa exigidas por la revista. | **pendiente**: decisión de los autores |
 
