@@ -1,0 +1,21 @@
+tables/table07a_independent_cohort.tex
+  s_72bee8b02b4c96::t_24b3aa766af356 9
+tables/table08_operating_points.tex
+  s_72bee8b02b4c96::t_a698dcf739c211 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7a07d370936ea287918d9db9c0e99ed558ed6227",
+  "prompts": {},
+  "sessions": {
+    "s_72bee8b02b4c96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7ad6ddd-7b00-44d5-b11e-c66f270e4213",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Ignacio Martin Salinas <ignaciomartinsalinas@gmail.com>"
+    }
+  }
+}
