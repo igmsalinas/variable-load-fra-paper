@@ -100,7 +100,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 | R2.7 | Se ordenaron las llamadas a figuras; Fig. 2(b) se cita en §3.2, la ablación se cita en §6.1, cada float se coloca tras su primera cita (`flafter`) y los floats del apéndice se vacían antes de las referencias. | hecho |
 | R2.8 | Se redujeron §1–§8, se comprimió §5.1, se convirtió la ambigüedad de escala en prosa y se agruparon limitaciones en §7.4. | hecho |
 | R2.9 | Se revisaron siglas y grafía US; PRBS, SSA, TPR, FPR, MSE, RMS, RBF, ROC-AUC, ADC, PCB, SiC, PPV y AP se definen en su primer uso; MSE, 5-NN y SD también en los primeros pies que los usan. | hecho |
-| R2.10 | Resumen no estructurado de aproximadamente 209 palabras, sin perder C1/C2. | hecho |
+| R2.10 | Resumen no estructurado de 246 palabras, sin perder C1/C2. | hecho |
 | R2.11 | Eliminada la latencia de 14 ms por carecer de respaldo en los resultados archivados. | hecho |
 | R2.12 | §1 indica los requisitos de despliegue y divide las frases extensas. | hecho |
 | R2.13 | §6.1 y los pies de tabla identifican 0,9417 / 0,9407 / 0,9415 con la ablación emparejada canónica, la repetición limpia del estudio de ruido y el control de puntuadores, todos sobre las mismas diez semillas. | hecho |
@@ -132,7 +132,7 @@ Estados: **hecho** (resuelto en el manuscrito o sus archivos de envío) · **par
 ## 6. Decisiones de estilo
 
 - **Citas autor–año.** `elsarticle` con `authoryear` y `elsarticle-harv.bst`; `\citet` para citas narrativas y `\citep` para parentéticas.
-- **Resumen.** Un párrafo de aproximadamente 225 palabras, sin referencias ni Ledoit–Wolf.
+- **Resumen.** Un párrafo de 246 palabras, sin referencias ni Ledoit–Wolf.
 - **Keywords y highlights.** Se mantienen 6 keywords y 5 viñetas de hasta 85 caracteres.
 - **Introducción.** Solo texto, sin símbolos ni figuras; contribuciones numeradas en prosa.
 - **Cuerpo.** Cero `\textbf`, títulos declarativos y grafía US.
