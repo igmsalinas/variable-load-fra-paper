@@ -1,6 +1,6 @@
 \begin{table}[!t]
 \centering
-\caption{FRA measurement-noise sweep on the variable-load benchmark. \emph{Frozen}: clean reference bank and threshold applied unchanged to noisy test sweeps. \emph{Recalibrated}: threshold (and Transformer reference bank) recomputed on noisy healthy sweeps. Parentheses give false positives out of $100$ healthy sweeps; $100/100$ corresponds to the trivial all-positive $\mathrm{F1}=0.8077$. TF denotes the SSA-ratio Transformer, SSA the state-space-averaged model, SSA-unif.\ the uniform-$L_2$ SSA residual, SSA-RMS the healthy-RMS-weighted SSA residual, PCA principal component analysis, PCA-8 the retrospective rank-8 PCA, LW Ledoit--Wolf Mahalanobis, Fr.\ FP frozen-threshold false positives per $100$ healthy sweeps, Recal./Froz.\ recalibrated/frozen, and $\AP$ the average precision at $5\%$ prevalence. The Transformer $\AP$ column is frozen; $\AP$ is threshold-free and is therefore identical for the frozen and recalibrated protocols of the residual detectors.}
+\caption{FRA measurement-noise sweep on the variable-load benchmark (means over 30 noise realizations, the same for every detector). \emph{Frozen}: clean reference bank and threshold applied unchanged to noisy test sweeps. \emph{Recalibrated}: threshold (and Transformer reference bank) recomputed on noisy healthy sweeps. Parentheses give false positives out of $100$ healthy sweeps; $100/100$ corresponds to the trivial all-positive $\mathrm{F1}=0.81$. TF denotes the SSA-ratio Transformer, SSA the state-space-averaged model, SSA-unif.\ the uniform-$L_2$ SSA residual, SSA-RMS the healthy-RMS-weighted SSA residual, PCA principal component analysis, PCA-8 the retrospective rank-8 PCA, LW Ledoit--Wolf Mahalanobis, Fr.\ FP frozen-threshold false positives per $100$ healthy sweeps, Recal./Froz.\ recalibrated/frozen, and $\AP$ the average precision at $5\%$ prevalence. The Transformer $\AP$ column is frozen; $\AP$ is threshold-free and is therefore identical for the frozen and recalibrated protocols of the residual detectors.}
 \label{tab:fra_noise_sweep}
 \scriptsize
 \setlength{\tabcolsep}{1.4pt}
@@ -8,14 +8,13 @@
 \toprule
 \shortstack{$\sigma_{\mathrm{mag}} / \sigma_\phi$\\ $[\mathrm{dB} / ^\circ]$} & \shortstack{TF Frozen\\ F1 (FP)} & \shortstack{TF Recal.\\ F1 (FP)} & \shortstack{TF frozen\\ $\AP$} & \shortstack{SSA-unif.\\ Froz. F1 (FP)} & \shortstack{SSA-unif.\\ Recal. F1 / $\AP$} & \shortstack{SSA-RMS\\ Recal. F1} & \shortstack{PCA-8 clean\\ Rec. F1 (Fr. FP)} & \shortstack{PCA-8\\ refit F1} & \shortstack{LW Recal.\\ F1 (Fr. FP)} \\
 \midrule
-0.00 / 0.00 & $0.9407$ (2.7) & $0.9407$ (2.7) & $0.9123$ & 0.9640 (6) & 0.9640 / 0.9596 & 0.8587 & 0.9584 (3) & 0.9584 & 0.8992 (3) \\
-0.05 / 0.25 & $0.9410$ (2.9) & $0.9419$ (3.1) & $0.9133$ & 0.8077 (100) & 0.9185 / 0.8880 & 0.8587 & 0.9417 (96) & 0.9443 & 0.8783 (11) \\
-0.10 / 0.50 & $0.9391$ (3.6) & $0.9313$ (1.6) & $0.9102$ & 0.8077 (100) & 0.8677 / 0.7982 & 0.8587 & 0.8923 (100) & 0.8951 & 0.8122 (94) \\
-0.15 / 0.75 & $0.9364$ (6.1) & $0.9162$ (1.8) & $0.9009$ & 0.8077 (100) & 0.7922 / 0.6995 & 0.8610 & 0.7967 (100) & 0.8177 & 0.7240 (100) \\
-0.25 / 1.25 & $0.9244$ (14.5) & $0.9021$ (2.5) & $0.8783$ & 0.8077 (100) & 0.7212 / 0.6202 & 0.8556 & 0.6869 (100) & 0.7337 & 0.6749 (100) \\
-0.40 / 2.00 & $0.8854$ (38.3) & $0.8305$ (2.7) & $0.7796$ & 0.8077 (100) & 0.6476 / 0.5340 & 0.8564 & 0.5245 (100) & 0.6852 & 0.5646 (100) \\
-0.60 / 3.00 & $0.8295$ (72.6) & $0.7695$ (1.4) & $0.6734$ & 0.8077 (100) & 0.6392 / 0.5018 & 0.8503 & 0.4509 (100) & 0.6770 & 0.4509 (100) \\
+0.00 / 0.00 & $0.94$ (2.7) & $0.94$ (2.7) & $0.91$ & 0.96 (6.0) & 0.96 / 0.96 & 0.86 & 0.96 (3.0) & 0.96 & 0.90 (3.0) \\
+0.05 / 0.25 & $0.94$ (3.1) & $0.94$ (2.9) & $0.91$ & 0.81 (100) & 0.93 / 0.89 & 0.86 & 0.95 (96) & 0.95 & 0.88 (10) \\
+0.10 / 0.50 & $0.94$ (4.0) & $0.94$ (2.9) & $0.91$ & 0.81 (100) & 0.87 / 0.81 & 0.86 & 0.89 (100) & 0.90 & 0.81 (98) \\
+0.15 / 0.75 & $0.94$ (6.4) & $0.92$ (3.2) & $0.90$ & 0.81 (100) & 0.80 / 0.72 & 0.86 & 0.77 (100) & 0.81 & 0.74 (100) \\
+0.25 / 1.25 & $0.92$ (17) & $0.89$ (3.6) & $0.85$ & 0.81 (100) & 0.72 / 0.62 & 0.86 & 0.65 (100) & 0.73 & 0.66 (100) \\
+0.40 / 2.00 & $0.87$ (44) & $0.84$ (4.2) & $0.77$ & 0.81 (100) & 0.66 / 0.54 & 0.86 & 0.52 (100) & 0.69 & 0.56 (100) \\
+0.60 / 3.00 & $0.83$ (73) & $0.80$ (4.6) & $0.68$ & 0.81 (100) & 0.63 / 0.50 & 0.86 & 0.45 (100) & 0.68 & 0.46 (100) \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\textwidth}{\scriptsize The clean Transformer F1 ($0.9407$) is the mean over the ten seeds of this noise-sweep run; the paired ablation run gives $0.9417$ (Table~\ref{tab:10seed_ablation}) and the scorer controls give $0.9415$ (Table~\ref{tab:representation_vs_scorer}).}
 \end{table}

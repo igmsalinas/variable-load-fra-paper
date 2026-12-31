@@ -1,0 +1,16 @@
+\begin{table}[!htb]
+\centering
+\caption{Negative generators compared over ten new paired training runs. The matched smooth negatives have the same size, energy in five frequency bands and smoothness as the SSA-ratio negatives, but random shape. The runs of a seed share initial weights, healthy sweeps, benign variants and the stopping and threshold rules. Values are means over seeds ($\pm$ SD); FP is false positives per $100$ healthy test sweeps, clean and at $0.15\,\mathrm{dB}$/$0.75^\circ$ with the clean threshold (30 noise realizations). Per-mode columns give isolated-fault recall. $\Fmain$ is the F1 score at the 97.5th-percentile threshold, $\AP$ the average precision at $5\%$ prevalence, and SSA the state-space-averaged model.}
+\label{tab:matched_negatives}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Negatives & $\Fmain$ & \shortstack{Worst\\seed} & $\AP$ & \shortstack{$\mathrm{ESR}_C$\\ (\%)} & \shortstack{$\mathrm{ESR}_L$\\ (\%)} & \shortstack{$R_{\mathrm{ds},1}$\\ (\%)} & \shortstack{FP\\clean} & \shortstack{FP\\0.15 dB} & \shortstack{$\Fmain$, inde-\\pendent units} \\
+\midrule
+Heuristic & $0.69 \pm 0.03$ & 0.65 & 0.52 & $19 \pm 5$ & $5.2 \pm 3.5$ & $7.4 \pm 5.1$ & 6.7 & 7.3 & 0.53 \\
+Matched smooth & $0.94 \pm 0.05$ & 0.80 & 0.90 & $90 \pm 15$ & $88 \pm 22$ & $39 \pm 14$ & 3.7 & 13 & 0.81 \\
+\textbf{SSA ratio} & $0.94 \pm 0.01$ & 0.92 & 0.91 & $89 \pm 7$ & $92 \pm 4$ & $36 \pm 10$ & 2.8 & 6.1 & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
